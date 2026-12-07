@@ -50,7 +50,7 @@ export function Flowers() {
           <div className="flowers__stack" role="group" aria-label={t.flowers.stackLabel}>
             {reduce ? (
               <div className="flowers__single">
-                <Photo slug={PILE[single]} sizes="(min-width: 1024px) 310px, 80vw" />
+                <Photo slug={PILE[single]} sizes="(min-width: 1024px) 500px, 94vw" />
               </div>
             ) : (
               <Stack
@@ -64,7 +64,7 @@ export function Flowers() {
                 threshold={120}
                 onChange={setTop}
                 cards={PILE.map((slug) => (
-                  <Photo key={slug} slug={slug} sizes="(min-width: 1024px) 340px, 86vw" />
+                  <Photo key={slug} slug={slug} sizes="(min-width: 1024px) 520px, 94vw" />
                 ))}
               />
             )}

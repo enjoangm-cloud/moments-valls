@@ -70,6 +70,15 @@ export const ca = {
     counter: (i: number, n: number) => `${i} de ${n}`,
     stackLabel: "Fotografies de la floristeria",
   },
+  aparador: {
+    title: "Rams, plantes i detalls que parlen per tu.",
+    lead: "Un aparador de mostra amb la floristeria de Moments: flors, plantes i racons de la botiga.",
+    label: "Aparador de la floristeria",
+    prev: "Anterior",
+    next: "Següent",
+    counter: (i: number, n: number) => `${i} de ${n}`,
+    note: "Aparador de demostració amb les fotos disponibles ara. Aquí hi aniran els rams i les novetats que vagi pujant la floristeria.",
+  },
   reviews: {
     title: "Què en diu qui hi ha vingut.",
     ofFive: "de 5 a Google, amb 281 ressenyes.",

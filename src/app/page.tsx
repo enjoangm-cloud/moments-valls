@@ -4,6 +4,7 @@ import { Terrace } from "@/components/Terrace";
 import { Kitchen } from "@/components/Kitchen";
 import { CartaTaste } from "@/components/CartaTaste";
 import { Flowers } from "@/components/Flowers";
+import { Aparador } from "@/components/Aparador";
 import { Reviews } from "@/components/Reviews";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -38,6 +39,7 @@ export default function Home() {
       <main id="contingut">
         <Hero t={t} />
         <Flowers />
+        <Aparador />
         <Terrace t={t} />
         <Kitchen t={t} />
         <CartaTaste />

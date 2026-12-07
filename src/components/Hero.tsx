@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { business } from "@/data/business";
-import { TassaFloreix } from "@/components/art/Art";
+import { Margarida, TassaFloreix } from "@/components/art/Art";
 import { Frame } from "@/components/Frame";
 import { ArrowButton } from "@/components/Buttons";
 import { CountUp } from "@/components/CountUp";
@@ -37,8 +37,16 @@ export function Hero({ t }: { t: Dictionary }) {
           <div className="hero__cup" aria-hidden="true">
             <TassaFloreix className="tassa-art" style={{ "--accent": "var(--c-clavell)" } as React.CSSProperties} />
           </div>
+          <div className="hero__flora" aria-hidden="true">
+            <Margarida className="flora flora--1" />
+            <Margarida className="flora flora--2" />
+            <Margarida className="flora flora--3" />
+          </div>
           <div className="hero__facana">
             <Frame slug="facana" sizes="(min-width: 1024px) 520px, 64vw" ratio="4 / 5" priority alt={undefined} />
+            <div className="hero__clavells" aria-hidden="true">
+              <Frame slug="clavells-terrassa" sizes="150px" mask="test" ratio="1 / 1" alt="" />
+            </div>
           </div>
           <div className="hero__roses" aria-hidden="true">
             <Frame slug="roses" sizes="190px" mask="test" ratio="1 / 1" alt="" />

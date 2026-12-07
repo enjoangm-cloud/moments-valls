@@ -334,7 +334,7 @@ html[data-menu="open"] .mobilebar, body:has(input:focus) .mobilebar { transform:
 .map[data-loaded="true"] .map__facade { visibility: hidden; }
 .map__tint { position: absolute; inset: 0; background: var(--c-lime); mix-blend-mode: multiply; pointer-events: none; opacity: 0; transition: opacity 300ms var(--ease-press); }
 .map[data-loaded="true"] .map__tint { opacity: 1; }
-.contact__segell { position: absolute; top: -32px; left: 0; z-index: 3; width: 112px; height: 112px; rotate: -8deg; }
+.contact__segell { position: absolute; top: -32px; right: 0; z-index: 3; width: 112px; height: 112px; rotate: 8deg; }
 .map__shelf { height: var(--shelf); background: var(--c-ink); margin-top: var(--space-xs); }
 .map__open { margin-top: var(--space-2xs); }
 @media (min-width: 64rem) {
@@ -344,7 +344,7 @@ html[data-menu="open"] .mobilebar, body:has(input:focus) .mobilebar { transform:
   .map { aspect-ratio: 4 / 3; }
   .contact__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
   .contact__actions .btn { width: auto; white-space: nowrap; }
-  .contact__segell { left: -32px; }
+  .contact__segell { right: -32px; }
 }
 
 /* ============ 8 · footer ============ */

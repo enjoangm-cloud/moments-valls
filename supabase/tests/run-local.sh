@@ -22,3 +22,6 @@ P=(psql -h "$SOCK" -p "$PORT" -U postgres -d postgres -v ON_ERROR_STOP=1 -q)
 "${P[@]}" -f supabase/tests/00_stub_supabase.sql
 for f in supabase/migrations/*.sql; do echo "migració: $f"; "${P[@]}" -f "$f"; done
 "${P[@]}" -f supabase/tests/01_rls.test.sql 2>&1
+# Esborrany del mòdul SEO multi-client (no és a migrations/): s'aplica només en aquest clúster temporal.
+echo "esborrany: supabase/drafts/seo_module.sql"; "${P[@]}" -f supabase/drafts/seo_module.sql
+"${P[@]}" -f supabase/tests/02_seo_module.test.sql 2>&1

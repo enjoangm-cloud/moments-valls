@@ -4,9 +4,15 @@ Estat: **només disseny**. No hi ha àrea d'administració, ni agent, ni claus d
 no està acceptada; res d'això es construeix fins que ho estigui. Serveix per no improvisar i per no deixar una àrea a mig fer
 (que seria pitjor que no tenir-la).
 
-La futura oferta és un servei de 60 €/mes: assistent d'IA per a Instagram, textos promocionals, seguiment SEO continuat,
-posicionament local, AEO i GEO. El propietari entra a una àrea privada, puja fotos de flors i plantes i rep propostes
-(publicacions, històries, campanyes de temporada, promocions, novetats per a la web i idees de contingut local).
+La futura oferta és un servei de 60 €/mes amb **dos mòduls** sobre la mateixa infraestructura:
+
+1. **Assistent de contingut** (aquest document): el propietari entra a una àrea privada, puja fotos de flors i plantes i rep propostes
+   (publicacions, històries, campanyes de temporada, promocions, novetats per a la web i idees de contingut local).
+2. **Mòdul SEO continuat** (`docs/SEO-MODUL.md`): recollida automàtica de Search Console i, més endavant, de la fitxa de Google; historial;
+   detecció d'oportunitats; informe mensual; propostes SEO, AEO i GEO. Dissenyat **multi-client** i reutilitzable.
+
+Comparteixen: autenticació, rols, aprovació humana (`private.guard_approval`), límits i reserva de cost (`ai_reserve_budget`), registre
+d'auditoria i la regla "la IA proposa, una persona aprova". Les peces 1–10 d'aquest document valen per als dos mòduls.
 
 ## Què ja hi ha
 - Base de dades preparada i provada: `supabase/migrations/` (vegeu `docs/SUPABASE.md`), amb RLS i Storage públic/privat.
@@ -55,7 +61,7 @@ Per usuari i per IP, a cada ruta que pugi arxius o cridi la IA (p. ex. 5 peticio
 Supabase amb finestra lliscant. Respostes 429 sense detalls. Mai exposar aquestes rutes sense sessió.
 
 ### 6. Registre de consum
-`ai_generation_jobs` (qui, quan, tipus, estat, cost estimat, durada, errors, sense guardar secrets) i `ai_usage` (agregat mensual).
+`ai_jobs` (tipus, estat, cost estimat i real, tokens, errors, sense guardar secrets) i `ai_usage` (agregat mensual); vegeu l'esborrany a `supabase/drafts/seo_module.sql`.
 Només el servidor hi escriu. El propietari veu el seu consum; ningú més.
 
 ### 7. Protecció contra prompt injection
@@ -85,6 +91,11 @@ a WebP amb diverses mides abans de publicar. Es puja al bucket privat i només p
 - Cap preu, descompte o disponibilitat s'inventa: només el que escriu el propietari.
 - Les imatges de demostració (`placeholder: true`) se substitueixen abans de publicar.
 - Hashtags i text local de Valls, en català, i sense afirmacions que no es puguin comprovar.
+
+## Com encaixa amb el mòdul SEO
+- Les taules `ai_jobs`, `ai_usage` i `audit_log` (esborrany a `supabase/drafts/seo_module.sql`) són **les mateixes** que fa servir l'assistent d'Instagram: no es dupliquen.
+- Quan s'implementi l'assistent d'Instagram, `social_posts` es crearà amb `tenant_id` i el mateix trigger d'aprovació (`private.guard_approval('published')`); la IA no podrà publicar.
+- Un sol tauler: "Aquest mes" (informe i propostes SEO), "Contingut" (fotos i publicacions), "Consum" (cost i límits).
 
 ## Abans de construir res d'això
 1. Que el propietari accepti la proposta comercial.

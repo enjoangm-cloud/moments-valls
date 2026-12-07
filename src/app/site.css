@@ -403,6 +403,8 @@ html[data-menu="open"] .mobilebar, body:has(input:focus) .mobilebar { transform:
 
 .carta-list { padding: var(--space-xl) var(--gutter) calc(120px + env(safe-area-inset-bottom)); }
 .carta-count { margin-bottom: var(--space-lg); font-weight: 600; }
+.carta-count:has(+ .carta-fix) { margin-bottom: var(--space-3xs); }
+.carta-fix { font-weight: 400; }
 .ccat { scroll-margin-top: 60px; margin-top: var(--space-3xl); }
 .ccat:first-of-type { margin-top: 0; }
 .ccat__title { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-md); padding-bottom: var(--space-xs); font-size: var(--t-h3); line-height: 1.05; letter-spacing: var(--tracking-display); }

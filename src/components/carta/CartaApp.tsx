@@ -9,27 +9,13 @@ import { carta, formatPrice, normalize, type CartaCategory, type CartaGroup, typ
 import { getDictionary } from "@/content/ca";
 import { Brot, Margarida } from "@/components/art/Art";
 import { countItems } from "@/lib/carta-utils";
+import { searchCarta } from "@/lib/carta-search";
 
 const t = getDictionary("ca");
 
 /* ---------- cerca ---------- */
 
-const words = (q: string) => normalize(q.trim()).split(/\s+/).filter(Boolean);
-const hayOf = (item: CartaItem) => normalize([item.name, item.description ?? "", item.badge ?? ""].join(" "));
-
-function filterCarta(query: string): CartaCategory[] {
-  const ws = words(query);
-  if (!ws.length) return carta.categories;
-  return carta.categories
-    .map((category) => {
-      const catHit = ws.every((w) => normalize(category.name).includes(w));
-      const groups = category.groups
-        .map((g) => ({ ...g, items: catHit ? g.items : g.items.filter((i) => ws.every((w) => hayOf(i).includes(w))) }))
-        .filter((g) => g.items.length > 0);
-      return { ...category, groups };
-    })
-    .filter((c) => c.groups.length > 0);
-}
+const SEARCH_RESULT_EMPTY = { categories: carta.categories, terms: [] as string[], corrections: [] as { from: string; to: string }[] };
 
 /** Ressalta el text coincident (insensible a accents i a «·»), conservant el text original. */
 function mark(text: string, ws: string[]): ReactNode {
@@ -166,10 +152,11 @@ export function CartaApp() {
   const catBtn = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
 
-  const ws = useMemo(() => words(deferred), [deferred]);
-  const visible = useMemo(() => filterCarta(deferred), [deferred]);
+  const found = useMemo(() => (deferred.trim() ? searchCarta(carta.categories, deferred) : SEARCH_RESULT_EMPTY), [deferred]);
+  const ws = found.terms;
+  const visible = found.categories;
   const count = useMemo(() => visible.reduce((n, c) => n + countItems(c), 0), [visible]);
-  const searching = ws.length > 0;
+  const searching = deferred.trim().length > 0;
 
   // Scroll-spy: la categoria activa és l'última la capçalera de la qual ja ha passat de la barra fixa.
   useEffect(() => {
@@ -351,6 +338,11 @@ export function CartaApp() {
             {searching ? t.carta.results(count) : ""}
           </p>
           {searching ? <p className="carta-count num">{t.carta.results(count)}</p> : null}
+          {searching && found.corrections.length > 0 ? (
+            <p className="carta-count carta-fix" role="status">
+              {t.carta.corrected(found.corrections)}
+            </p>
+          ) : null}
           {visible.length === 0 ? (
             <div className="cempty">
               <Margarida className="cempty__art" aria-hidden="true" />

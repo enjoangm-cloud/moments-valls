@@ -118,6 +118,7 @@ export const ca = {
     categoriesLabel: "Categories de la carta",
     noResultsTitle: (q: string) => `Cap resultat per a «${q}».`,
     noResultsHelp: "Prova amb una paraula més curta o tria una categoria.",
+    corrected: (c: { from: string; to: string }[]) => `Hem entès ${c.map((x) => `«${x.from}» com a «${x.to}»`).join(" i ")}.`,
     results: (n: number) => (n === 1 ? "1 resultat" : `${n} resultats`),
     allergens: "Si tens al·lèrgies o intoleràncies, consulta-ho amb el personal.",
     pricesFrom: "Preu",

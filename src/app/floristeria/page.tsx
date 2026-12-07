@@ -1,0 +1,141 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
+import { MobileBar } from "@/components/MobileBar";
+import { PhotoFigure } from "@/components/Photo";
+import { ArrowButton } from "@/components/Buttons";
+import { JsonLd } from "@/components/JsonLd";
+import { business, telHref } from "@/data/business";
+import { getDictionary } from "@/content/ca";
+import { localBusinessJsonLd, webPageJsonLd } from "@/lib/seo";
+
+const t = getDictionary("ca");
+
+export const metadata: Metadata = {
+  title: t.meta.floristeriaTitle,
+  description: t.meta.floristeriaDescription,
+  alternates: { canonical: "/floristeria" },
+  openGraph: { title: t.meta.floristeriaTitle, description: t.meta.floristeriaDescription, url: "/floristeria" },
+};
+
+export default function FloristeriaPage() {
+  const f = t.floristeria;
+  const a = business.address;
+  return (
+    <>
+      <Nav nav={t.nav} />
+      <main id="contingut" className="fpage">
+        <section className="field field--lime fpage__head">
+          <div className="container fpage__headgrid">
+            <nav className="fpage__crumbs" aria-label="Camí de navegació">
+              <ol>
+                <li>
+                  <Link href="/">{f.crumbHome}</Link>
+                </li>
+                <li aria-current="page">{f.crumbHere}</li>
+              </ol>
+            </nav>
+            <h1 className="fpage__title">{f.title}</h1>
+            <p className="lead-text fpage__lead">{f.lead}</p>
+            <div className="fpage__actions">
+              <ArrowButton href={telHref} variant="clavell">
+                {f.call} {business.phone.display}
+              </ArrowButton>
+              <a className="link-tija" href={business.maps.directionsUrl} target="_blank" rel="noopener noreferrer">
+                {f.directions}
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="field field--paper fpage__block" aria-labelledby="que-hi-trobaras">
+          <div className="container">
+            <h2 id="que-hi-trobaras" className="fpage__h2">
+              {f.whatTitle}
+            </h2>
+            <ul className="fpage__what">
+              {f.what.map((it) => (
+                <li key={it.name}>
+                  <h3>{it.name}</h3>
+                  <p>{it.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="field field--paper fpage__block fpage__photos" aria-labelledby="fotos-floristeria">
+          <div className="container">
+            <h2 id="fotos-floristeria" className="fpage__h2">
+              {f.photosTitle}
+            </h2>
+            <div className="fpage__figs">
+              <PhotoFigure slug="roses" sizes="(min-width: 1024px) 360px, 94vw" />
+              <PhotoFigure slug="clavells-terrassa" sizes="(min-width: 1024px) 360px, 94vw" />
+              <PhotoFigure slug="plantes-entrada" sizes="(min-width: 1024px) 360px, 94vw" />
+            </div>
+          </div>
+        </section>
+
+        <section className="field field--paper fpage__block" aria-labelledby="preguntes">
+          <div className="container fpage__faqgrid">
+            <h2 id="preguntes" className="fpage__h2">
+              {f.faqTitle}
+            </h2>
+            <dl className="fpage__faq">
+              {f.faq.map((it) => (
+                <div key={it.q}>
+                  <dt>{it.q}</dt>
+                  <dd>{it.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section className="field field--ink fpage__block fpage__more" aria-labelledby="mes">
+          <div className="container fpage__moregrid">
+            <h2 id="mes" className="fpage__h2">
+              {f.moreTitle}
+            </h2>
+            <address className="fpage__address">
+              {business.name}
+              <br />
+              {a.street}
+              <br />
+              {a.postalCode} {a.city}
+              <br />
+              <a href={telHref}>{business.phone.display}</a>
+            </address>
+            <div className="fpage__links">
+              <ArrowButton href="/carta" variant="retol-inv">
+                {f.cartaLink}
+              </ArrowButton>
+              <Link className="link-tija" href="/">
+                {f.homeLink}
+              </Link>
+              <a className="link-tija" href={business.social.instagram.url} target="_blank" rel="noopener noreferrer">
+                {f.instagram}
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer t={t} />
+      <MobileBar />
+      <JsonLd data={localBusinessJsonLd()} />
+      <JsonLd
+        data={webPageJsonLd({
+          path: "/floristeria",
+          name: t.meta.floristeriaTitle,
+          description: t.meta.floristeriaDescription,
+          crumbs: [
+            { name: f.crumbHome, path: "/" },
+            { name: f.crumbHere, path: "/floristeria" },
+          ],
+        })}
+      />
+    </>
+  );
+}

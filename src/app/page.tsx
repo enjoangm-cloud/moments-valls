@@ -9,27 +9,9 @@ import { Reviews } from "@/components/Reviews";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { MobileBar } from "@/components/MobileBar";
-import { business } from "@/data/business";
+import { JsonLd } from "@/components/JsonLd";
+import { localBusinessJsonLd } from "@/lib/seo";
 import { getDictionary } from "@/content/ca";
-
-/** Dades estructurades basades només en informació verificada (sense valoració: és una dada facilitada, no verificable). */
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": ["Florist", "CafeOrCoffeeShop"],
-  name: business.name,
-  url: business.siteUrl,
-  telephone: business.phone.e164,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: business.address.street,
-    postalCode: business.address.postalCode,
-    addressLocality: business.address.city,
-    addressRegion: business.address.region,
-    addressCountry: business.address.country,
-  },
-  hasMenu: `${business.siteUrl}/carta`,
-  sameAs: [business.social.instagram.url, business.social.facebook.url],
-};
 
 export default function Home() {
   const t = getDictionary("ca");
@@ -48,7 +30,7 @@ export default function Home() {
       </main>
       <Footer t={t} />
       <MobileBar />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={localBusinessJsonLd()} />
     </>
   );
 }

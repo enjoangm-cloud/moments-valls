@@ -2,14 +2,23 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import { RetolLinia } from "@/components/art/Art";
 import { business, telHref } from "@/data/business";
 import type { Dictionary } from "@/content/ca";
 
+/** Marca l'enllaç de la pàgina actual o, a la home, la secció visible. */
+function linkCurrent(href: string, pathname: string, active: string): "page" | "location" | undefined {
+  const [path, hash] = href.split("#");
+  if (!hash) return pathname === path ? "page" : undefined;
+  return pathname === "/" && active === hash ? "location" : undefined;
+}
+
 const SECTIONS = ["floristeria", "qui-som", "carta", "ressenyes", "contacte"];
 
 export function Nav({ nav }: { nav: Dictionary["nav"] }) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const [active, setActive] = useState("");
@@ -82,17 +91,17 @@ export function Nav({ nav }: { nav: Dictionary["nav"] }) {
   const close = () => setOpen(false);
 
   return (
-    <header className="nav" data-solid={solid || open} ref={wrap}>
+    <header className="nav" data-solid={solid || open || pathname !== "/"} ref={wrap}>
       <a className="skip-link" href="#contingut">
         {nav.skip}
       </a>
       <div className="container nav__bar">
-        <a className="nav__brand" href="#inici" onClick={close}>
+        <Link className="nav__brand" href="/" prefetch={false} onClick={close}>
           {business.shortName}
-        </a>
+        </Link>
         <nav className="nav__links" aria-label={nav.label}>
           {nav.links.map((l) => (
-            <a key={l.href} href={l.href} className="nav__link" aria-current={active === l.href.slice(1) ? "location" : undefined}>
+            <a key={l.href} href={l.href} className="nav__link" aria-current={linkCurrent(l.href, pathname, active)}>
               {l.label}
             </a>
           ))}
@@ -102,9 +111,9 @@ export function Nav({ nav }: { nav: Dictionary["nav"] }) {
             <Phone size={16} strokeWidth={2.25} aria-hidden="true" />
             {business.phone.display}
           </a>
-          <Link href="/carta" prefetch={false} className="btn btn--retol btn--sm">
+          <a href={telHref} className="btn btn--retol btn--sm">
             <span>{nav.cta}</span>
-          </Link>
+          </a>
         </div>
         <button
           ref={toggle}

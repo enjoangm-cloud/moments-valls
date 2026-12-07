@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { useReducedMotion } from "motion/react";
 import Stack from "@/components/react-bits/Stack";
 import { Photo } from "@/components/Photo";
@@ -89,6 +90,9 @@ export function Flowers() {
             <ArrowButton href={telHref} variant="clavell">
               {t.flowers.cta}
             </ArrowButton>
+            <Link className="link-tija" href="/floristeria">
+              {t.flowers.more}
+            </Link>
             <a className="link-tija" href={business.maps.directionsUrl} target="_blank" rel="noopener noreferrer">
               {t.flowers.directions}
             </a>

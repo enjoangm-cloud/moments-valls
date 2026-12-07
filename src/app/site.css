@@ -521,3 +521,31 @@ html:has(.carta-page) { scroll-padding-top: 0; }
   .aparador__viewport { margin-top: var(--space-2xl); }
 }
 @media (prefers-reduced-motion: reduce) { .aparador__stage { cursor: auto; } }
+
+/* ============ /floristeria ============ */
+.fpage__head { padding-block: calc(var(--space-6xl) - var(--space-xl)) var(--space-4xl); }
+.fpage__headgrid { display: grid; gap: var(--space-lg); justify-items: start; }
+.fpage__crumbs ol { display: flex; gap: var(--space-sm); list-style: none; margin: 0; padding: 0; font-size: var(--t-body); }
+.fpage__crumbs li + li::before { content: "/"; margin-right: var(--space-sm); }
+.fpage__crumbs a { color: inherit; text-underline-offset: 4px; }
+.fpage__title { font-size: min(var(--t-hero), 5.5rem); line-height: 0.95; letter-spacing: var(--tracking-display); margin: 0; overflow-wrap: break-word; min-width: 0; }
+.fpage__lead { margin: 0; max-width: 46ch; }
+.fpage__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
+.fpage__block { padding-block: var(--space-4xl); }
+.fpage__h2 { font-size: var(--t-h2); line-height: 1; letter-spacing: var(--tracking-display); margin: 0 0 var(--space-2xl); }
+.fpage__what { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.fpage__what h3 { font-size: var(--t-h3); line-height: 1.1; margin: 0 0 var(--space-xs); }
+.fpage__what p { margin: 0; max-width: 46ch; font-size: var(--t-body); line-height: 1.55; }
+.fpage__figs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+.fpage__faq { margin: 0; display: grid; gap: var(--space-xl); max-width: 62ch; }
+.fpage__faq dt { font-size: var(--t-h3); line-height: 1.15; margin: 0 0 var(--space-xs); }
+.fpage__faq dd { margin: 0; font-size: var(--t-body); line-height: 1.55; }
+.fpage__moregrid { display: grid; gap: var(--space-xl); justify-items: start; }
+.fpage__address { font-style: normal; font-size: var(--t-lead); line-height: 1.4; }
+.fpage__address a { color: inherit; text-underline-offset: 4px; }
+.fpage__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
+@media (min-width: 48rem) {
+  .fpage__what { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--space-3xl); }
+  .fpage__figs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.fpage__figs img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }

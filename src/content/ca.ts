@@ -42,7 +42,8 @@ export const ca = {
     ratingCountWord: "ressenyes",
     ratingCount: (count: number) => `${count} ressenyes`,
     ratingDate: "des. 2026",
-    ratingLabel: (value: string, count: number) => `Valoració a Google: ${value} sobre 5, ${count} ressenyes, dada de desembre de 2026. Obre'n la fitxa.`,
+    // El nom accessible comença amb el text visible (4,4 de 5 a Google, 281 ressenyes, des. 2026): WCAG 2.5.3.
+    ratingLabel: (value: string, count: number) => `${value} de 5 a Google ${count} ressenyes des. 2026. Obre la fitxa de Google Maps.`,
   },
   terrace: {
     title: ["Un vermut,", "una conversa,", "una pausa."],

@@ -51,9 +51,10 @@ export function Hero({ t }: { t: Dictionary }) {
           <div className="hero__roses" aria-hidden="true">
             <Frame slug="roses" sizes="190px" mask="test" ratio="1 / 1" alt="" />
           </div>
-          <a className="rating-tag" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer" aria-label={t.hero.ratingLabel(value, business.rating.count)}>
+          <a className="rating-tag" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer">
+            <span className="visually-hidden">{t.hero.ratingLabel(value, business.rating.count)}</span>
             <span className="rating-tag__thread" aria-hidden="true" />
-            <span className="rating-tag__card">
+            <span className="rating-tag__card" aria-hidden="true">
               <span className="rating-tag__value num">
                 <CountUp value={business.rating.value} decimals={1} delay={900} />
               </span>

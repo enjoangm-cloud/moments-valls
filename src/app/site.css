@@ -45,20 +45,6 @@
 [data-mask-reveal="pending"] { clip-path: inset(100% 0 0 0); }
 [data-mask-reveal="pending"] img { scale: 1.08; }
 [data-mask-reveal="in"] { clip-path: inset(0); transition: clip-path 820ms var(--ease-mask); }
-/* blocs que pugen i es resolen en entrar al viewport (Reveal.tsx); sense JS o amb reduced-motion es veuen directament */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal="pending"] { opacity: 0; translate: 0 22px; filter: blur(6px); }
-  [data-reveal="in"] { opacity: 1; translate: 0 0; filter: blur(0); transition: opacity 700ms var(--ease-out-soft) var(--d, 0ms), translate 800ms var(--ease-out-soft) var(--d, 0ms), filter 700ms var(--ease-out-soft) var(--d, 0ms); }
-}
-/* les fotos grans es desplacen una mica diferent del text mentre es fa scroll */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
-    .kitchen__b, .kitchen__c, .kitchen__d { animation: drift-y linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-    .kitchen__d { --drift: 44px; }
-    .kitchen__b { --drift: 36px; }
-  }
-}
-@keyframes drift-y { from { translate: 0 var(--drift, 28px); } to { translate: 0 calc(-1 * var(--drift, 28px)); } }
 .frame__caption { margin-top: var(--space-sm); font-size: var(--t-small); color: var(--c-muted); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color 200ms var(--ease-press), text-decoration-color 200ms var(--ease-press); }
 .field--ink .frame__caption { color: var(--c-muted-on-ink); }
 @media (hover: hover) and (pointer: fine) {

@@ -5,8 +5,6 @@ import { useReducedMotion } from "motion/react";
 import Stack from "@/components/react-bits/Stack";
 import { Photo } from "@/components/Photo";
 import { DrawIn } from "@/components/DrawIn";
-import { ScrollText } from "@/components/ScrollText";
-import { Reveal } from "@/components/Reveal";
 import { Clavell } from "@/components/art/Art";
 import { ArrowButton } from "@/components/Buttons";
 import { business, telHref } from "@/data/business";
@@ -38,7 +36,7 @@ export function Flowers() {
         <h2 className="flowers__title">
           {t.flowers.title.map((line, i) => (
             <span key={line} className={i === 2 ? "flowers__line flowers__line--flors" : "flowers__line"}>
-              <ScrollText text={line} />{" "}
+              {line}{" "}
             </span>
           ))}
         </h2>
@@ -46,9 +44,7 @@ export function Flowers() {
           <Clavell aria-hidden="true" style={{ "--petal": "var(--c-clavell)" } as CSSProperties} />
         </DrawIn>
 
-        <Reveal as="p" className="lead-text flowers__lead" delay={150}>
-          {t.flowers.body}
-        </Reveal>
+        <p className="lead-text flowers__lead">{t.flowers.body}</p>
 
         <div className="flowers__pile" ref={holder}>
           <div className="flowers__stack" role="group" aria-label={t.flowers.stackLabel}>
@@ -83,7 +79,7 @@ export function Flowers() {
           </div>
         </div>
 
-        <Reveal className="flowers__rest" delay={120}>
+        <div className="flowers__rest">
           <ul className="flowers__list">
             {t.flowers.items.map((it) => (
               <li key={it}>{it}</li>
@@ -97,7 +93,7 @@ export function Flowers() {
               {t.flowers.directions}
             </a>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

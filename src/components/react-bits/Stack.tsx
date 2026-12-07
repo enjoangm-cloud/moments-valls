@@ -122,13 +122,6 @@ interface Listeners {
   up: (event: PointerEvent) => void;
 }
 
-const DEFAULT_IMAGES = [
-  'https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?q=80&w=500&auto=format',
-  'https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=500&auto=format',
-  'https://images.unsplash.com/photo-1452626212852-811d58933cae?q=80&w=500&auto=format',
-  'https://images.unsplash.com/photo-1572120360610-d971b9d7767c?q=80&w=500&auto=format'
-];
-
 const ORIGINS: Record<Layout, Vector> = { fan: [0.9, 0.9], cascade: [0.5, 0.5], deck: [0.5, 0], pile: [0.5, 0.5] };
 const EXITS: Partial<Record<Layout, Vector>> = { fan: [1, -0.3], cascade: [0.8, 0.6], deck: [0, 1] };
 const SHADOW = '0 14px 34px -10px rgba(0, 0, 0, 0.45), 0 3px 8px -2px rgba(0, 0, 0, 0.18)';
@@ -205,10 +198,8 @@ export default function Stack({
   className = '',
   style
 }: StackProps) {
-  const items =
-    cards && cards.length
-      ? cards
-      : DEFAULT_IMAGES.map((src, index) => <img key={src} src={src} alt={`Card ${index + 1}`} draggable={false} />);
+  // Sense imatges per defecte: cap petició a tercers; el component necessita les seves cartes.
+  const items = cards ?? [];
   const count = items.length;
   const shape: Layout = layout in ORIGINS ? layout : 'fan';
   const reduceMotion = useReducedMotion();

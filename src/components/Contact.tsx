@@ -69,7 +69,7 @@ export function Contact() {
                 {t.contact.mapOpen}
               </a>
             </div>
-            {mount ? <iframe className="map__frame" title={t.contact.mapTitle} src={business.maps.embedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" onLoad={() => setLoaded(true)} /> : null}
+            {mount ? <iframe className="map__frame" title={t.contact.mapTitle} src={business.maps.embedUrl} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" onLoad={() => setLoaded(true)} /> : null}
           </div>
           <div className="map__shelf" />
           <a className="link-tija map__open" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer">

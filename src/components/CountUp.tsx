@@ -65,7 +65,9 @@ export function CountUp({ value, decimals = 0, duration = 1500, delay = 0, class
       <span className="countup__ghost" aria-hidden="true">
         {final}
       </span>
-      <span ref={live} className="countup__live" aria-hidden="true" dangerouslySetInnerHTML={{ __html: final }} />
+      <span ref={live} className="countup__live" aria-hidden="true">
+        {final}
+      </span>
     </span>
   );
 }

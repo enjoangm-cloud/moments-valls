@@ -1,13 +1,60 @@
 import type { NextConfig } from "next";
 
+const isProd = process.env.NODE_ENV === "production";
+const indexable = process.env.NEXT_PUBLIC_INDEXABLE === "true";
+
+/**
+ * Política de contingut (CSP).
+ *
+ * Les pàgines són estàtiques, i Next.js hi insereix scripts en línia (dades de la pàgina, arrencada).
+ * Una CSP amb nonce obligaria a renderitzar cada petició al servidor i perdríem la web estàtica, així que
+ * els scripts permeten 'self' i 'unsafe-inline' però res més: ni 'unsafe-eval', ni orígens externs.
+ * La resta de directives són estrictes. Quan hi hagi àrea privada amb sessió es pot passar a nonce
+ * només per a aquelles rutes (vegeu docs/SEGURETAT.md).
+ *
+ * Dev: Next necessita 'unsafe-eval' i websockets, per això només s'aplica en producció.
+ */
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'", // atributs style="" de React i de Motion
+  "img-src 'self' data: blob:",
+  "font-src 'self'", // les tipografies són pròpies (fontsource)
+  "connect-src 'self'",
+  "frame-src https://www.google.com https://maps.google.com", // únic tercer: el mapa
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "manifest-src 'self'",
+  "worker-src 'self' blob:",
+].join("; ");
+
+/** true = només informa a la consola (Content-Security-Policy-Report-Only); false = bloqueja. */
+const CSP_REPORT_ONLY = process.env.CSP_ENFORCE !== "true";
+
+const securityHeaders = [
+  { key: CSP_REPORT_ONLY ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy", value: csp },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()",
+  },
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   async headers() {
+    const rules = [];
+    if (isProd) rules.push({ source: "/:path*", headers: securityHeaders });
     // Fase de demostració: cap cercador ha d'indexar la web fins que el negoci l'autoritzi.
     // Per a la publicació definitiva, posa NEXT_PUBLIC_INDEXABLE=true (vegeu README).
-    if (process.env.NEXT_PUBLIC_INDEXABLE === "true") return [];
-    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+    if (!indexable) rules.push({ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] });
+    return rules;
   },
 };
 

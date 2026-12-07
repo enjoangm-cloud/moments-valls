@@ -1,7 +1,21 @@
 node_modules
 .next
 out
-.env*.local
+# secrets: mai a Git (només .env.example, sense valors)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+service-account*.json
+.npmrc
+# Supabase local (claus, dades i fitxers temporals de la CLI)
+supabase/.branches
+supabase/.temp
+supabase/.env
+supabase/seed.local.sql
 .vercel
 *.tsbuildinfo
 next-env.d.ts

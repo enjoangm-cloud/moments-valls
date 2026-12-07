@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { business, telHref } from "@/data/business";
 import { getDictionary } from "@/content/ca";
 
@@ -24,9 +23,9 @@ export function MobileBar() {
   }, []);
   return (
     <nav className="mobilebar" data-show={show} aria-label={t.mobileBar.label}>
-      <Link href="/carta" prefetch={false} className="mobilebar__item mobilebar__item--main">
+      <a href="#floristeria" className="mobilebar__item mobilebar__item--main">
         <span>{t.mobileBar.menu}</span>
-      </Link>
+      </a>
       <a href={telHref} className="mobilebar__item">
         <span>{t.mobileBar.call}</span>
       </a>

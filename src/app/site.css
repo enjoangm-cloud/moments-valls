@@ -139,6 +139,7 @@ html[data-menu="open"] .mobilebar, body:has(input:focus) .mobilebar { transform:
 @media (prefers-reduced-motion: no-preference) {
   .mask-line__in { animation: line-up 720ms var(--ease-out-soft) both; animation-delay: var(--d, 0ms); }
   .hero__lead, .hero__actions { animation: soft-in 400ms var(--ease-out-soft) both; animation-delay: 450ms; }
+  .rating-tag { animation: fade-in 350ms var(--ease-out-soft) 700ms both; }
   .tassa-art .tassa { animation: fade-in 300ms ease-out 100ms both; }
   .tassa-art .vapor { stroke-dasharray: 1; animation: draw 1000ms var(--ease-draw) 250ms both; }
   .tassa-art .vapor-2 { stroke-dasharray: 1; animation: draw 700ms var(--ease-draw) 350ms both; }
@@ -332,9 +333,7 @@ html[data-menu="open"] .mobilebar, body:has(input:focus) .mobilebar { transform:
 .map__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; filter: grayscale(1) contrast(1.06) brightness(1.03); transition: opacity 300ms var(--ease-press); }
 .map[data-loaded="true"] .map__frame { opacity: 1; }
 .map[data-loaded="true"] .map__facade { visibility: hidden; }
-.map__tint { position: absolute; inset: 0; background: var(--c-lime); mix-blend-mode: multiply; pointer-events: none; opacity: 0; transition: opacity 300ms var(--ease-press); }
-.map[data-loaded="true"] .map__tint { opacity: 1; }
-.contact__segell { position: absolute; top: -32px; right: 0; z-index: 3; width: 112px; height: 112px; rotate: 8deg; }
+.map[data-loaded="true"] .contact__segell { position: absolute; top: -32px; right: 0; z-index: 3; width: 112px; height: 112px; rotate: 8deg; }
 .map__shelf { height: var(--shelf); background: var(--c-ink); margin-top: var(--space-xs); }
 .map__open { margin-top: var(--space-2xs); }
 @media (min-width: 64rem) {
@@ -485,3 +484,7 @@ html:has(.carta-page) { scroll-padding-top: 0; }
   .carta-list { max-width: 720px; margin-inline: auto; padding-inline: var(--gutter); }
 }
 .sheet__art { width: min(72%, 260px); height: auto; align-self: flex-end; color: var(--c-ink); flex: none; }
+
+.countup { display: inline-grid; font-variant-numeric: tabular-nums; }
+.countup > * { grid-area: 1 / 1; }
+.countup__ghost { visibility: hidden; }

@@ -8,9 +8,9 @@
 export const ca = {
   locale: "ca",
   meta: {
-    title: "Moments Floristeria Cafeteria a Valls | Cafeteria, vermut i flors",
+    title: "Moments Floristeria Cafeteria a Valls | Flors, plantes i cafè",
     description:
-      "Cafeteria, floristeria i vermut a Valls, al carrer Vapor de Maó, 13. Esmorzars, entrepans, tapes i flors en un mateix racó. Consulta la carta digital.",
+      "Floristeria i cafeteria a Valls, al carrer Vapor de Maó, 13. Rams de flors, plantes i detalls florals, i un cafè o un vermut al mateix racó. Consulta també la carta digital.",
     cartaTitle: "Carta | Moments Floristeria Cafeteria, Valls",
     cartaDescription:
       "La carta de Moments, a Valls: cafès, entrepans, tapes, vermuts, còctels, plats i més. Cerca i navega per categories des del mòbil.",
@@ -18,13 +18,13 @@ export const ca = {
   nav: {
     label: "Navegació principal",
     links: [
+      { href: "#floristeria", label: "Floristeria" },
       { href: "#qui-som", label: "Qui som" },
       { href: "#carta", label: "Carta" },
-      { href: "#floristeria", label: "Floristeria" },
       { href: "#ressenyes", label: "Ressenyes" },
       { href: "#contacte", label: "Contacte" },
     ],
-    cta: "Consulta la carta",
+    cta: "Truca'ns",
     menu: "Menú",
     close: "Tanca",
     menuLabel: "Menú de navegació",
@@ -32,10 +32,11 @@ export const ca = {
   },
   hero: {
     title: ["Hi ha moments", "que", "floreixen."],
-    lead: "Entre flors, cafès i petits plaers, descobreix un racó diferent a Valls.",
-    primary: "Descobreix la carta",
-    secondary: "Explora la floristeria",
+    lead: "Flors, plantes i detalls florals a Valls, i un cafè per quedar-t'hi una estona.",
+    primary: "Explora la floristeria",
+    secondary: "Descobreix la carta",
     ratingOf: "de 5 a Google",
+    ratingCountWord: "ressenyes",
     ratingCount: (count: number) => `${count} ressenyes`,
     ratingDate: "des. 2026",
     ratingLabel: (value: string, count: number) => `Valoració a Google: ${value} sobre 5, ${count} ressenyes, dada de desembre de 2026. Obre'n la fitxa.`,
@@ -94,7 +95,7 @@ export const ca = {
   },
   mobileBar: {
     label: "Accessos ràpids",
-    menu: "Carta",
+    menu: "Floristeria",
     call: "Truca",
     directions: "Com arribar-hi",
   },

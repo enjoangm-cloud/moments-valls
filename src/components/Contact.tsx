@@ -70,7 +70,6 @@ export function Contact() {
               </a>
             </div>
             {mount ? <iframe className="map__frame" title={t.contact.mapTitle} src={business.maps.embedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" onLoad={() => setLoaded(true)} /> : null}
-            <div className="map__tint" aria-hidden="true" />
           </div>
           <div className="map__shelf" />
           <a className="link-tija map__open" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer">

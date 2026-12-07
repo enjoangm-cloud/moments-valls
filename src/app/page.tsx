@@ -14,7 +14,7 @@ import { getDictionary } from "@/content/ca";
 /** Dades estructurades basades només en informació verificada (sense valoració: és una dada facilitada, no verificable). */
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": ["CafeOrCoffeeShop", "Florist"],
+  "@type": ["Florist", "CafeOrCoffeeShop"],
   name: business.name,
   url: business.siteUrl,
   telephone: business.phone.e164,
@@ -37,10 +37,10 @@ export default function Home() {
       <Nav nav={t.nav} />
       <main id="contingut">
         <Hero t={t} />
+        <Flowers />
         <Terrace t={t} />
         <Kitchen t={t} />
         <CartaTaste />
-        <Flowers />
         <Reviews />
         <Contact />
       </main>

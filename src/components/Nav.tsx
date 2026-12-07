@@ -7,7 +7,7 @@ import { RetolLinia } from "@/components/art/Art";
 import { business, telHref } from "@/data/business";
 import type { Dictionary } from "@/content/ca";
 
-const SECTIONS = ["qui-som", "carta", "floristeria", "ressenyes", "contacte"];
+const SECTIONS = ["floristeria", "qui-som", "carta", "ressenyes", "contacte"];
 
 export function Nav({ nav }: { nav: Dictionary["nav"] }) {
   const [open, setOpen] = useState(false);

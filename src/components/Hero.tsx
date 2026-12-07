@@ -3,6 +3,7 @@ import { business } from "@/data/business";
 import { TassaFloreix } from "@/components/art/Art";
 import { Frame } from "@/components/Frame";
 import { ArrowButton } from "@/components/Buttons";
+import { CountUp } from "@/components/CountUp";
 import type { Dictionary } from "@/content/ca";
 
 export function Hero({ t }: { t: Dictionary }) {
@@ -25,8 +26,8 @@ export function Hero({ t }: { t: Dictionary }) {
           </h1>
           <p className="hero__lead">{t.hero.lead}</p>
           <div className="hero__actions">
-            <ArrowButton href="/carta">{t.hero.primary}</ArrowButton>
-            <a className="link-tija" href="#floristeria">
+            <ArrowButton href="#floristeria">{t.hero.primary}</ArrowButton>
+            <a className="link-tija" href="/carta">
               {t.hero.secondary}
             </a>
           </div>
@@ -45,9 +46,13 @@ export function Hero({ t }: { t: Dictionary }) {
           <a className="rating-tag" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer" aria-label={t.hero.ratingLabel(value, business.rating.count)}>
             <span className="rating-tag__thread" aria-hidden="true" />
             <span className="rating-tag__card">
-              <span className="rating-tag__value num">{value}</span>
+              <span className="rating-tag__value num">
+                <CountUp value={business.rating.value} decimals={1} delay={900} />
+              </span>
               <span className="rating-tag__line">{t.hero.ratingOf}</span>
-              <span className="rating-tag__line num">{t.hero.ratingCount(business.rating.count)}</span>
+              <span className="rating-tag__line num">
+                <CountUp value={business.rating.count} delay={900} duration={1700} /> {t.hero.ratingCountWord}
+              </span>
               <span className="rating-tag__date">{t.hero.ratingDate}</span>
             </span>
           </a>

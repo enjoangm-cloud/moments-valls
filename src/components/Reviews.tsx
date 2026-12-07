@@ -3,6 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import BlurText from "@/components/react-bits/BlurText/BlurText";
 import { Frame } from "@/components/Frame";
+import { CountUp } from "@/components/CountUp";
 import { business } from "@/data/business";
 import { reviews } from "@/data/reviews";
 import { getDictionary } from "@/content/ca";
@@ -32,8 +33,8 @@ export function Reviews() {
     <section id="ressenyes" className="field field--ink reviews">
       <div className="container reviews__grid">
         <div className="reviews__figure">
-          <p className="reviews__big num" aria-hidden="true">
-            {value}
+          <p className="reviews__big num">
+            <CountUp value={business.rating.value} decimals={1} duration={1900} />
           </p>
           <p className="reviews__context">
             <span>{t.reviews.ofFive}</span>

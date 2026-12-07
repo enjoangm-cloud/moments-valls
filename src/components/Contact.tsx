@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- el segell és un SVG propi de mida fixa */
+import { ScrollText } from "@/components/ScrollText";
 import { useEffect, useRef, useState } from "react";
 import { business, telHref } from "@/data/business";
 import { RetolLinia } from "@/components/art/Art";
@@ -36,9 +37,11 @@ export function Contact() {
       <div className="container contact__grid">
         <div className="contact__text">
           <h2 className="contact__title">
-            <span>{a.street}</span>
+            <span>
+              <ScrollText text={a.street} />
+            </span>
             <span className="contact__city">
-              {a.postalCode} {a.city}
+              <ScrollText text={`${a.postalCode} ${a.city}`} delay={90} />
             </span>
           </h2>
           <a className="contact__phone" href={telHref}>

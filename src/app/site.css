@@ -45,6 +45,20 @@
 [data-mask-reveal="pending"] { clip-path: inset(100% 0 0 0); }
 [data-mask-reveal="pending"] img { scale: 1.08; }
 [data-mask-reveal="in"] { clip-path: inset(0); transition: clip-path 820ms var(--ease-mask); }
+/* blocs que pugen i es resolen en entrar al viewport (Reveal.tsx); sense JS o amb reduced-motion es veuen directament */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal="pending"] { opacity: 0; translate: 0 22px; filter: blur(6px); }
+  [data-reveal="in"] { opacity: 1; translate: 0 0; filter: blur(0); transition: opacity 700ms var(--ease-out-soft) var(--d, 0ms), translate 800ms var(--ease-out-soft) var(--d, 0ms), filter 700ms var(--ease-out-soft) var(--d, 0ms); }
+}
+/* les fotos grans es desplacen una mica diferent del text mentre es fa scroll */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
+    .kitchen__b, .kitchen__c, .kitchen__d { animation: drift-y linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    .kitchen__d { --drift: 44px; }
+    .kitchen__b { --drift: 36px; }
+  }
+}
+@keyframes drift-y { from { translate: 0 var(--drift, 28px); } to { translate: 0 calc(-1 * var(--drift, 28px)); } }
 .frame__caption { margin-top: var(--space-sm); font-size: var(--t-small); color: var(--c-muted); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color 200ms var(--ease-press), text-decoration-color 200ms var(--ease-press); }
 .field--ink .frame__caption { color: var(--c-muted-on-ink); }
 @media (hover: hover) and (pointer: fine) {
@@ -158,20 +172,17 @@ html[data-menu="open"] .mobilebar, body:has(input:focus) .mobilebar { transform:
 
 /* ============ 2 · la terrassa ============ */
 .terrace { padding-block: var(--space-4xl) var(--space-2xl); }
-.terrace__text, .terrace__main, .terrace__second, .terrace__sep { grid-column: 1 / -1; }
+.terrace__text, .terrace__main, .terrace__sep { grid-column: 1 / -1; }
 .terrace__title { font-size: var(--t-h2); line-height: 0.98; letter-spacing: var(--tracking-display); }
 .terrace__line { display: block; }
 .terrace__text .lead-text { margin-top: var(--space-lg); }
 .terrace__text .services-line { margin-top: var(--space-md); }
 .terrace__main { width: 84%; margin-top: var(--space-xl); }
-.terrace__second { width: 56%; justify-self: end; margin-top: calc(-1 * var(--space-2xl) + var(--space-xs)); position: relative; z-index: 2; }
 .terrace__sep { width: 100%; height: auto; margin-top: var(--space-3xl); color: var(--c-ink); }
-@media (max-width: 22.5rem) { .terrace__second { display: none; } }
 @media (min-width: 64rem) {
   .terrace { padding-block: var(--space-6xl) var(--space-3xl); }
   .terrace__main { grid-column: 1 / 6; grid-row: 1 / 3; width: auto; max-width: 480px; margin-top: calc(-1 * (var(--space-6xl) + var(--space-2xl))); position: relative; z-index: 4; }
   .terrace__text { grid-column: 7 / 13; grid-row: 1; }
-  .terrace__second { grid-column: 9 / 13; grid-row: 2; width: min(100%, 250px); justify-self: start; margin-top: var(--space-3xl); padding-bottom: var(--space-sm); border-bottom: var(--shelf) solid var(--c-ink); }
   .terrace__sep { grid-row: 3; }
 }
 

@@ -5,6 +5,8 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Search } from "lucide-react";
 import { carta } from "@/data/carta";
 import { Frame } from "@/components/Frame";
+import { ScrollText } from "@/components/ScrollText";
+import { Reveal } from "@/components/Reveal";
 import { ArrowButton } from "@/components/Buttons";
 import { Margarida } from "@/components/art/Art";
 import { countItems, flatten, priceText, search, type FlatItem } from "@/lib/carta-utils";
@@ -47,11 +49,13 @@ export function CartaTaste() {
           <h2 className="taste__title">
             {t.taste.title.map((line) => (
               <span key={line} className="taste__line">
-                {line}{" "}
+                <ScrollText text={line} />{" "}
               </span>
             ))}
           </h2>
-          <p className="taste__lead">{t.taste.lead}</p>
+          <Reveal as="p" className="taste__lead" delay={160}>
+            {t.taste.lead}
+          </Reveal>
         </div>
 
         <form className="taste__search search" action="/carta" method="get" role="search">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import { ScrollText } from "@/components/ScrollText";
 import BlurText from "@/components/react-bits/BlurText/BlurText";
 import { Frame } from "@/components/Frame";
 import { CountUp } from "@/components/CountUp";
@@ -42,12 +43,14 @@ export function Reviews() {
           </p>
           <span className="visually-hidden">{t.hero.ratingLabel(value, business.rating.count)}</span>
           <div className="reviews__cup">
-            <Frame slug="cafe-galeta" sizes="220px" mask="tassa" ratio="1 / 1" alt="" />
+            <Frame slug="esmorzar" sizes="220px" mask="tassa" ratio="1 / 1" alt="" position="22% 58%" />
           </div>
         </div>
 
         <div className="reviews__stage">
-          <h2 className="reviews__title">{t.reviews.title}</h2>
+          <h2 className="reviews__title">
+            <ScrollText text={t.reviews.title} />
+          </h2>
           <div className="quote-stack">
             {reviews.map((r, n) => (
               <blockquote key={r.author} className="quote" data-on={n === i} id={`quote-${n}`} role="tabpanel" aria-labelledby={`rev-tab-${n}`}>

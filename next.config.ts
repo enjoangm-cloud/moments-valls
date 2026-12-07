@@ -30,8 +30,12 @@ const csp = [
   "worker-src 'self' blob:",
 ].join("; ");
 
-/** true = només informa a la consola (Content-Security-Policy-Report-Only); false = bloqueja. */
-const CSP_REPORT_ONLY = process.env.CSP_ENFORCE !== "true";
+/**
+ * Per defecte la CSP bloqueja. Amb CSP_REPORT_ONLY=true (variable d'entorn) només informa a la consola:
+ * útil per provar canvis nous (una animació, un tercer) sense trencar la web.
+ * Verificada en local i a producció, amb la política només informant: 0 violacions a la home i a /carta.
+ */
+const CSP_REPORT_ONLY = process.env.CSP_REPORT_ONLY === "true";
 
 const securityHeaders = [
   { key: CSP_REPORT_ONLY ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy", value: csp },

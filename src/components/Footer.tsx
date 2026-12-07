@@ -1,63 +1,48 @@
-import Link from "next/link";
+/* eslint-disable @next/next/no-img-element -- el segell és un SVG propi de mida fixa */
 import { business, telHref } from "@/data/business";
+import { RetolLinia } from "@/components/art/Art";
 import type { Dictionary } from "@/content/ca";
 
 export function Footer({ t }: { t: Dictionary }) {
-  const { address, social } = business;
+  const a = business.address;
   return (
-    <footer className="footer field-olive2">
-      <div className="container footer__grid">
-        <div className="footer__brand">
-          <p className="footer__wordmark">{business.shortName}</p>
-          <p className="footer__blurb">{t.footer.blurb}</p>
+    <footer className="field field--lime footer">
+      <div className="container">
+        <div className="footer__top">
+          <img className="footer__segell" src="/art/segell-tinta.svg" alt="" width={140} height={140} />
+          <RetolLinia className="footer__retol" aria-hidden="true" style={{ "--accent": "var(--c-terra)" } as React.CSSProperties} />
         </div>
-
-        <nav aria-label={t.footer.navTitle} className="footer__col">
-          <h2 className="footer__title">{t.footer.navTitle}</h2>
-          <ul>
+        <div className="footer__shelf" />
+        <div className="footer__row">
+          <div className="footer__group">
+            <p className="footer__tagline">{t.footer.blurb}</p>
+            <address className="footer__address">
+              {a.street}
+              <br />
+              {a.postalCode} {a.city}
+            </address>
+          </div>
+          <nav className="footer__nav" aria-label={t.footer.navTitle}>
             {t.nav.links.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href}>{l.label}</Link>
-              </li>
+              <a key={l.href} href={l.href}>
+                {l.label}
+              </a>
             ))}
-          </ul>
-        </nav>
-
-        <div className="footer__col">
-          <h2 className="footer__title">{t.footer.contactTitle}</h2>
-          <address>
-            {address.street}
-            <br />
-            {address.postalCode} {address.city}
-          </address>
-          <p>
-            <a href={telHref} className="num">
-              {business.phone.display}
+          </nav>
+          <div className="footer__group footer__social">
+            <a href={telHref}>{business.phone.display}</a>
+            <a href={business.social.instagram.url} target="_blank" rel="noopener noreferrer">
+              Instagram {business.social.instagram.handle}
             </a>
-          </p>
-          <p>
-            <a href={business.maps.directionsUrl} target="_blank" rel="noopener noreferrer">
-              {t.contact.directions}
+            <a href={business.social.facebook.url} target="_blank" rel="noopener noreferrer">
+              Facebook
             </a>
-          </p>
-        </div>
-
-        <div className="footer__col">
-          <h2 className="footer__title">{t.footer.socialTitle}</h2>
-          <ul>
-            <li>
-              <a href={social.instagram.url} target="_blank" rel="noopener noreferrer">
-                Instagram
-              </a>
-            </li>
-            <li>
-              <a href={social.facebook.url} target="_blank" rel="noopener noreferrer">
-                Facebook
-              </a>
-            </li>
-          </ul>
+          </div>
         </div>
       </div>
+      <p className="footer__wordmark" aria-hidden="true">
+        {business.shortName}
+      </p>
     </footer>
   );
 }

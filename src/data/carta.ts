@@ -101,6 +101,7 @@ export const carta: Carta = {
         },
         {
           id: "cafes-dolc",
+          title: "Dolç",
           items: [
             it("croissant", "Croissant", 2.1),
             it("croissant-mini-xoco", "Croissant mini xoco", 0.9),

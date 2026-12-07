@@ -1,10 +1,9 @@
-/* Hallmark · shape: Un dia de moments, en una sola columna de lectura · genre: editorial · theme: custom (by request: paleta crema, serif editorial i terracota fixada per la brief) · job: visit · idea: "La web es llegeix com un dia a Moments: el cafè, l'esmorzar, el vermut i les flors, cada moment amb la seva fotografia i el seu color." · vibe: "cafeteria mediterrània amb olor de flors"
- * paper: oklch(95.5% 0.028 95) · accent: oklch(50% 0.14 40) · display: Gloock · body: Geist · hero: titular gran a l'esquerra, facana vertical a la dreta amb dues fotos petites (cafè i roses) que la sostenen · nav: edge-aligned, marca i accions · footer: marca sobre un camp d'oliva fosc · imagery: les fotografies reals de Moments · signature: la retolació verd llima de la facana, amb la tassa i la planta, a la primera pantalla
- * axes: light/roman-serif/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, les fotos són d'origen i resolució desiguals; es compensa amb retalls i mides limitades, mai ampliant */
-/* Hallmark · waive 65 · cream paper, Gloock display and a clay accent, the three axes the lint names · la brief de Moments demana literalment crema, serif editorial i terracota, i la paleta surt del logotip verd llima de la façana */
-/* Hallmark · answered F4 · btn--lime només existeix sobre el camp d'oliva (floristeria i menú mòbil), on el botó oliva no es veuria; a cada pantalla hi ha un sol botó ple */
-/* Hallmark · dismissed 25 · són citacions de ressenyes i una crida curta en serif gran, no prosa llarga; es llegeixen en 4 o 5 línies */
+/* Hallmark · shape: El rètol, un prestatge on seuen la tassa i el test · genre: editorial · theme: custom (by request: redisseny de la web de Moments a partir del rètol llima de la façana) · job: visit · idea: "La web és el rètol de la façana fet sistema: un prestatge on hi ha una flor i una tassa, i el vapor floreix." · vibe: "cafeteria de barri amb flors, color de rètol"
+ * paper: oklch(96.5% 0.012 100) · accent: oklch(58% 0.21 358) · display: Caprasimo · body: Bricolage Grotesque · hero: camp llima, titular enorme a l'esquerra, la tassa que floreix i la façana recolzades al mateix prestatge · nav: transparent sobre el llima, wordmark i telèfon · footer: camp llima amb el wordmark gegant tallat per la vora · imagery: les fotografies reals de Moments, amb màscares de tassa i de test · signature: el vapor de la tassa es dibuixa, es converteix en tija i floreix
+ * axes: light/roman-serif/chromatic · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, les fotos són de baixa resolució; es limiten a la mida màxima i la identitat la porten el color, la tipografia i els SVG */
+/* Hallmark · answered F4 · el botó clavell només existeix a la floristeria, on és la crida pròpia d'aquell camp; a la resta de pantalles hi ha un sol botó ple */
+/* Hallmark · dismissed 25 · són una cita de ressenya i línies curtes en gran, no prosa llarga */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css";

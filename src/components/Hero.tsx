@@ -1,46 +1,56 @@
-import Link from "next/link";
-import BlurText from "@/components/react-bits/BlurText/BlurText";
-import { Photo } from "@/components/Photo";
-import { Stars } from "@/components/Stars";
+import { Fragment } from "react";
 import { business } from "@/data/business";
+import { TassaFloreix } from "@/components/art/Art";
+import { Frame } from "@/components/Frame";
+import { ArrowButton } from "@/components/Buttons";
 import type { Dictionary } from "@/content/ca";
 
-const fmt = (n: number) => String(n).replace(".", ",");
-
 export function Hero({ t }: { t: Dictionary }) {
-  const { rating } = business;
+  const value = business.rating.value.toString().replace(".", ",");
   return (
-    <section id="inici" className="hero" aria-labelledby="hero-title">
+    <section id="inici" className="field field--lime hero">
       <div className="container hero__grid">
         <div className="hero__text">
-          <h1 id="hero-title" className="display hero__title" data-blur>
-            <BlurText text={t.hero.title} trigger="load" delay={90} stepDuration={0.32} blur={8} distance={22} direction="bottom" />
+          <h1 className="hero__title">
+            {t.hero.title.map((line, i) => (
+              <Fragment key={line}>
+                <span className="mask-line" data-line={i}>
+                  <span className="mask-line__in" style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
+                    {line}
+                  </span>
+                </span>
+                {i < t.hero.title.length - 1 ? " " : null}
+              </Fragment>
+            ))}
           </h1>
-          <p className="lead">{t.hero.lead}</p>
-          <div className="actions">
-            <Link href="/carta" className="btn btn--primary">
-              {t.hero.primary}
-            </Link>
-            <Link href="#floristeria" className="btn btn--secondary">
+          <p className="hero__lead">{t.hero.lead}</p>
+          <div className="hero__actions">
+            <ArrowButton href="/carta">{t.hero.primary}</ArrowButton>
+            <a className="link-tija" href="#floristeria">
               {t.hero.secondary}
-            </Link>
+            </a>
           </div>
-          <Link href="#ressenyes" className="rating-line">
-            <Stars value={rating.value} />
-            <span>{t.hero.ratingText(fmt(rating.value), rating.count)}</span>
-          </Link>
         </div>
 
-        <div className="hero__media">
-          <div className="hero__main photo">
-            <Photo slug="facana" priority sizes="(min-width: 960px) 40vw, 92vw" />
+        <div className="hero__scene">
+          <div className="hero__cup" aria-hidden="true">
+            <TassaFloreix className="tassa-art" style={{ "--accent": "var(--c-clavell)" } as React.CSSProperties} />
           </div>
-          <div className="hero__inset hero__inset--cafe photo">
-            <Photo slug="cafe-galeta" alt="" sizes="(min-width: 960px) 13vw, 28vw" />
+          <div className="hero__facana">
+            <Frame slug="facana" sizes="(min-width: 1024px) 520px, 64vw" ratio="4 / 5" priority alt={undefined} />
           </div>
-          <div className="hero__inset hero__inset--roses photo">
-            <Photo slug="roses" alt="" sizes="(min-width: 960px) 13vw, 28vw" />
+          <div className="hero__roses" aria-hidden="true">
+            <Frame slug="roses" sizes="190px" mask="test" ratio="1 / 1" alt="" />
           </div>
+          <a className="rating-tag" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer" aria-label={t.hero.ratingLabel(value, business.rating.count)}>
+            <span className="rating-tag__thread" aria-hidden="true" />
+            <span className="rating-tag__card">
+              <span className="rating-tag__value num">{value}</span>
+              <span className="rating-tag__line">{t.hero.ratingOf}</span>
+              <span className="rating-tag__line num">{t.hero.ratingCount(business.rating.count)}</span>
+              <span className="rating-tag__date">{t.hero.ratingDate}</span>
+            </span>
+          </a>
         </div>
       </div>
     </section>

@@ -1,47 +1,73 @@
-import { Stars } from "@/components/Stars";
+"use client";
+
+import { useRef, useState, type KeyboardEvent } from "react";
+import BlurText from "@/components/react-bits/BlurText/BlurText";
+import { Frame } from "@/components/Frame";
 import { business } from "@/data/business";
 import { reviews } from "@/data/reviews";
-import type { Dictionary } from "@/content/ca";
+import { getDictionary } from "@/content/ca";
 
-const fmt = (n: number) => String(n).replace(".", ",");
 
-export function Reviews({ t }: { t: Dictionary }) {
-  const { rating } = business;
+export function Reviews() {
+  const t = getDictionary();
+  const [i, setI] = useState(0);
+  const [touched, setTouched] = useState(false);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const value = business.rating.value.toString().replace(".", ",");
+
+  const pick = (n: number, focus = false) => {
+    setI(n);
+    setTouched(true);
+    if (focus) tabs.current[n]?.focus();
+  };
+  const onKey = (e: KeyboardEvent, n: number) => {
+    const c = reviews.length;
+    const to = e.key === "ArrowRight" ? (n + 1) % c : e.key === "ArrowLeft" ? (n - 1 + c) % c : e.key === "Home" ? 0 : e.key === "End" ? c - 1 : -1;
+    if (to < 0) return;
+    e.preventDefault();
+    pick(to, true);
+  };
+
   return (
-    <section id="ressenyes" className="section reviews" aria-labelledby="reviews-title">
+    <section id="ressenyes" className="field field--ink reviews">
       <div className="container reviews__grid">
-        <div className="reviews__head">
-          <h2 id="reviews-title" className="section-title">
-            {t.reviews.title}
-          </h2>
-          <div className="reviews__score">
-            <Stars value={rating.value} size={26} />
-            <p className="body-lg">{t.reviews.summary(fmt(rating.value), rating.count)}</p>
-            <p className="reviews__note">Dada de Google Maps, desembre de 2026.</p>
-            <a href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-              {t.reviews.link}
-            </a>
+        <div className="reviews__figure">
+          <p className="reviews__big num" aria-hidden="true">
+            {value}
+          </p>
+          <p className="reviews__context">
+            <span>{t.reviews.ofFive}</span>
+            <span className="reviews__provided">{t.reviews.provided}</span>
+          </p>
+          <span className="visually-hidden">{t.hero.ratingLabel(value, business.rating.count)}</span>
+          <div className="reviews__cup">
+            <Frame slug="cafe-galeta" sizes="220px" mask="tassa" ratio="1 / 1" alt="" />
           </div>
         </div>
 
-        <ul className="quotes">
-          {reviews.map((r, i) => (
-            <li key={r.author} className={`quote quote--${i + 1}`}>
-              <figure>
-                <blockquote>
-                  <p>{r.text}</p>
-                </blockquote>
-                <figcaption>
-                  <Stars value={r.stars} size={15} />
-                  <span className="quote__author">
-                    {r.author}
-                    <span className="visually-hidden">, {r.stars} estrelles</span>
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
+        <div className="reviews__stage">
+          <h2 className="reviews__title">{t.reviews.title}</h2>
+          <div className="quote-stack">
+            {reviews.map((r, n) => (
+              <blockquote key={r.author} className="quote" data-on={n === i} id={`quote-${n}`} role="tabpanel" aria-labelledby={`rev-tab-${n}`}>
+                <p className="quote__text">
+                  {n === i && touched ? <BlurText key={`${i}-${touched}`} text={r.text} trigger="load" className="quote__blur" animateBy="words" delay={18} blur={6} distance={6} stepDuration={0.42} /> : r.text}
+                </p>
+              </blockquote>
+            ))}
+          </div>
+          <div className="reviews__authors" role="tablist" aria-label={t.reviews.tabsLabel}>
+            {reviews.map((r, n) => (
+              <button key={r.author} ref={(el) => { tabs.current[n] = el; }} type="button" role="tab" id={`rev-tab-${n}`} aria-selected={n === i} aria-controls={`quote-${n}`} tabIndex={n === i ? 0 : -1} className="reviews__author" onClick={() => pick(n)} onKeyDown={(e) => onKey(e, n)}>
+                {r.author}
+              </button>
+            ))}
+          </div>
+          <p className="reviews__stars">{t.reviews.allFive}</p>
+          <a className="link-tija link-tija--lime" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer">
+            {t.reviews.link}
+          </a>
+        </div>
       </div>
     </section>
   );

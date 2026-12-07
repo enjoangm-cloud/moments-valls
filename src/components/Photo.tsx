@@ -7,10 +7,11 @@ interface PhotoProps {
   priority?: boolean;
   className?: string;
   alt?: string;
+  position?: string;
 }
 
 /** Imatge responsive amb dimensions intrínseques (sense salts de maquetació) i enquadrament propi. */
-export function Photo({ slug, sizes, priority = false, className, alt }: PhotoProps) {
+export function Photo({ slug, sizes, priority = false, className, alt, position }: PhotoProps) {
   const p = getPhoto(slug);
   return (
     <img
@@ -24,7 +25,7 @@ export function Photo({ slug, sizes, priority = false, className, alt }: PhotoPr
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
-      style={{ objectPosition: p.position }}
+      style={{ objectPosition: position ?? p.position }}
     />
   );
 }

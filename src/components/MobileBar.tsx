@@ -1,22 +1,36 @@
-import Link from "next/link";
-import { MapPin, Phone, UtensilsCrossed } from "lucide-react";
-import { business, telHref } from "@/data/business";
-import type { Dictionary } from "@/content/ca";
+"use client";
 
-/** Barra inferior discreta, només en mòbil: els tres camins principals a un toc. */
-export function MobileBar({ t }: { t: Dictionary }) {
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { business, telHref } from "@/data/business";
+import { getDictionary } from "@/content/ca";
+
+/** Barra inferior només en mòbil: apareix quan el hero ja no és visible. */
+export function MobileBar() {
+  const t = getDictionary();
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const hero = document.getElementById("inici");
+    const foot = document.querySelector("footer");
+    if (!hero) return;
+    let heroIn = true;
+    let footIn = false;
+    const apply = () => setShow(!heroIn && !footIn);
+    const a = new IntersectionObserver(([e]) => { heroIn = e.isIntersecting; apply(); });
+    const b = new IntersectionObserver(([e]) => { footIn = e.isIntersecting; apply(); }, { threshold: 0.35 });
+    a.observe(hero);
+    if (foot) b.observe(foot);
+    return () => { a.disconnect(); b.disconnect(); };
+  }, []);
   return (
-    <nav className="mobile-bar" aria-label={t.mobileBar.label}>
-      <Link href="/carta" className="mobile-bar__item">
-        <UtensilsCrossed size={20} strokeWidth={1.75} aria-hidden="true" />
+    <nav className="mobilebar" data-show={show} aria-label={t.mobileBar.label}>
+      <Link href="/carta" prefetch={false} className="mobilebar__item mobilebar__item--main">
         <span>{t.mobileBar.menu}</span>
       </Link>
-      <a href={telHref} className="mobile-bar__item">
-        <Phone size={20} strokeWidth={1.75} aria-hidden="true" />
+      <a href={telHref} className="mobilebar__item">
         <span>{t.mobileBar.call}</span>
       </a>
-      <a href={business.maps.directionsUrl} target="_blank" rel="noopener noreferrer" className="mobile-bar__item">
-        <MapPin size={20} strokeWidth={1.75} aria-hidden="true" />
+      <a href={business.maps.directionsUrl} target="_blank" rel="noopener noreferrer" className="mobilebar__item">
         <span>{t.mobileBar.directions}</span>
       </a>
     </nav>

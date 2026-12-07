@@ -1,73 +1,80 @@
-import Link from "next/link";
-import { MapPin, Phone, UtensilsCrossed } from "lucide-react";
+"use client";
+
+/* eslint-disable @next/next/no-img-element -- el segell és un SVG propi de mida fixa */
+import { useEffect, useRef, useState } from "react";
 import { business, telHref } from "@/data/business";
-import type { Dictionary } from "@/content/ca";
+import { RetolLinia } from "@/components/art/Art";
+import { ArrowButton } from "@/components/Buttons";
+import { getDictionary } from "@/content/ca";
+import type { CSSProperties } from "react";
 
-export function Contact({ t }: { t: Dictionary }) {
-  const { address } = business;
+export function Contact() {
+  const t = getDictionary();
+  const a = business.address;
+  const box = useRef<HTMLDivElement>(null);
+  const [mount, setMount] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setMount(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <section id="contacte" className="section field-paper2 contact" aria-labelledby="contact-title">
+    <section id="contacte" className="field field--paper contact">
       <div className="container contact__grid">
-        <div className="contact__info">
-          <h2 id="contact-title" className="section-title">
-            {t.contact.title}
+        <div className="contact__text">
+          <h2 className="contact__title">
+            <span>{a.street}</span>
+            <span className="contact__city">
+              {a.postalCode} {a.city}
+            </span>
           </h2>
-
-          <dl className="contact__list">
-            <div>
-              <dt>{t.contact.addressLabel}</dt>
-              <dd>
-                <address>
-                  {address.street}
-                  <br />
-                  {address.postalCode} {address.city}, {address.region}
-                </address>
-              </dd>
-            </div>
-            <div>
-              <dt>{t.contact.phoneLabel}</dt>
-              <dd>
-                <a href={telHref} className="contact__phone num">
-                  {business.phone.display}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt>{t.contact.hoursLabel}</dt>
-              <dd>{t.contact.hoursText}</dd>
-            </div>
-            <div>
-              <dt>{t.contact.servicesLabel}</dt>
-              <dd>{business.services.map((s, i) => (i === 0 ? s : s.charAt(0).toLowerCase() + s.slice(1))).join(", ")}.</dd>
-            </div>
-          </dl>
-
-          <div className="actions">
-            <a href={business.maps.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn btn--primary btn--sm">
-              <MapPin size={18} strokeWidth={1.75} aria-hidden="true" />
+          <a className="contact__phone" href={telHref}>
+            {business.phone.display}
+          </a>
+          <p className="contact__hours">{t.contact.hours}</p>
+          <p className="contact__services">{t.contact.services}</p>
+          <div className="contact__actions">
+            <ArrowButton href={business.maps.directionsUrl}>
               {t.contact.directions}
-            </a>
-            <a href={telHref} className="btn btn--secondary btn--sm">
-              <Phone size={18} strokeWidth={1.75} aria-hidden="true" />
+            </ArrowButton>
+            <ArrowButton href={telHref} variant="ghost">
               {t.contact.call}
-            </a>
-            <Link href="/carta" className="btn btn--secondary btn--sm">
-              <UtensilsCrossed size={18} strokeWidth={1.75} aria-hidden="true" />
+            </ArrowButton>
+            <a className="link-tija" href="/carta">
               {t.contact.menu}
-            </Link>
+            </a>
           </div>
         </div>
 
         <div className="contact__map">
-          <iframe
-            title={t.contact.mapTitle}
-            src={business.maps.embedUrl}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
-          <a href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer" className="text-link contact__map-link">
-            {t.contact.mapFallback}
+          <img className="contact__segell" src="/art/segell-tinta.svg" alt="" width={112} height={112} />
+          <div ref={box} className="map" data-loaded={loaded}>
+            <div className="map__facade">
+              <RetolLinia aria-hidden="true" style={{ "--accent": "var(--c-terra)" } as CSSProperties} />
+              <p className="map__loading">{t.contact.mapLoading}</p>
+              <a className="link-tija" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer">
+                {t.contact.mapOpen}
+              </a>
+            </div>
+            {mount ? <iframe className="map__frame" title={t.contact.mapTitle} src={business.maps.embedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" onLoad={() => setLoaded(true)} /> : null}
+            <div className="map__tint" aria-hidden="true" />
+          </div>
+          <div className="map__shelf" />
+          <a className="link-tija map__open" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer">
+            {t.contact.mapOpen}
           </a>
         </div>
       </div>

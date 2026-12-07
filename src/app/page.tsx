@@ -1,8 +1,9 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { About } from "@/components/About";
-import { Gastronomy } from "@/components/Gastronomy";
-import { Floristeria } from "@/components/Floristeria";
+import { Terrace } from "@/components/Terrace";
+import { Kitchen } from "@/components/Kitchen";
+import { CartaTaste } from "@/components/CartaTaste";
+import { Flowers } from "@/components/Flowers";
 import { Reviews } from "@/components/Reviews";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -36,14 +37,15 @@ export default function Home() {
       <Nav nav={t.nav} />
       <main id="contingut">
         <Hero t={t} />
-        <About t={t} />
-        <Gastronomy t={t} />
-        <Floristeria t={t} />
-        <Reviews t={t} />
-        <Contact t={t} />
+        <Terrace t={t} />
+        <Kitchen t={t} />
+        <CartaTaste />
+        <Flowers />
+        <Reviews />
+        <Contact />
       </main>
       <Footer t={t} />
-      <MobileBar t={t} />
+      <MobileBar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

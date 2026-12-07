@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/gloock";
-import "@fontsource-variable/geist";
+import "@fontsource/caprasimo/latin-400.css";
+import "@fontsource/caprasimo/latin-ext-400.css";
+import "@fontsource-variable/bricolage-grotesque/standard.css";
 import "./globals.css";
 import { business } from "@/data/business";
 import { ca } from "@/content/ca";
@@ -29,12 +30,15 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f4efdc",
+  themeColor: "#d4d546",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ca">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <noscript>
           {/* Sense JavaScript, els titulars animats es mostren tal qual. */}

@@ -1,0 +1,10 @@
+# Configuració local de la CLI de Supabase (supabase start). No conté secrets.
+# Mantingues "project_id" igual al nom del projecte; la resta són valors segurs per defecte.
+project_id = "moments-valls"
+
+[auth]
+# Ningú pot crear-se un compte: l'únic usuari (el propietari) es convida des del tauler de Supabase.
+enable_signup = false
+
+[auth.email]
+enable_signup = false

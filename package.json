@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types scripts/test-carta-search.ts",
-    "images": "python3 scripts/process-images.py"
+    "test": "node --experimental-strip-types scripts/test-carta-search.ts && node --experimental-strip-types scripts/test-content-source.ts",
+    "images": "python3 scripts/process-images.py",
+    "test:db": "bash supabase/tests/run-local.sh"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",

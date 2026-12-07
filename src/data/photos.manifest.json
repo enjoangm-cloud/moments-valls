@@ -1,0 +1,226 @@
+{
+  "facana": {
+    "width": 968,
+    "height": 1010,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/facana-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/facana-800.webp"
+      },
+      {
+        "w": 968,
+        "src": "/img/facana-968.webp"
+      }
+    ]
+  },
+  "cava-torradetes": {
+    "width": 950,
+    "height": 1656,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/cava-torradetes-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/cava-torradetes-800.webp"
+      },
+      {
+        "w": 950,
+        "src": "/img/cava-torradetes-950.webp"
+      }
+    ]
+  },
+  "anxoves-vermut": {
+    "width": 907,
+    "height": 1733,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/anxoves-vermut-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/anxoves-vermut-800.webp"
+      },
+      {
+        "w": 907,
+        "src": "/img/anxoves-vermut-907.webp"
+      }
+    ]
+  },
+  "vermut-olives-terrassa": {
+    "width": 1015,
+    "height": 1549,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/vermut-olives-terrassa-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/vermut-olives-terrassa-800.webp"
+      },
+      {
+        "w": 1015,
+        "src": "/img/vermut-olives-terrassa-1015.webp"
+      }
+    ]
+  },
+  "clavells-terrassa": {
+    "width": 1015,
+    "height": 700,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/clavells-terrassa-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/clavells-terrassa-800.webp"
+      },
+      {
+        "w": 1015,
+        "src": "/img/clavells-terrassa-1015.webp"
+      }
+    ]
+  },
+  "patates-braves-aperol": {
+    "width": 1081,
+    "height": 1455,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/patates-braves-aperol-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/patates-braves-aperol-800.webp"
+      },
+      {
+        "w": 1081,
+        "src": "/img/patates-braves-aperol-1081.webp"
+      }
+    ]
+  },
+  "taronja-fruits-secs": {
+    "width": 1517,
+    "height": 1037,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/taronja-fruits-secs-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/taronja-fruits-secs-800.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/img/taronja-fruits-secs-1200.webp"
+      },
+      {
+        "w": 1517,
+        "src": "/img/taronja-fruits-secs-1517.webp"
+      }
+    ]
+  },
+  "escalivada-anxoves": {
+    "width": 1174,
+    "height": 1339,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/escalivada-anxoves-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/escalivada-anxoves-800.webp"
+      },
+      {
+        "w": 1174,
+        "src": "/img/escalivada-anxoves-1174.webp"
+      }
+    ]
+  },
+  "pota-de-pop": {
+    "width": 460,
+    "height": 758,
+    "variants": [
+      {
+        "w": 460,
+        "src": "/img/pota-de-pop-460.webp"
+      }
+    ]
+  },
+  "roses": {
+    "width": 761,
+    "height": 752,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/roses-480.webp"
+      },
+      {
+        "w": 761,
+        "src": "/img/roses-761.webp"
+      }
+    ]
+  },
+  "cafe-galeta": {
+    "width": 561,
+    "height": 723,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/cafe-galeta-480.webp"
+      },
+      {
+        "w": 561,
+        "src": "/img/cafe-galeta-561.webp"
+      }
+    ]
+  },
+  "taulell-narcisos": {
+    "width": 558,
+    "height": 723,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/taulell-narcisos-480.webp"
+      },
+      {
+        "w": 558,
+        "src": "/img/taulell-narcisos-558.webp"
+      }
+    ]
+  },
+  "esmorzar": {
+    "width": 449,
+    "height": 758,
+    "variants": [
+      {
+        "w": 449,
+        "src": "/img/esmorzar-449.webp"
+      }
+    ]
+  },
+  "plantes-entrada": {
+    "width": 560,
+    "height": 370,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/plantes-entrada-480.webp"
+      },
+      {
+        "w": 560,
+        "src": "/img/plantes-entrada-560.webp"
+      }
+    ]
+  }
+}

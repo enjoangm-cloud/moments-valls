@@ -35,7 +35,7 @@ base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'
 | # | Control | Estat | Evidència |
 |---|---|---|---|
 | 1 | Protecció de /admin | NO APLICA | No existeix cap ruta d'administració ni cap àrea privada |
-| 2 | Autorització per recurs / RLS | **OK (provat)** | RLS a les 6 taules; 32 comprovacions amb dades fictícies a `supabase/tests/01_rls.test.sql`; un `must_fail` i un recompte per cada rol (anon, member, admin). Provat amb mutacions: si es trenca un grant o un filtre, les proves fallen. **No provat a Supabase real** |
+| 2 | Autorització per recurs / RLS | **OK (provat)** | RLS a les 6 taules; 40 comprovacions + 10 restriccions de dades, amb dades fictícies, a `supabase/tests/01_rls.test.sql`; un `must_fail` i un recompte per cada rol (anon, member, admin). Provat amb mutacions: si es trenca un grant o un filtre, les proves fallen. **No provat a Supabase real** |
 | 3 | Credencials al navegador | OK | Només `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_INDEXABLE`, `NEXT_PUBLIC_SUPABASE_URL` i `..._PUBLISHABLE_KEY` (públiques per disseny). Cap clau secreta al codi (cerca de patrons al codi i a tots els commits: 0). `service_role`/`secret` només apareix com a nom de rol a l'SQL i a la documentació |
 | 4 | Manipulació de preus | NO APLICA | No hi ha compra. `price_cents` és opcional i `>= 0` (restricció verificada) |
 | 5 | Quantitats incorrectes | NO APLICA | No hi ha carret |
@@ -46,7 +46,7 @@ base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'
 | 10 | Prompt injection / agent d'IA | NO APLICA | No hi ha agent; mesures documentades a `docs/AREA-PRIVADA-IA.md` |
 | 11 | XSS | OK | 2 `dangerouslySetInnerHTML` (era 3): JSON-LD (amb `<` escapat, dades estàtiques) i un literal fix de 1 línia. Les dades de Supabase es validen (`toNovetat`) i es mostren com a text |
 | 12 | Pujada d'arxius | NO APLICA | No hi ha pujada. Prevista: bucket sense SVG, nom segur i mida, validats a la base de dades; el tipus real s'haurà de validar al servidor |
-| 13 | Secrets a Git | OK | Cap patró de clau a 17 commits ni a l'arbre; cap `.env` versionat (només `.env.example`). Només historial local (com abans) |
+| 13 | Secrets a Git | OK | Cap patró de clau a 18 commits ni a l'arbre; cap `.env` versionat (només `.env.example`). Només historial local (com abans) |
 | 14 | Injecció SQL | OK | L'app no escriu SQL: l'única consulta és una URL fixa a PostgREST (`content-source.ts`), amb host validat (`*.supabase.co` per https). Les polítiques i funcions SQL usen `search_path = ''` i cap SQL dinàmic |
 
 ### Controls addicionals

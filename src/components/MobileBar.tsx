@@ -23,7 +23,7 @@ export function MobileBar() {
   }, []);
   return (
     <nav className="mobilebar" data-show={show} aria-label={t.mobileBar.label}>
-      <a href="#floristeria" className="mobilebar__item mobilebar__item--main">
+      <a href="#cataleg" className="mobilebar__item mobilebar__item--main">
         <span>{t.mobileBar.menu}</span>
       </a>
       <a href={telHref} className="mobilebar__item">

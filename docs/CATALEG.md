@@ -1,37 +1,56 @@
-# Catàleg floral interactiu i encàrrecs
+# Catàleg floral immersiu i encàrrecs
 
-La segona secció de la floristeria de la pàgina d'inici (`#cataleg`) és un catàleg visual: un carrusel amb profunditat
-(arrossegar, fletxes del teclat, botons o triar per nom) on cada targeta és **un producte**, i sota hi ha la fitxa del
-producte actiu amb el botó **Encarregar per WhatsApp**. No és una botiga: no hi ha cistella ni pagaments.
+La secció `#cataleg` de la pàgina d'inici és el protagonista de la web: un **arc de rams** (centre gran, veïns més petits,
+caiguts i inclinats) que s'arrossega en temps real, amb el fons que canvia de color amb un revelat circular des del ram central,
+elements flotants (flors, fulles, pètals) del ram actiu i el nom que entra lletra a lletra. No és una botiga: no hi ha cistella ni pagaments.
+Substitueix la secció «Flors per regalar, plantes per tenir a casa», que s'ha eliminat.
 
-## Què hi ha ara (demo)
+## Com està fet
 
-- **8 productes d'EXEMPLE** a `src/data/cataleg.ts`: ram de roses vermelles, de lliris blancs, de tulipes, de flors de temporada,
-  de peònies, detall floral a mida, plantes d'interior i orquídies.
-- **Cap preu ni disponibilitat inventats.** Sense preu es mostra «Consulta el preu i la disponibilitat»; sense disponibilitat
-  no es mostra res. Quan el propietari en confirmi, s'omplen `priceCents` i `availability`.
-- **Fotos provisionals** a `public/improva/` (Unsplash, llicència Unsplash: ús comercial permès, sense atribució obligatòria).
-  Cada targeta mostra l'etiqueta «Foto de mostra» i el peu de la secció avisa que no són rams de Moments.
-- **Encàrrec per WhatsApp** (opció A, activa): obre `wa.me/34666698708` amb un missatge ja escrit amb el nom del producte i
-  espais per a la data, el pressupost i detalls. El client el veu i el pot canviar abans d'enviar: no s'envia res automàticament.
-  El propietari ha confirmat que el número té WhatsApp. Si un dia no fos així, es posa `business.whatsapp.confirmed = false`
-  (`src/data/business.ts`) i el botó passa a «Truca per encarregar».
-- **Formulari web (opció B): preparat a la base de dades, NO activat a la web.** Vegeu més avall.
-
-## Fotos de mostra: quines esborrar quan hi hagi les reals
-
-Tot el que és provisional s'identifica pel nom `improva`:
-
-| Element | Què és |
+| Peça | Fitxer |
 | --- | --- |
-| `public/improva/` | les 24 imatges WebP de prova |
-| `src/data/improva.manifest.json` | origen, autor i llicència de cada foto |
-| `scripts/process-improva.py` | descarrega i converteix les fotos de mostra |
-| `sample(...)` a `src/data/cataleg.ts` | cada producte que encara usa una foto de mostra |
+| Dades i configuració visual de cada ram (color, elements flotants) | `src/data/cataleg.ts` |
+| Carrusel, arrossegament, color, nom animat, fitxa | `src/components/Cataleg.tsx` |
+| Estils (`.cs*`) | `src/app/site.css`, bloc «catàleg floral immersiu» |
+| Textos | `src/content/ca.ts`, `cataleg` |
+| Enllaç d'encàrrec per WhatsApp | `src/lib/orders.ts` (sense canvis) |
+| Retalls transparents dels 8 rams | `scripts/process-cataleg.py` → `public/cataleg/*.webp`, `src/data/cataleg.manifest.json` |
+| Elements flotants (flors, fulles, pètals) | `scripts/process-cataleg-floats.py` → `public/cataleg/float/*.webp`, `src/data/cataleg-floats.manifest.json` |
 
-Per canviar-les: afegeix la foto real del producte a `scripts/process-images.py` (com la resta de fotos de Moments), crea la
-imatge del producte a `cataleg.ts` amb el seu `alt` real i `sample: false` (l'etiqueta «Foto de mostra» desapareix sola) i, quan
-no quedi cap `sample(...)`, esborra els tres fitxers/carpetes de la taula i l'import de `improva.manifest.json`.
+- **Motion** (`motion/react`) per a l'arrossegament, la inèrcia (ajust al ram més proper, 660 ms) i les transformacions; CSS per al
+  moviment orgànic dels elements flotants, el nom i el revelat de color (`clip-path` amb Web Animations API, 760 ms). Sense GSAP ni Three.js.
+- Geometria de l'arc: escala 1 / .74 / .52 / .36 i angle 0° / 8° / 15° / 22° (taules `SCALE`, `TILT`, `DROP`, `SPREAD_*` a `Cataleg.tsx`);
+  s'interpolen, de manera que un ram arrossegat passa de manera contínua d'una posició a l'altra.
+- Interacció: arrossegar (ratolí i tàctil, el moviment vertical de la pàgina no es bloqueja: `touch-action: pan-y`), fletxes grans,
+  clic en un ram del costat, fletxes de teclat, Inici/Fi, miniatures. No hi ha autoplay ni captura del scroll.
+- Colors de fons (text `#203125`, contrast ≥ 7.8:1; text secundari ≥ 5:1): roses rosa empolvorat, lliris crema, tulipes préssec,
+  temporada groc mantega, peònies rosa pàl·lid, detall lavanda, plantes verd salvia, orquídies malva.
+- Accessibilitat: el contingut és HTML real (un `article` per producte, els inactius amb `hidden`); el nom animat és decoratiu
+  (`aria-hidden`) i el títol accessible és a la fitxa; zona `role="status"` anuncia el ram actiu; elements flotants decoratius
+  (`aria-hidden`, sense clic); amb `prefers-reduced-motion` no hi ha moviment (el color canvia directament).
+- Rendiment: es pausen els moviments quan la secció no és visible; es precarreguen els elements flotants dels veïns; el primer ram
+  té prioritat i la resta es carreguen en lazy.
+
+## Substituir els rams de mostra pels reals
+
+Tots els productes porten `isDemo: true` (les imatges són retalls d'Unsplash, no rams de Moments; la fitxa diu «A la foto de mostra»
+i hi ha una nota a peu de secció). Per posar-hi un ram real:
+
+1. Fes una foto del ram sobre fons net i neutre, bona llum, sense reflexos.
+2. Afegeix-la a `SRC` de `scripts/process-cataleg.py` (retall transparent) i executa'l, o col·loca directament un WebP amb transparència a `public/cataleg/`.
+3. Si vols elements flotants propis (flors soltes, pètals, fulles del mateix ram), afegeix-los a `SPEC` de `scripts/process-cataleg-floats.py`.
+4. A `src/data/cataleg.ts`: canvia `image` (amb el seu `alt` real), `floralComposition` (només el que es confirmi), `floatingElements`,
+   `themeColor` si cal, i posa `isDemo: false`. El carrusel no es toca.
+5. Quan no quedi cap producte de mostra, la nota desapareix sola. Esborra `public/improva/`, `src/data/improva.manifest.json` i
+   `scripts/process-improva.py` (són de la versió anterior i ja no s'usen).
+
+Preus i disponibilitat: omple `priceCents` i `availability` quan el propietari els confirmi. Si no, es mostra «Consulta el preu i la disponibilitat.».
+
+## Fonts i llicències de les imatges de mostra
+
+Fotos d'Unsplash (llicència Unsplash: ús comercial permès, sense atribució obligatòria), retallades i tractades per a la demo.
+Cap és de Moments. Els elements flotants es treuen dels mateixos retalls (no hi ha fonts addicionals), excepte la margarida del ram de
+temporada, que reutilitza un retall de `public/botanica/` (també Unsplash; vegeu `docs/BOTANICA.md`).
 
 | Producte | Autor de la foto de mostra | Pàgina |
 | --- | --- | --- |

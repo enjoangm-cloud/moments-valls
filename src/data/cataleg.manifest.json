@@ -1,0 +1,98 @@
+{
+  "roses-vermelles": {
+    "src": "/cataleg/roses-vermelles.webp",
+    "width": 1100,
+    "height": 760,
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/0qdoRy8KwRg",
+      "author": "Tatiana Reusche",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "lliris-blancs": {
+    "src": "/cataleg/lliris-blancs.webp",
+    "width": 1100,
+    "height": 960,
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/HKaX84_IMmA",
+      "author": "Jerry Wang",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "tulipes": {
+    "src": "/cataleg/tulipes.webp",
+    "width": 1086,
+    "height": 1100,
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/vr8kXY3KWM8",
+      "author": "Grigorii Shcheglov",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "flors-de-temporada": {
+    "src": "/cataleg/flors-de-temporada.webp",
+    "width": 1100,
+    "height": 930,
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/74QmIJDTD-c",
+      "author": "Niklas Ohlrogge",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "peonies": {
+    "src": "/cataleg/peonies.webp",
+    "width": 794,
+    "height": 1100,
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/_DqCZ23ly7s",
+      "author": "Volodymyr Lymariev",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "detall-floral": {
+    "src": "/cataleg/detall-floral.webp",
+    "width": 1100,
+    "height": 744,
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/cpYD2MQ1DMI",
+      "author": "Volodymyr Lymariev",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "plantes-interior": {
+    "src": "/cataleg/plantes-interior.webp",
+    "width": 1100,
+    "height": 1079,
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/bwsTJMnhcwE",
+      "author": "feey",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "orquidies": {
+    "src": "/cataleg/orquidies.webp",
+    "width": 816,
+    "height": 907,
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/LLBHaRrsA2Y",
+      "author": "Pawel Czerwinski",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  }
+}

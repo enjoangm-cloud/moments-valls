@@ -25,27 +25,3 @@ export const heroScene: BotanicalItem[] = [
     mobile: { pos: { right: "-30px", bottom: "-64px" }, width: 80 },
   },
 ];
-
-export const seamHeroFlowers: BotanicalItem[] = [
-  {
-    name: "rosa-sola",
-    pos: { right: "11%", top: "-120" },
-    width: 112,
-    travel: [34, -30],
-    rotate: [5, -3],
-    reveal: [0.28, 0.62],
-    mobile: { hide: true },
-  },
-];
-
-export const flowersScene: BotanicalItem[] = [
-  {
-    name: "eucaliptus",
-    pos: { left: "-110px", top: "34%" },
-    width: 210,
-    travel: [60, -80],
-    rotate: [-6, 6],
-    flip: true,
-    mobile: { hide: true },
-  },
-];

@@ -28,7 +28,7 @@ export function Hero({ t }: { t: Dictionary }) {
           </h1>
           <p className="hero__lead">{t.hero.lead}</p>
           <div className="hero__actions">
-            <ArrowButton href="#floristeria">{t.hero.primary}</ArrowButton>
+            <ArrowButton href="#cataleg">{t.hero.primary}</ArrowButton>
             <a className="link-tija" href="/carta">
               {t.hero.secondary}
             </a>

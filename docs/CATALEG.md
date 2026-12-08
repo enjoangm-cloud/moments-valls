@@ -19,16 +19,18 @@ Substitueix la secció «Flors per regalar, plantes per tenir a casa», que s'ha
 
 - **Motion** (`motion/react`) per a l'arrossegament, la inèrcia (ajust al ram més proper, 500 ms) i les transformacions; CSS per al
   moviment orgànic dels elements flotants, el nom i el revelat de color (`clip-path` amb Web Animations API, 620 ms). Sense GSAP ni Three.js.
-- Geometria de l'arc: el ram central és escala 1; els veïns, ~0,54 (escriptori ample) o ~0,52 (mòbil, tauleta i escriptori amb fitxa
+- Geometria de l'arc: el ram central és escala 1; els veïns, ~0,46 (escriptori) o ~0,52 (mòbil, tauleta i escriptori amb fitxa
   lateral, on només «assomen»); la resta, amagats (taules `SCALE`, `TILT`, `DROP`, `SPREAD_*`, `FADE_*` a `Cataleg.tsx`). La profunditat és
   només escala, posició i una opacitat moderada: cap desenfocament. S'interpolen, de manera que un ram arrossegat passa de manera contínua.
-- **Composició** (escriptori ≥ 1024 px): ram gran a l'esquerra i fitxa comercial a la dreta (nom → preu → descripció → botó), de manera que
-  tot es veu junt fins i tot en 1366×768. En tauleta i mòbil, tot apilat: ram, nom, preu, descripció i botó. La mida `S` del ram es calcula
-  a partir de l'amplada de l'escenari i de l'alçada de la pantalla (funció `measure`); no hi ha cap alçada fixa.
+- **Composició** (tots els amples): el ram actiu és el protagonista, **centrat i gran**; a sota, el nom, el preu amb el botó «Encarregar aquest ram»
+  en línia, i la descripció subordinada; al final, miniatures i comptador. En escriptori (≥ 1024 px) hi ha, darrere del ram, el **nom en lletra
+  gran i molt tènue** (`.cs__bgword`, decoratiu) i un veí a cada costat, més petits (~0,46) i semitransparents; un tercer, més allunyat, només
+  si hi cap. En tauleta i mòbil no hi ha paraula de fons i els veïns només assomen. La mida `S` del ram es calcula a `measure()` perquè la
+  fitxa (nom + preu + botó) quedi a la vista en 1366×768 i 1440×900; no hi ha cap alçada fixa.
 - **Enquadrament normalitzat:** cada retall ocupa una àrea visual comparable (`frame()` a `Cataleg.tsx`: àrea constant sense estirar la
   imatge, amb límit d'amplada i d'alçada). Un ram ample queda més baix que un d'alt, però mai minúscul.
-- **Pedestal:** cada ram reposa sobre un pedestal ovalat (`.cs__obj::after`) que també tapa el tall pla que les fotos deixen a la base.
-  No hi ha cap màscara ni degradat sobre el ram.
+- **Base:** només una ombra de contacte molt suau sota el ram (`.cs__obj::after`, darrere de la imatge); cap disc, marc ni degradat sobre el producte.
+  Les mostres d'Unsplash tenen un tall pla a la part baixa; amb fotos reals desapareix.
 - **Elements flotants** (3 per ram en escriptori, 2-3 en mòbil): la posició és **relativa a la mida del ram** (`position.x` = desplaçament
   horitzontal del centre en fraccions de `S`, `position.y` = alçada del centre sobre la base, `scale` = amplada en fraccions de `S`), de manera que
   la composició és la mateixa a tot arreu. Es bloquegen dins de l'escenari (`clamp`) i es col·loquen als costats i a sobre, no sobre la silueta.
@@ -53,8 +55,7 @@ i hi ha una nota a peu de secció). Per posar-hi un ram real:
 1. Fes una foto del ram sobre fons net i neutre, bona llum, sense reflexos.
 2. Afegeix-la a `SRC` de `scripts/process-cataleg.py` (retall transparent) i executa'l, o col·loca directament un WebP amb transparència a `public/cataleg/`.
    Perquè quedin bé, el retall ha de conservar flors, fulles, tiges, embolcall i test sencers, sense màscares ni degradats a la base.
-   **Mai** apliquis un `fade_bottom` o una màscara per amagar un tall: el pedestal ja tapa la base plana. Si la foto talla el ram per baix
-   (com les mostres d'Unsplash), no és un problema: queda sobre el pedestal.
+   **Mai** apliquis un `fade_bottom` ni cap màscara per amagar un tall: millor una foto amb el ram sencer.
 3. Si vols elements flotants propis (flors soltes, pètals, fulles del mateix ram), afegeix-los a `SPEC` de `scripts/process-cataleg-floats.py`.
 4. A `src/data/cataleg.ts`: canvia `image` (amb el seu `alt` real), `floralComposition` (només el que es confirmi), `floatingElements`,
    `themeColor` si cal, i posa `isDemo: false`. El carrusel no es toca.

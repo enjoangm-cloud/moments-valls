@@ -23,9 +23,7 @@ Substitueix la secció «Flors per regalar, plantes per tenir a casa», que s'ha
   lateral, on només «assomen»); la resta, amagats (taules `SCALE`, `TILT`, `DROP`, `SPREAD_*`, `FADE_*` a `Cataleg.tsx`). La profunditat és
   només escala, posició i una opacitat moderada: cap desenfocament. S'interpolen, de manera que un ram arrossegat passa de manera contínua.
 - **Composició** (tots els amples): el ram actiu és el protagonista, **centrat i gran**; a sota, el nom, el preu amb el botó «Encarregar aquest ram»
-  en línia, i la descripció subordinada; al final, miniatures i comptador. En escriptori (≥ 1024 px) hi ha, darrere del ram, el **nom en lletra
-  gran i molt tènue** (`.cs__bgword`, decoratiu) i un veí a cada costat, més petits (~0,46) i semitransparents; un tercer, més allunyat, només
-  si hi cap. En tauleta i mòbil no hi ha paraula de fons i els veïns només assomen. La mida `S` del ram es calcula a `measure()` perquè la
+  en línia, i la descripció subordinada; al final, miniatures i comptador. En escriptori (≥ 1024 px) hi ha un veí a cada costat, més petits (~0,46) i semitransparents, i un tercer, més allunyat, només si hi cap. En tauleta i mòbil els veïns només assomen. La mida `S` del ram es calcula a `measure()` perquè la
   fitxa (nom + preu + botó) quedi a la vista en 1366×768 i 1440×900; no hi ha cap alçada fixa.
 - **Enquadrament normalitzat:** cada retall ocupa una àrea visual comparable (`frame()` a `Cataleg.tsx`: àrea constant sense estirar la
   imatge, amb límit d'amplada i d'alçada). Un ram ample queda més baix que un d'alt, però mai minúscul.
@@ -64,6 +62,9 @@ i hi ha una nota a peu de secció). Per posar-hi un ram real:
 
 Preus i disponibilitat: omple `priceCents` i `availability` quan el propietari els confirmi. Si no, es mostra «Consulta el preu i la disponibilitat.».
 
+**Memòria cau:** les imatges es serveixen amb 24 h de memòria cau; per això els manifests porten `?v=<hash>` al final de cada `src` (el calculen els
+scripts). Si canvies una foto i tornes a executar els scripts, el hash canvia i tothom veu la nova immediatament.
+
 ## Fonts i llicències de les imatges de mostra
 
 Fotos d'Unsplash (llicència Unsplash: ús comercial permès, sense atribució obligatòria), retallades i tractades per a la demo.
@@ -71,11 +72,11 @@ Cap és de Moments. Els elements flotants es treuen dels mateixos retalls (no hi
 sola i la camamilla, que reutilitzen retalls de `public/botanica/` (també Unsplash; vegeu `docs/BOTANICA.md`).
 
 **Origen de la difuminació antiga:** `process-cataleg.py` aplicava un `fade_bottom` que deixava transparent la part baixa de les roses, les
-peònies i el detall floral. S'ha tret (ara cap ram porta degradat) i les roses es retallen pel color perquè el model d'IA les confonia amb la malla blanca del fons.
+peònies i el detall floral. S'ha tret (ara cap ram porta degradat) i la foto antiga de les roses (un ram tallat pel marc, amb malla blanca) es va substituir per un ram rodó complet i net de fons.
 
 | Producte | Autor de la foto de mostra | Pàgina |
 | --- | --- | --- |
-| Roses vermelles | Tatiana Reusche | unsplash.com/photos/0qdoRy8KwRg |
+| Roses vermelles | Nick Karvounis | images.unsplash.com/photo-1512056495345-913a0c261dc8 |
 | Lliris blancs | Jerry Wang | unsplash.com/photos/HKaX84_IMmA |
 | Tulipes | Grigorii Shcheglov | unsplash.com/photos/vr8kXY3KWM8 |
 | Flors de temporada | Niklas Ohlrogge | unsplash.com/photos/74QmIJDTD-c |

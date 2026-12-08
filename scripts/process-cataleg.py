@@ -10,6 +10,7 @@ canviar-ne la ruta a src/data/cataleg.ts. Vegeu docs/CATALEG.md.
 
 Ús: pip install rembg onnxruntime scipy pillow numpy && python3 scripts/process-cataleg.py
 """
+import hashlib
 import io, json, os, urllib.request
 import numpy as np
 from PIL import Image
@@ -24,7 +25,7 @@ os.makedirs(OUT, exist_ok=True); os.makedirs(CACHE, exist_ok=True)
 
 # id: (id Unsplash, autor, pàgina, retall (x0,y0,x1,y1) en fracció, mida màxima, fade inferior en fracció d'alçada)
 SRC = {
-    "roses-vermelles": ("photo-1710344062551-d62090c55bbb", "Tatiana Reusche", "https://unsplash.com/photos/0qdoRy8KwRg", (0.10, 0.0, 1.0, 1.0), 1100, 0.0),
+    "roses-vermelles": ("photo-1512056495345-913a0c261dc8", "Nick Karvounis", "https://images.unsplash.com/photo-1512056495345-913a0c261dc8", (0.0, 0.0, 1.0, 1.0), 1100, 0.0),
     "lliris-blancs": ("photo-1749221479901-8c901e5150aa", "Jerry Wang", "https://unsplash.com/photos/HKaX84_IMmA", (0.15, 0.0, 0.88, 1.0), 1100, 0.0),
     "tulipes": ("photo-1742751577995-c43de6f64ba1", "Grigorii Shcheglov", "https://unsplash.com/photos/vr8kXY3KWM8", (0.0, 0.2, 0.85, 0.92), 1100, 0.0),
     "flors-de-temporada": ("photo-1531120364508-a6b656c3e78d", "Niklas Ohlrogge", "https://unsplash.com/photos/74QmIJDTD-c", (0.05, 0.0, 1.0, 1.0), 1100, 0.0),
@@ -145,53 +146,14 @@ def add_white_pot(crop_rgb, alpha, key):
     return alpha
 
 
-def cut_roses(crop):
-    """Roses: el treu-fons per IA se les menja (hi ha una malla blanca al darrere). Se segmenten pel color:
-    vermell saturat + verd de les fulles, es treu la malla per densitat de línies clares i es neteja la vora."""
-    a = np.array(crop).astype(float)
-    h, w = a.shape[:2]
-    r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    mx = a.max(2); mn = a.min(2); sat = (mx - mn) / (mx + 1e-6)
-    red = (r > g * 1.5) & (r > b * 1.5) & (sat > 0.45) & (r > 70)
-    green = (g > r + 6) & (g > b + 4) & (sat > 0.25) & (mx > 25)
-    dark = (mx < 90) & (g >= r) & (g >= b - 4) & (sat > 0.18)
-    m = ndi.binary_opening(ndi.binary_closing(red | green | dark, iterations=4), iterations=2)
-    lab, n = ndi.label(m); sz = ndi.sum(m, lab, range(1, n + 1))
-    m = np.isin(lab, [i + 1 for i, v in enumerate(sz) if v > m.size * 0.0025])
-    m = ndi.binary_fill_holes(ndi.binary_closing(m, iterations=6))
-    m[: int(h * 0.20)] = False  # tiges d'altres plantes al fons
-    core = ndi.binary_opening(m, structure=np.ones((3, 3)), iterations=9)
-    m = ndi.binary_dilation(core, iterations=6) & m
-    lab, n = ndi.label(m); sz = ndi.sum(m, lab, range(1, n + 1))
-    m = ndi.binary_fill_holes(np.isin(lab, [i + 1 for i, v in enumerate(sz) if v > m.size * 0.01]))
-    yy, xx = np.mgrid[0:h, 0:w]
-    reg = (xx > 0.60 * w) & (yy > 0.60 * h)
-    dens = ndi.uniform_filter(((mx > 105) & (sat < 0.30)).astype(float), 41)
-    mesh = ndi.binary_dilation(ndi.binary_closing(dens > 0.14, iterations=6), iterations=10) & reg
-    m &= ~mesh
-    m[(xx > 0.705 * w) & (yy > 0.74 * h)] = False
-    m[int(0.87 * h):] = False  # la foto talla els rams per baix: tall net (l'aparador el cobreix amb la lleixa)
-    m = ndi.binary_fill_holes(m)
-    # arrodoneix les cantonades convexes de la zona retallada (la malla) perquè sembli una fulla i no un tall recte
-    rad = int(0.022 * w)
-    disk = (np.add.outer(np.arange(-rad, rad + 1) ** 2, np.arange(-rad, rad + 1) ** 2) <= rad * rad)
-    rounded = ndi.binary_opening(m, structure=disk)
-    m = np.where(reg, rounded, m)
-    out = np.dstack([a, ndi.gaussian_filter(m.astype(float), 1.2) * 255])
-    return out
-
-
 manifest = {}
 for key, (pid, author, page, box, mx, fade) in SRC.items():
     im = fetch(key)
     w, h = im.size
     x0, y0, x1, y1 = box
     crop = im.crop((round(x0 * w), round(y0 * h), round(x1 * w), round(y1 * h)))
-    if key == "roses-vermelles":
-        a = cut_roses(crop)
-    else:
-        cut = remove(crop, session=session_for(key), alpha_matting=False)
-        a = clean(cut)
+    cut = remove(crop, session=session_for(key), alpha_matting=False)
+    a = clean(cut)
     if key in ("plantes-interior", "orquidies"):
         rgb = np.array(crop).astype(np.float32)
         al = add_white_pot(crop, a[..., 3] / 255.0, key)
@@ -206,7 +168,7 @@ for key, (pid, author, page, box, mx, fade) in SRC.items():
         out = out.resize((round(out.width * s), round(out.height * s)), Image.LANCZOS)
     path = os.path.join(OUT, f"{key}.webp")
     out.save(path, "WEBP", quality=84, method=6)
-    manifest[key] = {"src": f"/cataleg/{key}.webp", "width": out.width, "height": out.height,
+    manifest[key] = {"src": f"/cataleg/{key}.webp?v={hashlib.md5(open(path, 'rb').read()).hexdigest()[:8]}", "width": out.width, "height": out.height,
                      "source": {"site": "Unsplash", "page": page, "author": author, "license": "Unsplash License", "provisional": True}}
     print(key, out.size, os.path.getsize(path) // 1024, "KB")
 

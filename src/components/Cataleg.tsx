@@ -502,9 +502,6 @@ export function Cataleg() {
 
         <div className="container cs__layout">
           <div className="cs__viewport" role="group" aria-roledescription="carrusel" aria-label={t.label} tabIndex={0} onKeyDown={onKey}>
-            <div className="cs__bgword" aria-hidden="true">
-              <span key={view.cur}>{catalog[view.cur].name}</span>
-            </div>
             <div
               className="cs__stage"
               ref={stageRef}

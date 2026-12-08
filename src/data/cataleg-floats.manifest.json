@@ -1,121 +1,116 @@
 {
-  "roses-vermelles/petal": {
-    "src": "/cataleg/float/roses-vermelles-petal.webp",
-    "width": 260,
-    "height": 227
-  },
   "lliris-blancs/lliri-a": {
-    "src": "/cataleg/float/lliris-blancs-lliri-a.webp",
+    "src": "/cataleg/float/lliris-blancs-lliri-a.webp?v=d3616284",
     "width": 352,
     "height": 415
   },
   "lliris-blancs/poncella": {
-    "src": "/cataleg/float/lliris-blancs-poncella.webp",
+    "src": "/cataleg/float/lliris-blancs-poncella.webp?v=e40d9bcc",
     "width": 272,
     "height": 155
   },
   "lliris-blancs/petal": {
-    "src": "/cataleg/float/lliris-blancs-petal.webp",
+    "src": "/cataleg/float/lliris-blancs-petal.webp?v=b49b8976",
     "width": 300,
     "height": 290
   },
   "tulipes/paper": {
-    "src": "/cataleg/float/tulipes-paper.webp",
+    "src": "/cataleg/float/tulipes-paper.webp?v=762fcaba",
     "width": 360,
     "height": 322
   },
   "tulipes/cap-b": {
-    "src": "/cataleg/float/tulipes-cap-b.webp",
+    "src": "/cataleg/float/tulipes-cap-b.webp?v=74554cc3",
     "width": 131,
     "height": 175
   },
   "tulipes/cap-c": {
-    "src": "/cataleg/float/tulipes-cap-c.webp",
+    "src": "/cataleg/float/tulipes-cap-c.webp?v=dd9c6451",
     "width": 167,
     "height": 202
   },
   "flors-de-temporada/gira-sol": {
-    "src": "/cataleg/float/flors-de-temporada-gira-sol.webp",
+    "src": "/cataleg/float/flors-de-temporada-gira-sol.webp?v=1b275e1d",
     "width": 275,
     "height": 229
   },
   "flors-de-temporada/margarida": {
-    "src": "/cataleg/float/flors-de-temporada-margarida.webp",
+    "src": "/cataleg/float/flors-de-temporada-margarida.webp?v=4baf2543",
     "width": 143,
     "height": 197
   },
   "flors-de-temporada/lila": {
-    "src": "/cataleg/float/flors-de-temporada-lila.webp",
+    "src": "/cataleg/float/flors-de-temporada-lila.webp?v=b745c0ea",
     "width": 191,
     "height": 198
   },
   "peonies/peonia": {
-    "src": "/cataleg/float/peonies-peonia.webp",
+    "src": "/cataleg/float/peonies-peonia.webp?v=98db0db5",
     "width": 420,
     "height": 289
   },
   "peonies/clavell": {
-    "src": "/cataleg/float/peonies-clavell.webp",
+    "src": "/cataleg/float/peonies-clavell.webp?v=df117ce4",
     "width": 307,
     "height": 202
   },
   "peonies/rosa": {
-    "src": "/cataleg/float/peonies-rosa.webp",
+    "src": "/cataleg/float/peonies-rosa.webp?v=dbc93a65",
     "width": 190,
     "height": 169
   },
   "peonies/petal": {
-    "src": "/cataleg/float/peonies-petal.webp",
+    "src": "/cataleg/float/peonies-petal.webp?v=4f0dec7e",
     "width": 340,
     "height": 317
   },
   "detall-floral/peonia": {
-    "src": "/cataleg/float/detall-floral-peonia.webp",
+    "src": "/cataleg/float/detall-floral-peonia.webp?v=7e572d44",
     "width": 380,
     "height": 334
   },
   "detall-floral/hortensia": {
-    "src": "/cataleg/float/detall-floral-hortensia.webp",
+    "src": "/cataleg/float/detall-floral-hortensia.webp?v=0b760c3d",
     "width": 342,
     "height": 380
   },
   "detall-floral/petal": {
-    "src": "/cataleg/float/detall-floral-petal.webp",
+    "src": "/cataleg/float/detall-floral-petal.webp?v=84eea660",
     "width": 320,
     "height": 304
   },
   "plantes-interior/fulla-a": {
-    "src": "/cataleg/float/plantes-interior-fulla-a.webp",
+    "src": "/cataleg/float/plantes-interior-fulla-a.webp?v=10680c0c",
     "width": 460,
     "height": 219
   },
   "plantes-interior/fulla-b": {
-    "src": "/cataleg/float/plantes-interior-fulla-b.webp",
+    "src": "/cataleg/float/plantes-interior-fulla-b.webp?v=87c8dbb9",
     "width": 224,
     "height": 207
   },
   "plantes-interior/fulla-c": {
-    "src": "/cataleg/float/plantes-interior-fulla-c.webp",
+    "src": "/cataleg/float/plantes-interior-fulla-c.webp?v=ab91fdc5",
     "width": 269,
     "height": 203
   },
   "orquidies/flor-a": {
-    "src": "/cataleg/float/orquidies-flor-a.webp",
+    "src": "/cataleg/float/orquidies-flor-a.webp?v=d9e8e79d",
     "width": 301,
     "height": 173
   },
   "orquidies/flor-b": {
-    "src": "/cataleg/float/orquidies-flor-b.webp",
+    "src": "/cataleg/float/orquidies-flor-b.webp?v=a2279556",
     "width": 182,
     "height": 153
   },
   "orquidies/fulla": {
-    "src": "/cataleg/float/orquidies-fulla.webp",
+    "src": "/cataleg/float/orquidies-fulla.webp?v=042240da",
     "width": 205,
     "height": 368
   },
   "orquidies/petal": {
-    "src": "/cataleg/float/orquidies-petal.webp",
+    "src": "/cataleg/float/orquidies-petal.webp?v=d5b03bfb",
     "width": 166,
     "height": 156
   }

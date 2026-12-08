@@ -535,10 +535,6 @@ html:has(.carta-page) { scroll-padding-top: 0; }
 .cs__obj img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; pointer-events: none; -webkit-user-drag: none; filter: drop-shadow(0 6px 8px rgb(32 49 37 / 0.16)); }
 /* ombra de contacte molt suau sota el ram (res de base, marc ni disc): només aterra el producte */
 .cs__obj::after { content: ""; position: absolute; z-index: -1; left: 4%; right: 4%; bottom: -5%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgb(32 49 37 / 0.3), rgb(32 49 37 / 0.1) 60%, transparent 100%); pointer-events: none; }
-/* paraula gran de fons (només a escriptori): el nom del ram, molt tènue, darrere del producte */
-.cs__bgword { position: absolute; inset: 0 0 auto 0; z-index: 0; display: none; height: calc(var(--S) * 0.95); align-items: flex-start; justify-content: center; padding: calc(var(--S) * 0.05) 3% 0; text-align: center; font-family: var(--font-display); font-size: calc(var(--S) * 0.23); line-height: 0.92; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; color: color-mix(in srgb, var(--cs-fg) 9%, transparent); pointer-events: none; user-select: none; overflow: clip; }
-.cs__bgword span { display: block; animation: cs-bgword 560ms var(--ease-out-soft) both; }
-@keyframes cs-bgword { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
 
 .cs__floats { position: absolute; inset: 0; z-index: 150; pointer-events: none; }
 .cs__float { position: absolute; left: clamp(calc(var(--S) * var(--fs) / 2 + 7%), calc(50% + var(--fx) * var(--S)), calc(100% - var(--S) * var(--fs) / 2 - 7%)); bottom: calc((var(--fy) + 0.115) * var(--S)); width: calc(var(--S) * var(--fs)); translate: -50% 50%; pointer-events: none; will-change: transform, opacity; }
@@ -630,8 +626,7 @@ html:has(.carta-page) { scroll-padding-top: 0; }
   .cs .cs__nav { margin-top: var(--space-2xs); }
 
   @media (max-height: 820px) { .cs .cs__heading { font-size: 2.5rem; } .cs .cs__inner { padding-top: 1rem; } }
-  /* Ram centrat gran (hero product): nom de fons tènue, preu i botó en línia, descripció subordinada */
-  .cs .cs__bgword { display: flex; }
+  /* Ram centrat gran (hero product): preu i botó en línia, descripció subordinada */
   .cs .cs__title { font-size: calc(clamp(1.875rem, 1rem + 1.7vw, 2.75rem) * var(--ds, 1)); }
   .cs .cs__copy { display: contents; }
   .cs .cs__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2xs) var(--space-xl); text-align: center; }
@@ -659,7 +654,7 @@ html:has(.carta-page) { scroll-padding-top: 0; }
   .cs__nav { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cs__drift, .cs__panel[data-on="true"], .cs__count-n, .cs__title-in .cs__l, .cs__bgword span { animation: none; }
+  .cs__drift, .cs__panel[data-on="true"], .cs__count-n, .cs__title-in .cs__l { animation: none; }
   .cs__title-out { display: none; }
   .cs__hint, .cs__thumb img, .cs__arrow, .cs__cta-arrow { transition: none; }
 }

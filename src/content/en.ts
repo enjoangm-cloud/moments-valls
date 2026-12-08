@@ -110,6 +110,7 @@ export const en: Dictionary = {
     next: "Next bouquet",
     position: (i: number, n: number) => `${i} of ${n}`,
     pick: (name: string, i: number, n: number) => `${name}, ${i} of ${n}`,
+    detailsLabel: "Composition and details",
     jumpLabel: "Choose a bouquet or a plant",
     compositionDemo: "In the sample photo",
     composition: "Composition",

@@ -17,12 +17,26 @@ Substitueix la secció «Flors per regalar, plantes per tenir a casa», que s'ha
 | Retalls transparents dels 8 rams | `scripts/process-cataleg.py` → `public/cataleg/*.webp`, `src/data/cataleg.manifest.json` |
 | Elements flotants (flors, fulles, pètals) | `scripts/process-cataleg-floats.py` → `public/cataleg/float/*.webp`, `src/data/cataleg-floats.manifest.json` |
 
-- **Motion** (`motion/react`) per a l'arrossegament, la inèrcia (ajust al ram més proper, 660 ms) i les transformacions; CSS per al
-  moviment orgànic dels elements flotants, el nom i el revelat de color (`clip-path` amb Web Animations API, 760 ms). Sense GSAP ni Three.js.
-- Geometria de l'arc: escala 1 / .74 / .52 / .36 i angle 0° / 8° / 15° / 22° (taules `SCALE`, `TILT`, `DROP`, `SPREAD_*` a `Cataleg.tsx`);
-  s'interpolen, de manera que un ram arrossegat passa de manera contínua d'una posició a l'altra.
-- Interacció: arrossegar (ratolí i tàctil, el moviment vertical de la pàgina no es bloqueja: `touch-action: pan-y`), fletxes grans,
-  clic en un ram del costat, fletxes de teclat, Inici/Fi, miniatures. No hi ha autoplay ni captura del scroll.
+- **Motion** (`motion/react`) per a l'arrossegament, la inèrcia (ajust al ram més proper, 500 ms) i les transformacions; CSS per al
+  moviment orgànic dels elements flotants, el nom i el revelat de color (`clip-path` amb Web Animations API, 620 ms). Sense GSAP ni Three.js.
+- Geometria de l'arc: el ram central és escala 1; els veïns, ~0,54 (escriptori ample) o ~0,52 (mòbil, tauleta i escriptori amb fitxa
+  lateral, on només «assomen»); la resta, amagats (taules `SCALE`, `TILT`, `DROP`, `SPREAD_*`, `FADE_*` a `Cataleg.tsx`). La profunditat és
+  només escala, posició i una opacitat moderada: cap desenfocament. S'interpolen, de manera que un ram arrossegat passa de manera contínua.
+- **Composició** (escriptori ≥ 1024 px): ram gran a l'esquerra i fitxa comercial a la dreta (nom → preu → descripció → botó), de manera que
+  tot es veu junt fins i tot en 1366×768. En tauleta i mòbil, tot apilat: ram, nom, preu, descripció i botó. La mida `S` del ram es calcula
+  a partir de l'amplada de l'escenari i de l'alçada de la pantalla (funció `measure`); no hi ha cap alçada fixa.
+- **Enquadrament normalitzat:** cada retall ocupa una àrea visual comparable (`frame()` a `Cataleg.tsx`: àrea constant sense estirar la
+  imatge, amb límit d'amplada i d'alçada). Un ram ample queda més baix que un d'alt, però mai minúscul.
+- **Pedestal:** cada ram reposa sobre un pedestal ovalat (`.cs__obj::after`) que també tapa el tall pla que les fotos deixen a la base.
+  No hi ha cap màscara ni degradat sobre el ram.
+- **Elements flotants** (3 per ram en escriptori, 2-3 en mòbil): la posició és **relativa a la mida del ram** (`position.x` = desplaçament
+  horitzontal del centre en fraccions de `S`, `position.y` = alçada del centre sobre la base, `scale` = amplada en fraccions de `S`), de manera que
+  la composició és la mateixa a tot arreu. Es bloquegen dins de l'escenari (`clamp`) i es col·loquen als costats i a sobre, no sobre la silueta.
+  Només es fan servir peces ben retallades (retalls reals o `public/botanica/`); res de fragments amb la vora esvaïda.
+- Interacció: arrossegar (ratolí i tàctil, el moviment vertical de la pàgina no es bloqueja: `touch-action: pan-y`), fletxes que
+  s'enganxen al ram actiu (segueixen la seva amplada), clic en un ram del costat, fletxes de teclat, Inici/Fi, miniatures grans amb
+  indicador actiu (anell + escala) i comptador `01 / 08`. La indicació «Arrossega per descobrir els rams» és una càpsula discreta que
+  desapareix en interactuar, i en entrar a la secció els rams es mouen un instant i tornen (una sola vegada, no en moviment reduït). No hi ha autoplay ni captura del scroll.
 - Colors de fons (text `#203125`, contrast ≥ 7.8:1; text secundari ≥ 5:1): roses rosa empolvorat, lliris crema, tulipes préssec,
   temporada groc mantega, peònies rosa pàl·lid, detall lavanda, plantes verd salvia, orquídies malva.
 - Accessibilitat: el contingut és HTML real (un `article` per producte, els inactius amb `hidden`); el nom animat és decoratiu
@@ -38,6 +52,9 @@ i hi ha una nota a peu de secció). Per posar-hi un ram real:
 
 1. Fes una foto del ram sobre fons net i neutre, bona llum, sense reflexos.
 2. Afegeix-la a `SRC` de `scripts/process-cataleg.py` (retall transparent) i executa'l, o col·loca directament un WebP amb transparència a `public/cataleg/`.
+   Perquè quedin bé, el retall ha de conservar flors, fulles, tiges, embolcall i test sencers, sense màscares ni degradats a la base.
+   **Mai** apliquis un `fade_bottom` o una màscara per amagar un tall: el pedestal ja tapa la base plana. Si la foto talla el ram per baix
+   (com les mostres d'Unsplash), no és un problema: queda sobre el pedestal.
 3. Si vols elements flotants propis (flors soltes, pètals, fulles del mateix ram), afegeix-los a `SPEC` de `scripts/process-cataleg-floats.py`.
 4. A `src/data/cataleg.ts`: canvia `image` (amb el seu `alt` real), `floralComposition` (només el que es confirmi), `floatingElements`,
    `themeColor` si cal, i posa `isDemo: false`. El carrusel no es toca.
@@ -49,8 +66,11 @@ Preus i disponibilitat: omple `priceCents` i `availability` quan el propietari e
 ## Fonts i llicències de les imatges de mostra
 
 Fotos d'Unsplash (llicència Unsplash: ús comercial permès, sense atribució obligatòria), retallades i tractades per a la demo.
-Cap és de Moments. Els elements flotants es treuen dels mateixos retalls (no hi ha fonts addicionals), excepte la margarida del ram de
-temporada, que reutilitza un retall de `public/botanica/` (també Unsplash; vegeu `docs/BOTANICA.md`).
+Cap és de Moments. Els elements flotants es treuen dels mateixos retalls (no hi ha fonts addicionals), excepte l'eucaliptus, la rosa
+sola i la camamilla, que reutilitzen retalls de `public/botanica/` (també Unsplash; vegeu `docs/BOTANICA.md`).
+
+**Origen de la difuminació antiga:** `process-cataleg.py` aplicava un `fade_bottom` que deixava transparent la part baixa de les roses, les
+peònies i el detall floral. S'ha tret (ara cap ram porta degradat) i les roses es retallen pel color perquè el model d'IA les confonia amb la malla blanca del fons.
 
 | Producte | Autor de la foto de mostra | Pàgina |
 | --- | --- | --- |

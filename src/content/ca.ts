@@ -115,6 +115,7 @@ export const ca = {
     next: "Ram següent",
     position: (i: number, n: number) => `${i} de ${n}`,
     pick: (name: string, i: number, n: number) => `${name}, ${i} de ${n}`,
+    detailsLabel: "Composició i detalls",
     jumpLabel: "Tria un ram o una planta",
     compositionDemo: "A la foto de mostra",
     composition: "Composició",

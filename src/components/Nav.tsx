@@ -97,7 +97,14 @@ export function Nav({ nav }: { nav: Dictionary["nav"] }) {
       </a>
       <div className="container nav__bar">
         <Link className="nav__brand" href="/" prefetch={false} onClick={close}>
-          {business.shortName}
+          <span className="visually-hidden">{business.shortName}</span>
+          <span className="nav__word" aria-hidden="true">
+            {[...business.shortName].map((ch, n) => (
+              <span key={n} className="nav__letter" style={{ "--n": n } as React.CSSProperties}>
+                {ch}
+              </span>
+            ))}
+          </span>
         </Link>
         <nav className="nav__links" aria-label={nav.label}>
           {nav.links.map((l) => (

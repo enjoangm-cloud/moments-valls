@@ -129,7 +129,7 @@ export const ca = {
     title: "Què en diu qui hi ha vingut.",
     ofFive: "de 5 a Google, amb 281 ressenyes.",
     provided: "Dada facilitada, desembre de 2026.",
-    allFive: "Les tres ressenyes són de cinc estrelles.",
+    given: (name: string, stars: number) => `${name} ha puntuat amb ${stars} de 5.`,
     link: "Llegeix les ressenyes a Google",
     tabsLabel: "Tria una ressenya",
   },

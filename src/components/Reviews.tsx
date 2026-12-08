@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import { Star } from "lucide-react";
 import BlurText from "@/components/react-bits/BlurText/BlurText";
 import { Frame } from "@/components/Frame";
 import { business } from "@/data/business";
@@ -10,7 +11,8 @@ import { getDictionary } from "@/content/ca";
 
 export function Reviews() {
   const t = getDictionary();
-  const [i, setI] = useState(0);
+  // La ressenya de la Laia Buixens és la que es mostra en entrar.
+  const [i, setI] = useState(() => Math.max(0, reviews.findIndex((r) => r.author === "Laia Buixens")));
   const [touched, setTouched] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const value = business.rating.value.toString().replace(".", ",");
@@ -63,7 +65,14 @@ export function Reviews() {
               </button>
             ))}
           </div>
-          <p className="reviews__stars">{t.reviews.allFive}</p>
+          <p className="reviews__stars">
+            <span className="reviews__starrow" aria-hidden="true">
+              {[1, 2, 3, 4, 5].map((s) => (
+                <Star key={s} size={18} strokeWidth={2} fill={s <= reviews[i].stars ? "currentColor" : "none"} />
+              ))}
+            </span>
+            <span>{t.reviews.given(reviews[i].author, reviews[i].stars)}</span>
+          </p>
           <a className="link-tija link-tija--lime" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer">
             {t.reviews.link}
           </a>

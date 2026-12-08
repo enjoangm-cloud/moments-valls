@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- el segell és un SVG propi de mida fixa */
 import { business, telHref } from "@/data/business";
 import { RetolLinia } from "@/components/art/Art";
+import { FooterWordmark } from "@/components/FooterWordmark";
 import type { Dictionary } from "@/content/ca";
 
 export function Footer({ t }: { t: Dictionary }) {
@@ -47,9 +48,7 @@ export function Footer({ t }: { t: Dictionary }) {
           ))}
         </nav>
       </div>
-      <p className="footer__wordmark" aria-hidden="true">
-        {business.shortName}
-      </p>
+      <FooterWordmark text={business.shortName} />
     </footer>
   );
 }

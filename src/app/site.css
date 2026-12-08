@@ -58,6 +58,14 @@
 .nav { position: fixed; inset: 0 0 auto 0; z-index: var(--z-nav); height: var(--nav-h); background: transparent; border-bottom: 1px solid transparent; transition: background-color 200ms var(--ease-press), border-color 200ms var(--ease-press); }
 .nav[data-solid="true"] { background: var(--c-paper); border-bottom-color: var(--c-rule); }
 .nav__bar { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); }
+.nav__word { display: inline-flex; }
+.nav__letter { display: inline-block; transform-origin: 50% 90%; }
+@media (hover: hover) and (pointer: fine) {
+  .nav__brand:hover .nav__letter { animation: nav-hop 560ms var(--ease-bloom) both; animation-delay: calc(var(--n) * 38ms); }
+}
+.nav__brand:focus-visible .nav__letter { animation: nav-hop 560ms var(--ease-bloom) both; animation-delay: calc(var(--n) * 38ms); }
+@keyframes nav-hop { 0% { transform: none; } 38% { transform: translateY(-0.2em) rotate(-6deg) scale(1.08); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nav__brand .nav__letter { animation: none !important; } }
 .nav__brand { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; text-decoration: none; letter-spacing: var(--tracking-display); }
 .nav__links, .nav__right { display: none; }
 .nav__toggle { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; font-size: var(--t-ui); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
@@ -352,6 +360,10 @@ html[data-menu="open"] .mobilebar, body:has(input:focus) .mobilebar { transform:
 .footer__nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
 .footer__nav a, .footer__social a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .footer__social { display: flex; flex-direction: column; align-items: flex-start; }
+.footer__wordmark-in { display: block; transform-origin: 50% 100%; }
+.footer__wordmark[data-state="out"] .footer__wordmark-in { transform: scale(0.5); }
+.footer__wordmark[data-state="in"] .footer__wordmark-in { transform: none; transition: transform 1200ms var(--ease-out-soft); }
+.reviews__starrow { display: inline-flex; gap: 2px; color: var(--c-lime); }
 .footer__wordmark { margin: var(--space-xl) 0 -0.14em; padding-inline: var(--gutter); max-width: var(--container); margin-inline: auto; font-family: var(--font-display); font-size: calc((100vw - 2 * var(--gutter)) / 4.5); line-height: 0.8; letter-spacing: -0.03em; white-space: nowrap; user-select: none; }
 @media (min-width: 64rem) {
   .footer { padding-top: var(--space-4xl); }

@@ -1,3 +1,5 @@
+import { ScrollParallaxScene } from "@/components/Botanica";
+import { heroScene } from "@/components/botanica-config";
 import { Fragment } from "react";
 import { business } from "@/data/business";
 import { Margarida, TassaFloreix } from "@/components/art/Art";
@@ -9,6 +11,7 @@ export function Hero({ t }: { t: Dictionary }) {
   const value = business.rating.value.toString().replace(".", ",");
   return (
     <section id="inici" className="field field--lime hero">
+      <ScrollParallaxScene items={heroScene} />
       <div className="container hero__grid">
         <div className="hero__text">
           <h1 className="hero__title">

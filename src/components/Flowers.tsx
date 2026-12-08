@@ -1,5 +1,8 @@
 "use client";
 
+import { ScrollFloatLines } from "@/components/ScrollFloat";
+import { ScrollParallaxScene } from "@/components/Botanica";
+import { flowersScene } from "@/components/botanica-config";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
@@ -33,13 +36,10 @@ export function Flowers() {
 
   return (
     <section id="floristeria" className="field field--paper flowers">
+      <ScrollParallaxScene items={flowersScene} />
       <div className="container flowers__grid">
         <h2 className="flowers__title">
-          {t.flowers.title.map((line) => (
-            <span key={line} className="flowers__line">
-              {line}{" "}
-            </span>
-          ))}
+          <ScrollFloatLines lines={t.flowers.title} lineClassName="flowers__line" />
         </h2>
         <DrawIn className="flowers__clavell">
           <Clavell aria-hidden="true" style={{ "--petal": "var(--c-clavell)" } as CSSProperties} />

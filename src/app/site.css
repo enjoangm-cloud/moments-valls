@@ -1,10 +1,13 @@
 /* ============ camps de color i utilitats ============ */
 .field { position: relative; }
 /* groc de marca, pla, amb gra d'impressió molt fi (sense degradats ni resplendors) */
+.field { isolation: isolate; }
 .field--lime { background-color: var(--c-lime); background-image: url("/art/grain.svg"); background-size: 240px 240px; color: var(--c-ink); }
-.field--paper { background: var(--c-paper); color: var(--c-ink); }
+.field--paper { background-color: var(--c-paper); background-image: url("/art/grain.svg"); background-size: 240px 240px; color: var(--c-ink); }
+.field--paper2 { background-color: var(--c-paper-2); background-image: url("/art/grain.svg"); background-size: 240px 240px; color: var(--c-ink); }
+.field--sage { background-color: var(--c-sage); background-image: url("/art/grain.svg"); background-size: 240px 240px; color: var(--c-ink); }
 .field--ink { background: var(--c-ink); color: var(--c-paper); }
-.field--clavell { background-color: var(--c-clavell-dark); background-image: url("/art/grain.svg"); background-size: 240px 240px; color: var(--c-paper); }
+.field--bosc { background-color: #263a2b; background-image: url("/art/grain.svg"); background-size: 240px 240px; color: var(--c-paper); }
 .hero__grid, .terrace__grid, .kitchen__grid, .taste__grid, .flowers__grid, .reviews__grid, .contact__grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gap-columns); }
 
 .skip-link { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-modal); background: var(--c-ink); color: var(--c-lime); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-btn); font-weight: 600; }
@@ -13,7 +16,7 @@
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 52px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-btn); background: var(--c-ink); color: var(--c-lime); font-family: var(--font-body); font-size: var(--t-ui); font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; box-shadow: 0 4px 0 0 var(--c-ink-ledge); transition: transform 160ms var(--ease-press), box-shadow 160ms var(--ease-press), background-color 160ms var(--ease-press); }
 .btn:active { transform: translateY(4px); box-shadow: 0 0 0 0 var(--c-ink-ledge); transition-duration: 90ms; }
 .btn--sm { min-height: 44px; padding: 0 var(--space-md); }
-.field--ink .btn--retol, .btn--retol-inv { background: var(--c-lime); color: var(--c-ink); box-shadow: 0 4px 0 0 var(--c-lime-2); }
+.field--ink .btn--retol, .field--bosc .btn--retol, .btn--retol-inv { background: var(--c-lime); color: var(--c-ink); box-shadow: 0 4px 0 0 var(--c-lime-2); }
 .btn--clavell { background: var(--c-clavell); color: var(--c-paper); box-shadow: 0 4px 0 0 var(--c-clavell-dark); }
 .btn--ghost { background: transparent; color: var(--c-ink); box-shadow: inset 0 0 0 2px var(--c-ink); }
 @media (hover: hover) and (pointer: fine) {
@@ -25,7 +28,7 @@
 .btn--ghost:active { box-shadow: inset 0 0 0 2px var(--c-ink); }
 .btn--clavell:active { box-shadow: 0 0 0 0 var(--c-clavell-dark); }
 .btn:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 4px; }
-.field--ink :focus-visible, .pissarra :focus-visible { outline-color: var(--c-lime); }
+.field--ink :focus-visible, .field--bosc :focus-visible, .pissarra :focus-visible { outline-color: var(--c-lime); }
 
 .link-tija { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font-family: var(--font-body); font-size: 1.0625rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
 .link-tija--lime { color: var(--c-lime); }
@@ -45,7 +48,7 @@
 .mask-test { position: relative; background: var(--c-ink); clip-path: polygon(0 0, 100% 0, 100% 8%, 95% 8%, 88% 100%, 12% 100%, 5% 8%, 0 8%); }
 .mask-test__in { position: absolute; inset: 2px; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 8%, 95% 8%, 88% 100%, 12% 100%, 5% 8%, 0 8%); }
 .frame__caption { margin-top: var(--space-sm); font-size: var(--t-small); color: var(--c-muted); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color 200ms var(--ease-press), text-decoration-color 200ms var(--ease-press); }
-.field--ink .frame__caption { color: var(--c-muted-on-ink); }
+.field--ink .frame__caption, .field--bosc .frame__caption { color: var(--c-muted-on-ink); }
 @media (hover: hover) and (pointer: fine) {
   .frame--zoom:hover img { scale: 1.04; transition-duration: 500ms; }
   .frame--zoom:hover .frame__caption { color: var(--c-lime); text-decoration-color: var(--c-lime); }
@@ -559,3 +562,22 @@ html:has(.carta-page) { scroll-padding-top: 0; }
   .fpage__figs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .fpage__figs img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* ============ elements botànics amb parallax (Botanica.tsx) ============ */
+.bscene { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.bseam { position: relative; height: 0; isolation: isolate; pointer-events: none; }
+.bseam--front { z-index: 3; }
+.bseam__box { position: absolute; left: 0; right: 0; top: -640px; height: 1280px; overflow: clip; }
+.bt { position: absolute; display: block; left: var(--l); right: var(--r); top: var(--t); bottom: var(--b); width: var(--w); pointer-events: none; user-select: none; }
+.bscene .bt--back { z-index: -1; }
+.bscene .bt--front { z-index: 2; }
+.bt__move { display: block; transform-origin: 50% 65%; backface-visibility: hidden; }
+.bt img { width: 100%; height: auto; }
+.bt--flip img { transform: scaleX(-1); }
+@media (max-width: 47.99rem) {
+  .bt { left: var(--ml, var(--l)); right: var(--mr, var(--r)); top: var(--mt, var(--t)); bottom: var(--mb, var(--b)); width: var(--mw, var(--w)); }
+  .bt--nom { display: none; }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) { .bt--notab { display: none; } }
+.sfloat { display: block; }
+.sfloat > span { display: block; }

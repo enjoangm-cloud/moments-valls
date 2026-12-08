@@ -4,7 +4,7 @@ import type { Dictionary } from "@/content/ca";
 
 export function Terrace({ t }: { t: Dictionary }) {
   return (
-    <section id="qui-som" className="field field--lime terrace">
+    <section id="qui-som" className="field field--sage terrace">
       <div className="container terrace__grid">
         <div className="terrace__text">
           <h2 className="terrace__title">

@@ -130,7 +130,6 @@ export const floristeriaGallery: PhotoSlug[] = [
   "clavells-terrassa",
   "ram-roses-lliris",
   "ram-tulipes",
-  "plantes-entrada",
   "ram-anthurium",
   "ram-aparador",
   "mostra-roses-eucaliptus",

@@ -1,5 +1,3 @@
-import { ScrollParallaxScene } from "@/components/Botanica";
-import { kitchenScene } from "@/components/botanica-config";
 import { Frame } from "@/components/Frame";
 import { DrawIn } from "@/components/DrawIn";
 import { BrancaOlivera } from "@/components/art/Art";
@@ -10,7 +8,6 @@ export function Kitchen({ t }: { t: Dictionary }) {
   const cap = (s: Parameters<typeof getPhoto>[0]) => getPhoto(s).caption;
   return (
     <section id="cuina" className="field field--ink kitchen">
-      <ScrollParallaxScene items={kitchenScene} />
       <div className="container kitchen__grid">
         <h2 className="kitchen__title">{t.kitchen.title}</h2>
         <p className="kitchen__lead">{t.kitchen.lead}</p>

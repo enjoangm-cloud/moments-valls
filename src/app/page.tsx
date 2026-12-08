@@ -13,7 +13,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { localBusinessJsonLd } from "@/lib/seo";
 import { getDictionary } from "@/content/ca";
 import { ScrollParallaxSeam } from "@/components/Botanica";
-import { seamHeroFlowers, seamFlowersCataleg, seamCatalegTerrace, seamTerraceKitchen, seamContactFooter } from "@/components/botanica-config";
+import { seamHeroFlowers } from "@/components/botanica-config";
 
 export default function Home() {
   const t = getDictionary("ca");
@@ -24,16 +24,12 @@ export default function Home() {
         <Hero t={t} />
         <ScrollParallaxSeam items={seamHeroFlowers} />
         <Flowers />
-        <ScrollParallaxSeam items={seamFlowersCataleg} />
         <Cataleg />
-        <ScrollParallaxSeam items={seamCatalegTerrace} />
         <Terrace t={t} />
-        <ScrollParallaxSeam items={seamTerraceKitchen} />
         <Kitchen t={t} />
         <CartaTaste />
         <Reviews />
         <Contact />
-        <ScrollParallaxSeam items={seamContactFooter} />
       </main>
       <Footer t={t} />
       <MobileBar />

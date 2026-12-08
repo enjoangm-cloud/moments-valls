@@ -1,7 +1,5 @@
 "use client";
 
-import { ScrollParallaxScene } from "@/components/Botanica";
-import { catalegScene } from "@/components/botanica-config";
 import { useState, type KeyboardEvent } from "react";
 import { motion, useReducedMotion, type PanInfo } from "motion/react";
 import { catalog, type CatalogProduct } from "@/data/cataleg";
@@ -86,7 +84,6 @@ export function Cataleg() {
 
   return (
     <section id="cataleg" className="field field--bosc cataleg" aria-labelledby="cataleg-title">
-      <ScrollParallaxScene items={catalegScene} />
       <div className="container cataleg__head">
         <h2 id="cataleg-title" className="cataleg__title">
           {t.title}

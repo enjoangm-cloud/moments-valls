@@ -3,10 +3,11 @@ import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { MobileBar } from "@/components/MobileBar";
-import { PhotoFigure } from "@/components/Photo";
+import { Photo } from "@/components/Photo";
 import { ArrowButton } from "@/components/Buttons";
 import { JsonLd } from "@/components/JsonLd";
 import { business, telHref } from "@/data/business";
+import { getPhoto, floristeriaGallery } from "@/data/photos";
 import { getDictionary } from "@/content/ca";
 import { localBusinessJsonLd, webPageJsonLd } from "@/lib/seo";
 
@@ -27,6 +28,7 @@ export default function FloristeriaPage() {
       <Nav nav={t.nav} />
       <main id="contingut" className="fpage">
         <section className="field field--lime fpage__head">
+          <Photo slug="gerberes-fons" alt="" priority sizes="100vw" className="fpage__bg" />
           <div className="container fpage__headgrid">
             <nav className="fpage__crumbs" aria-label="Camí de navegació">
               <ol>
@@ -70,11 +72,25 @@ export default function FloristeriaPage() {
             <h2 id="fotos-floristeria" className="fpage__h2">
               {f.photosTitle}
             </h2>
-            <div className="fpage__figs">
-              <PhotoFigure slug="roses" sizes="(min-width: 1024px) 360px, 94vw" />
-              <PhotoFigure slug="clavells-terrassa" sizes="(min-width: 1024px) 360px, 94vw" />
-              <PhotoFigure slug="plantes-entrada" sizes="(min-width: 1024px) 360px, 94vw" />
+            <div className="fpage__wall">
+              {floristeriaGallery.map((slug) => {
+                const p = getPhoto(slug);
+                return (
+                  <figure key={slug}>
+                    <div className="photo">
+                      <Photo slug={slug} sizes="(min-width: 1024px) 384px, (min-width: 768px) 33vw, 50vw" />
+                    </div>
+                    {p.caption ? (
+                      <figcaption>
+                        {p.caption}
+                        {p.sample ? <span className="fpage__sample">{f.sampleTag}</span> : null}
+                      </figcaption>
+                    ) : null}
+                  </figure>
+                );
+              })}
             </div>
+            {floristeriaGallery.some((slug) => getPhoto(slug).sample) ? <p className="fpage__photonote">{f.photosNote}</p> : null}
           </div>
         </section>
 

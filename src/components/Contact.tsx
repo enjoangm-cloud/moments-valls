@@ -1,19 +1,32 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- el segell és un SVG propi de mida fixa */
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { MessageCircle } from "lucide-react";
 import { business, telHref } from "@/data/business";
+import { whatsappHref } from "@/lib/orders";
 import { RetolLinia } from "@/components/art/Art";
 import { ArrowButton } from "@/components/Buttons";
 import { getDictionary } from "@/content/ca";
 import { useMapConsent } from "@/lib/map-consent";
 import type { CSSProperties } from "react";
 
+/** Dia de la setmana a Madrid (0 = diumenge), calculat al navegador un cop hidratat per no desquadrar el HTML estàtic. */
+function madridWeekday(): number {
+  const name = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "Europe/Madrid" }).format(new Date());
+  return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(name);
+}
+
+const noopSubscribe = () => () => {};
+
 export function Contact() {
   const t = getDictionary();
   const a = business.address;
   const { consent, grant } = useMapConsent();
   const [loaded, setLoaded] = useState(false);
+  // Al servidor (HTML estàtic) no se sap quin dia és: queda null i, un cop al navegador, s'ressalta el d'avui.
+  const today = useSyncExternalStore(noopSubscribe, madridWeekday, () => null);
+  const wa = whatsappHref(t.contact.whatsappMessage);
 
   return (
     <section id="contacte" className="field field--paper contact">
@@ -28,7 +41,28 @@ export function Contact() {
           <a className="contact__phone" href={telHref}>
             {business.phone.display}
           </a>
-          <p className="contact__hours">{t.contact.hours}</p>
+          <section className="hours" aria-labelledby="horari-titol">
+            <h3 id="horari-titol" className="hours__title">
+              {t.contact.hoursTitle}
+            </h3>
+            <dl className="hours__list">
+              {business.hours.map((row) => {
+                const isToday = today === row.weekday;
+                return (
+                  <div key={row.weekday} className="hours__row" data-today={isToday || undefined}>
+                    <dt>
+                      {row.day}
+                      {isToday ? <span className="hours__today">{t.contact.hoursToday}</span> : null}
+                    </dt>
+                    <dd>
+                      {row.time === "closed" ? t.contact.hoursClosed : row.time === null ? t.contact.hoursUnknown : `${row.time.open}–${row.time.close}`}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+            <p className="hours__note">{t.contact.hoursNote}</p>
+          </section>
           <p className="contact__services">{t.contact.services}</p>
           <div className="contact__actions">
             <ArrowButton href={business.maps.directionsUrl}>
@@ -37,6 +71,11 @@ export function Contact() {
             <ArrowButton href={telHref} variant="ghost">
               {t.contact.call}
             </ArrowButton>
+            {wa ? (
+              <ArrowButton href={wa} variant="ghost" icon={<MessageCircle aria-hidden="true" size={20} strokeWidth={2} />} ariaLabel={t.contact.whatsappAria}>
+                {t.contact.whatsapp}
+              </ArrowButton>
+            ) : null}
             <a className="link-tija" href="/carta">
               {t.contact.menu}
             </a>

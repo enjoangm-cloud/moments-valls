@@ -16,3 +16,9 @@ export function orderHref(productName: string): { href: string; channel: "whatsa
   const text = getDictionary().cataleg.whatsappMessage(productName);
   return { href: `https://wa.me/${business.whatsapp.e164Digits}?text=${encodeURIComponent(text)}`, channel: "whatsapp" };
 }
+
+/** Enllaç genèric per escriure a Moments per WhatsApp (sense producte). `null` si el número no està confirmat. */
+export function whatsappHref(text: string): string | null {
+  if (!business.whatsapp.confirmed) return null;
+  return `https://wa.me/${business.whatsapp.e164Digits}?text=${encodeURIComponent(text)}`;
+}

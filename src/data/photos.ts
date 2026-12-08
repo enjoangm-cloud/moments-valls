@@ -10,6 +10,8 @@ interface PhotoMeta {
   alt: string;
   caption?: string;
   position?: string;
+  /** Imatge de mostra (retocada o generada amb IA): no és un ram real de Moments i es marca com a tal a la web. */
+  sample?: boolean;
 }
 
 export const photoMeta: Record<PhotoSlug, PhotoMeta> = {
@@ -67,7 +69,74 @@ export const photoMeta: Record<PhotoSlug, PhotoMeta> = {
     caption: "Plantes a l'entrada",
     position: "50% 50%",
   },
+  "gerberes-fons": {
+    alt: "Gerberes grogues i taronges amb tiges llargues i herba decorativa, damunt la taula de treball de la floristeria.",
+    caption: "Gerberes a la taula de treball",
+    position: "50% 42%",
+  },
+  "ram-gerberes-roses": {
+    alt: "Centre de flors amb gerberes taronges, roses vermelles, strelitzies, lisiantus blancs i un gran llaç fúcsia, sobre un taulell de marbre.",
+    caption: "Gerberes i roses",
+  },
+  "ram-roses-lliris": {
+    alt: "Ram rodó amb roses vermelles, lliris rosats, crisantems blancs i gypsophila, embolicat amb paper rosa i un llaç fúcsia.",
+    caption: "Roses i lliris",
+  },
+  "ram-tulipes": {
+    alt: "Tulipes vermelles i taronges entre fulles d'eucaliptus i falgueres.",
+    caption: "Tulipes",
+  },
+  "ram-anthurium": {
+    alt: "Centre amb anthuriums vermells, lliris rosats, gerberes grogues, roses i flors blanques en una caixa blava.",
+    caption: "Centre d'anthuriums",
+  },
+  "ram-aparador": {
+    alt: "Ram a l'aparador amb una rosa vermella, crisantems lila, gypsophila i falguera, amb el rètol «Floristeria» al vidre.",
+    caption: "Ram a l'aparador",
+  },
+  "mostra-roses-eucaliptus": {
+    alt: "Ram de tres roses vermelles amb eucaliptus, estàtice blanc i verd, embolicat amb paper de kraft i rafia.",
+    caption: "Tres roses",
+    sample: true,
+  },
+  "mostra-roses-lliris-gerro": {
+    alt: "Gran centre de roses vermelles i lliris rosats amb gypsophila i un llaç rosa, en un gerro verd llima.",
+    caption: "Roses i lliris en gerro",
+    sample: true,
+  },
+  "mostra-lliris-blancs": {
+    alt: "Ram amb lliris blancs, tres roses vermelles i crisantems rosa dins una xarxa de fibra, en una pot negre.",
+    caption: "Lliris blancs i roses",
+    sample: true,
+  },
+  "mostra-ram-llarg": {
+    alt: "Ram llarg amb fulla de monstera, falguera, roses, crisantems de colors i lliris, embolicat amb paper de punta blanc.",
+    caption: "Ram llarg de colors",
+    sample: true,
+  },
+  "mostra-roses-rosa": {
+    alt: "Ram de roses rosa i un lliri blanc, amb gypsophila i eucaliptus, dins un paper rosa calat.",
+    caption: "Roses rosa",
+    sample: true,
+  },
 };
+
+/** Ordre de la galeria de /floristeria: primer les fotos de la botiga, al final les imatges de mostra. */
+export const floristeriaGallery: PhotoSlug[] = [
+  "roses",
+  "ram-gerberes-roses",
+  "clavells-terrassa",
+  "ram-roses-lliris",
+  "ram-tulipes",
+  "plantes-entrada",
+  "ram-anthurium",
+  "ram-aparador",
+  "mostra-roses-eucaliptus",
+  "mostra-roses-lliris-gerro",
+  "mostra-lliris-blancs",
+  "mostra-ram-llarg",
+  "mostra-roses-rosa",
+];
 
 export interface PhotoSource {
   slug: PhotoSlug;
@@ -78,6 +147,7 @@ export interface PhotoSource {
   alt: string;
   caption?: string;
   position: string;
+  sample: boolean;
 }
 
 export function getPhoto(slug: PhotoSlug): PhotoSource {
@@ -94,5 +164,6 @@ export function getPhoto(slug: PhotoSlug): PhotoSource {
     alt: meta.alt,
     caption: meta.caption,
     position: meta.position ?? "50% 50%",
+    sample: meta.sample ?? false,
   };
 }

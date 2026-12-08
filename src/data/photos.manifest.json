@@ -168,5 +168,179 @@
         "src": "/img/plantes-entrada-560.webp"
       }
     ]
+  },
+  "gerberes-fons": {
+    "width": 1063,
+    "height": 759,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/gerberes-fons-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/gerberes-fons-800.webp"
+      },
+      {
+        "w": 1063,
+        "src": "/img/gerberes-fons-1063.webp"
+      }
+    ]
+  },
+  "ram-gerberes-roses": {
+    "width": 854,
+    "height": 825,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/ram-gerberes-roses-480.webp"
+      },
+      {
+        "w": 854,
+        "src": "/img/ram-gerberes-roses-854.webp"
+      }
+    ]
+  },
+  "ram-roses-lliris": {
+    "width": 857,
+    "height": 854,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/ram-roses-lliris-480.webp"
+      },
+      {
+        "w": 857,
+        "src": "/img/ram-roses-lliris-857.webp"
+      }
+    ]
+  },
+  "ram-tulipes": {
+    "width": 686,
+    "height": 857,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/ram-tulipes-480.webp"
+      },
+      {
+        "w": 686,
+        "src": "/img/ram-tulipes-686.webp"
+      }
+    ]
+  },
+  "ram-anthurium": {
+    "width": 458,
+    "height": 473,
+    "variants": [
+      {
+        "w": 458,
+        "src": "/img/ram-anthurium-458.webp"
+      }
+    ]
+  },
+  "ram-aparador": {
+    "width": 597,
+    "height": 856,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/ram-aparador-480.webp"
+      },
+      {
+        "w": 597,
+        "src": "/img/ram-aparador-597.webp"
+      }
+    ]
+  },
+  "mostra-roses-eucaliptus": {
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/mostra-roses-eucaliptus-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/mostra-roses-eucaliptus-800.webp"
+      },
+      {
+        "w": 1254,
+        "src": "/img/mostra-roses-eucaliptus-1254.webp"
+      }
+    ]
+  },
+  "mostra-roses-lliris-gerro": {
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/mostra-roses-lliris-gerro-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/mostra-roses-lliris-gerro-800.webp"
+      },
+      {
+        "w": 1254,
+        "src": "/img/mostra-roses-lliris-gerro-1254.webp"
+      }
+    ]
+  },
+  "mostra-lliris-blancs": {
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/mostra-lliris-blancs-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/mostra-lliris-blancs-800.webp"
+      },
+      {
+        "w": 1254,
+        "src": "/img/mostra-lliris-blancs-1254.webp"
+      }
+    ]
+  },
+  "mostra-ram-llarg": {
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/mostra-ram-llarg-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/mostra-ram-llarg-800.webp"
+      },
+      {
+        "w": 1254,
+        "src": "/img/mostra-ram-llarg-1254.webp"
+      }
+    ]
+  },
+  "mostra-roses-rosa": {
+    "width": 1254,
+    "height": 1254,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/img/mostra-roses-rosa-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/img/mostra-roses-rosa-800.webp"
+      },
+      {
+        "w": 1254,
+        "src": "/img/mostra-roses-rosa-1254.webp"
+      }
+    ]
   }
 }

@@ -8,7 +8,14 @@ const postalCode = "43800";
 const city = "Valls";
 const region = "Tarragona";
 
-const mapsQuery = encodeURIComponent(`Moments Floristeria Cafeteria, ${street}, ${postalCode} ${city}`);
+export interface HoursRow {
+  weekday: number;
+  day: string;
+  /** Franja d'obertura, "closed" si tanca tot el dia o `null` si encara no es coneix l'horari. */
+  time: { open: string; close: string } | "closed" | null;
+}
+
+const mapsQuery =encodeURIComponent(`Moments Floristeria Cafeteria, ${street}, ${postalCode} ${city}`);
 
 export const business = {
   name: "Moments Floristeria Cafeteria",
@@ -23,6 +30,22 @@ export const business = {
    * té WhatsApp (confirmat al desembre de 2026). Si passés a false, el catàleg torna a "Truca per encarregar".
    */
   whatsapp: { e164Digits: "34666698708", confirmed: true },
+
+  /**
+   * Horari tal com surt a la fitxa de Google Maps (captura del 8 de desembre de 2026). `weekday` segueix
+   * Date#getDay (0 = diumenge). Dimarts: la captura era del festiu del 8 de desembre, que no és l'horari
+   * habitual, així que queda `null` ("per confirmar") fins que el propietari digui l'horari normal.
+   * Per això l'horari tampoc és a les dades estructurades (JSON-LD): un dia que falta es llegiria com a tancat.
+   */
+  hours: [
+    { weekday: 1, day: "dilluns", time: { open: "8:30", close: "14:00" } },
+    { weekday: 2, day: "dimarts", time: null },
+    { weekday: 3, day: "dimecres", time: { open: "8:30", close: "14:30" } },
+    { weekday: 4, day: "dijous", time: { open: "8:30", close: "14:30" } },
+    { weekday: 5, day: "divendres", time: { open: "8:30", close: "14:30" } },
+    { weekday: 6, day: "dissabte", time: { open: "8:30", close: "15:00" } },
+    { weekday: 0, day: "diumenge", time: "closed" },
+  ] as const satisfies readonly HoursRow[],
 
   /** Valoració de Google Maps facilitada per al projecte. NO s'actualitza en temps real. */
   rating: { value: 4.4, count: 281, source: "Google Maps", providedOn: "2026-12" },

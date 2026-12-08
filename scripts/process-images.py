@@ -11,7 +11,7 @@ Les claus de FILES són els noms originals dels fitxers adjuntats.
 import json, os, sys
 from PIL import Image, ImageFilter
 
-SRC = sys.argv[1] if len(sys.argv) > 1 else "/mnt/user-data/uploads"
+SRC = next((a for a in sys.argv[1:] if not a.startswith("--")), "/mnt/user-data/uploads")
 OUT = os.path.join(os.path.dirname(__file__), "..", "public", "img")
 WIDTHS = [480, 800, 1200, 1600]
 
@@ -28,17 +28,35 @@ JOBS = {
     "taulell-narcisos": ("7394fafb-image.png", None, 88),
     "esmorzar": ("ee966152-image.png", (0, 0, 449, 758), 88),
     "plantes-entrada": ("975c2742-image.png", (0, 880, 560, 1250), 86),
+    # desembre 2026 (segona tanda): fons de /floristeria i rams de la galeria
+    "gerberes-fons": ("006c93b0-image.png", None, 84),
+    "ram-gerberes-roses": ("4cf414f3-image.png", None, 86),
+    "ram-roses-lliris": ("7b634188-image.png", None, 86),
+    "ram-tulipes": ("1bda336f-image.png", None, 86),
+    "ram-anthurium": ("429b9079-image.png", None, 88),
+    "ram-aparador": ("002d4fc1-image.png", None, 86),
+    # imatges "de ChatGPT" (retocades o generades): a la web van marcades com a mostra
+    "mostra-roses-eucaliptus": ("75ea4b56-image.png", None, 84),
+    "mostra-roses-lliris-gerro": ("45cde706-image.png", None, 84),
+    "mostra-lliris-blancs": ("9af6b58e-image.png", None, 84),
+    "mostra-ram-llarg": ("c5f57a09-image.png", None, 84),
+    "mostra-roses-rosa": ("4491b0e1-image.png", None, 84),
 }
 
-manifest = {}
+MANIFEST = os.path.join(os.path.dirname(__file__), "..", "src", "data", "photos.manifest.json")
+# Es parteix del manifest existent: només es processa el que falta (o --force) i el que té l'original a SRC.
+manifest = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
+force = "--force" in sys.argv
 for slug, (fname, box, q) in JOBS.items():
+    if (slug in manifest and not force) or not os.path.exists(os.path.join(SRC, fname)):
+        continue
     im = Image.open(os.path.join(SRC, fname)).convert("RGB")
     if box:
         im = im.crop(box)
     w, h = im.size
     variants = []
     # mai ampliem: només amplades <= nativa (+ la nativa)
-    for tw in sorted({x for x in WIDTHS if x < w} | {w}):
+    for tw in sorted({x for x in WIDTHS if x < w * 0.92} | {w}):
         th = round(h * tw / w)
         r = im if tw == w else im.resize((tw, th), Image.LANCZOS)
         if tw < w * 0.9:
@@ -49,5 +67,5 @@ for slug, (fname, box, q) in JOBS.items():
     manifest[slug] = {"width": w, "height": h, "variants": variants}
     print(slug, w, h, [v["w"] for v in variants])
 
-with open(os.path.join(os.path.dirname(__file__), "..", "src", "data", "photos.manifest.json"), "w") as f:
+with open(MANIFEST, "w") as f:
     json.dump(manifest, f, ensure_ascii=False, indent=2)

@@ -1,4 +1,4 @@
-import type { CartaCategory } from "../data/carta";
+import type { CartaCategory, CartaGroup, CartaItem } from "../data/carta";
 
 /**
  * Cercador de la carta (pur, sense dependències).
@@ -8,12 +8,20 @@ import type { CartaCategory } from "../data/carta";
  * - Cada paraula pot coincidir amb el plat, la descripció, l'etiqueta, el títol del grup
  *   (Freds, Calents…) o el nom de la categoria (Entrepans…). Totes les paraules s'han de complir.
  * - Singular/plural i paraules començades («entrepa» troba «entrepans»; «pernils» troba «pernil»).
+ * - Paraules en castellà d'ús comú («jamón», «bocadillo», «queso»…) es llegeixen en català.
+ * - Si no hi ha coincidència exacta (o n'hi ha pocs), també es proposen plats semblants.
  * - Errades d'escriptura: si una paraula no existeix enlloc de la carta, es corregeix cap a la
  *   paraula més pròxima de la carta («permil» → «pernil») i la interfície ho explica.
  */
 
 export interface SearchResult {
+  /** Resultats que compleixen totes les paraules de la cerca. */
   categories: CartaCategory[];
+  /**
+   * Resultats «semblants»: plats que compleixen una part de la cerca (p. ex. «entrepà de rap» no existeix,
+   * però «pernil» sí que hi surt). Només hi són quan els exactes són pocs; són com a molt SIMILAR_MAX plats.
+   */
+  similar: CartaCategory[];
   /** Fragments normalitzats a ressaltar dins del text. */
   terms: string[];
   /** Paraules que s'han corregit per una errada d'escriptura. */
@@ -24,6 +32,19 @@ const STOP = new Set([
   "de", "del", "d", "el", "la", "l", "les", "els", "lo", "los", "las", "un", "una", "uns", "unes",
   "amb", "i", "y", "a", "al", "als", "per", "en", "con", "para", "que", "hi", "ha", "vull", "vols",
 ]);
+
+/** Paraules castellanes (o variants) → paraula de la carta. Només es toca la paraula de la cerca. */
+const SYNONYMS: Record<string, string> = {
+  jamon: "pernil", bocadillo: "entrepa", bocadillos: "entrepa", bocata: "entrepa", bocatas: "entrepa", sandwich: "entrepa", sandvitx: "entrepa",
+  queso: "formatge", quesos: "formatge", cerveza: "cervesa", cervezas: "cervesa", patatas: "patates", tortilla: "truita",
+  agua: "aigua", zumo: "suc", calamares: "calamars", pulpo: "pop", anchoas: "anxoves", aceitunas: "olives", huevos: "ous",
+  ensalada: "amanida", ensaladas: "amanida", croquetas: "croquetes", bebida: "beguda", leche: "llet", atun: "tonyina",
+  pollo: "pollastre", cerdo: "porc", chocolate: "xocolata", calientes: "calents", caliente: "calents", frios: "freds", frio: "freds",
+  dulce: "dolc", sangria: "sangria", gintonic: "gin",
+};
+const canon = (w: string) => SYNONYMS[w] ?? w;
+
+export const SIMILAR_MAX = 6;
 
 export const norm = (s: string) =>
   s
@@ -64,9 +85,6 @@ function plainMatch(q: string, w: string): "text" | "word" | null {
   return null;
 }
 
-interface Doc {
-  words: string[];
-}
 interface Index {
   vocab: string[];
 }
@@ -122,32 +140,65 @@ function resolve(q: string, vocab: string[]): Resolved {
   return { match: () => false, hl: [q] };
 }
 
+interface Hit {
+  item: CartaItem;
+  group: CartaGroup;
+  category: CartaCategory;
+  /** Paraules de la cerca trobades al propi plat (nom, descripció, etiqueta). */
+  own: number;
+  /** Paraules trobades només al context (categoria o títol del grup). */
+  ctx: number;
+}
+
+/** Agrupa plats (en l'ordre de la carta) en categories i grups, com la resta de la carta. */
+function regroup(hits: Hit[], categories: CartaCategory[]): CartaCategory[] {
+  const keep = new Set(hits.map((h) => h.item));
+  return categories
+    .map((c) => ({ ...c, groups: c.groups.map((g) => ({ ...g, items: g.items.filter((i) => keep.has(i)) })).filter((g) => g.items.length) }))
+    .filter((c) => c.groups.length);
+}
+
 export function searchCarta(categories: CartaCategory[], query: string): SearchResult {
   const all = tokens(query);
-  const qs = all.filter((t) => !STOP.has(t));
+  const qs = all.filter((t) => !STOP.has(t)).map(canon);
   const words = qs.length ? qs : all;
-  if (!words.length) return { categories, terms: [], corrections: [] };
+  if (!words.length) return { categories, similar: [], terms: [], corrections: [] };
 
   const vocab = vocabOf(categories);
   const resolved = words.map((q) => ({ q, r: resolve(q, vocab) }));
 
-  const out: CartaCategory[] = [];
+  const exact: Hit[] = [];
+  const partial: Hit[] = [];
   for (const category of categories) {
     const catWords = tokens(category.name);
-    const groups = category.groups
-      .map((g) => {
-        const gWords = tokens(g.title ?? "");
-        const items = g.items.filter((i) => {
-          const doc: Doc = { words: [...catWords, ...gWords, ...tokens([i.name, i.description ?? "", i.badge ?? ""].join(" "))] };
-          return resolved.every(({ r }) => doc.words.some(r.match));
-        });
-        return { ...g, items };
-      })
-      .filter((g) => g.items.length > 0);
-    if (groups.length) out.push({ ...category, groups });
+    for (const g of category.groups) {
+      const ctxWords = [...catWords, ...tokens(g.title ?? "")];
+      for (const item of g.items) {
+        const own = tokens([item.name, item.description ?? "", item.badge ?? ""].join(" "));
+        let ownHits = 0;
+        let ctxHits = 0;
+        for (const { r } of resolved) {
+          if (own.some(r.match)) ownHits++;
+          else if (ctxWords.some(r.match)) ctxHits++;
+        }
+        const hit: Hit = { item, group: g, category, own: ownHits, ctx: ctxHits };
+        if (ownHits + ctxHits === resolved.length) exact.push(hit);
+        else if (ownHits + ctxHits > 0) partial.push(hit);
+      }
+    }
+  }
+
+  // Semblants: només si els exactes són pocs. Primer els que coincideixen amb el propi plat; si no n'hi ha,
+  // els de la categoria que ha coincidit pel nom («entrepà de rap» → alguns entrepans).
+  let similar: Hit[] = [];
+  if (exact.length < 4) {
+    const byScore = (h: Hit) => h.own + h.ctx * 0.5;
+    similar = partial.filter((h) => h.own > 0).sort((a, b) => byScore(b) - byScore(a));
+    if (!similar.length && !exact.length) similar = partial.filter((h) => h.ctx > 0);
+    similar = similar.slice(0, SIMILAR_MAX);
   }
 
   const corrections = resolved.filter(({ r }) => r.correctedTo).map(({ q, r }) => ({ from: q, to: r.correctedTo as string }));
   const terms = [...new Set(resolved.flatMap(({ r }) => r.hl))];
-  return { categories: out, terms, corrections };
+  return { categories: regroup(exact, categories), similar: regroup(similar, categories), terms, corrections };
 }

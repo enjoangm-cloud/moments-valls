@@ -37,4 +37,21 @@ assert.equal(names("zzzzqqq").length, 0);
 assert.equal(searchCarta(carta.categories, "   ").categories.length, carta.categories.length);
 // una errada no ha de portar a coincidències aleatòries: paraula llarga sense res a prop
 assert.equal(names("hamburguesa").length, 0);
+// castellà d'ús comú
+assert.ok(names("bocadillo de jamón").includes("Pernil país"), "bocadillo de jamón");
+assert.ok(names("queso").includes("Formatge manxec"), "queso");
+assert.ok(names("cerveza").length > 0, "cerveza");
+assert.ok(names("calamares").includes("Entrepà de calamars"), "calamares");
+
+// semblants: «entrepà de rap» no existeix → entrepans (per la categoria); «entrepà de pernil» ja té exactes
+const sim = (q: string) => searchCarta(carta.categories, q).similar.flatMap((c) => c.groups.flatMap((g) => g.items.map((i) => i.name)));
+assert.equal(names("entrepà de rap").length, 0);
+assert.ok(sim("entrepà de rap").length > 0 && sim("entrepà de rap").length <= 6, "semblants a entrepà de rap");
+assert.ok(searchCarta(carta.categories, "entrepà de rap").similar.every((c) => c.id === "entrepans"));
+// «pernil» amb una paraula que no hi és: surten els plats amb pernil d'altres categories
+assert.ok(sim("croissant de pernil").some((n) => n.includes("Pernil")) || sim("croissant de pernil").includes("Croissant"), "croissant de pernil");
+// amb molts exactes no s'afegeixen semblants
+assert.equal(sim("entrepans").length, 0);
+assert.equal(searchCarta(carta.categories, "zzzzqqq").similar.length, 0);
+assert.equal(searchCarta(carta.categories, "hamburguesa").similar.length, 0);
 console.log("carta-search: tot correcte");

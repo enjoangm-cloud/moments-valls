@@ -107,25 +107,25 @@
       }
     ]
   },
-  "taronja-fruits-secs": {
-    "width": 1517,
-    "height": 1037,
+  "esmorzar-entrepans": {
+    "width": 1536,
+    "height": 1024,
     "variants": [
       {
         "w": 480,
-        "src": "/img/taronja-fruits-secs-480.webp"
+        "src": "/img/esmorzar-entrepans-480.webp"
       },
       {
         "w": 800,
-        "src": "/img/taronja-fruits-secs-800.webp"
+        "src": "/img/esmorzar-entrepans-800.webp"
       },
       {
         "w": 1200,
-        "src": "/img/taronja-fruits-secs-1200.webp"
+        "src": "/img/esmorzar-entrepans-1200.webp"
       },
       {
-        "w": 1517,
-        "src": "/img/taronja-fruits-secs-1517.webp"
+        "w": 1536,
+        "src": "/img/esmorzar-entrepans-1536.webp"
       }
     ]
   },

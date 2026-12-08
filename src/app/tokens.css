@@ -23,8 +23,8 @@
   --c-ink: oklch(24% 0.03 145);
   --c-ink-2: oklch(31% 0.035 142);
   --c-ink-ledge: oklch(17% 0.025 145);
-  --c-paper: oklch(96.5% 0.012 100);
-  --c-paper-2: oklch(92.5% 0.022 100);
+  --c-paper: oklch(97.5% 0.005 150);
+  --c-paper-2: oklch(94% 0.011 150);
   --c-muted: oklch(45% 0.03 135);
   --c-muted-on-ink: oklch(78% 0.04 110);
   --c-clavell: oklch(55% 0.21 358);

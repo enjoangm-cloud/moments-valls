@@ -15,7 +15,7 @@ const t = getDictionary("ca");
 
 /* ---------- cerca ---------- */
 
-const SEARCH_RESULT_EMPTY = { categories: carta.categories, terms: [] as string[], corrections: [] as { from: string; to: string }[] };
+const SEARCH_RESULT_EMPTY = { categories: carta.categories, similar: [] as CartaCategory[], terms: [] as string[], corrections: [] as { from: string; to: string }[] };
 
 /** Ressalta el text coincident (insensible a accents i a «·»), conservant el text original. */
 function mark(text: string, ws: string[]): ReactNode {
@@ -129,6 +129,18 @@ function Category({ category, ws, active, arrived }: { category: CartaCategory; 
   );
 }
 
+/** Plats semblants a la cerca (sense id ni scroll-spy: no són seccions de la carta). */
+function SimilarCategory({ category, ws }: { category: CartaCategory; ws: string[] }) {
+  return (
+    <section className="ccat ccat--similar" aria-label={category.name}>
+      <h3 className="ccat__subtitle">{category.name}</h3>
+      {category.groups.map((g) => (
+        <Group key={g.id} group={g} ws={ws} />
+      ))}
+    </section>
+  );
+}
+
 /* ---------- aplicació ---------- */
 
 const subscribe = (cb: () => void) => {
@@ -155,6 +167,7 @@ export function CartaApp() {
   const found = useMemo(() => (deferred.trim() ? searchCarta(carta.categories, deferred) : SEARCH_RESULT_EMPTY), [deferred]);
   const ws = found.terms;
   const visible = found.categories;
+  const similar = found.similar;
   const count = useMemo(() => visible.reduce((n, c) => n + countItems(c), 0), [visible]);
   const searching = deferred.trim().length > 0;
 
@@ -335,15 +348,15 @@ export function CartaApp() {
 
         <main id="contingut" className="carta-list" data-searching={searching}>
           <p className="visually-hidden" role="status" aria-live="polite">
-            {searching ? t.carta.results(count) : ""}
+            {searching ? (count === 0 && similar.length > 0 ? t.carta.noExactTitle(deferred.trim()) : t.carta.results(count)) : ""}
           </p>
-          {searching ? <p className="carta-count num">{t.carta.results(count)}</p> : null}
+          {searching && count > 0 ? <p className="carta-count num">{t.carta.results(count)}</p> : null}
           {searching && found.corrections.length > 0 ? (
             <p className="carta-count carta-fix" role="status">
               {t.carta.corrected(found.corrections)}
             </p>
           ) : null}
-          {visible.length === 0 ? (
+          {visible.length === 0 && similar.length === 0 ? (
             <div className="cempty">
               <Margarida className="cempty__art" aria-hidden="true" />
               <p className="cempty__title">{t.carta.noResultsTitle(deferred.trim())}</p>
@@ -357,7 +370,20 @@ export function CartaApp() {
               </p>
             </div>
           ) : (
-            visible.map((c) => <Category key={c.id} category={c} ws={ws} active={!searching && active === c.id} arrived={arrived === c.id} />)
+            <>
+              {visible.length === 0 ? <p className="cempty__title cempty__title--inline">{t.carta.noExactTitle(deferred.trim())}</p> : null}
+              {visible.map((c) => (
+                <Category key={c.id} category={c} ws={ws} active={!searching && active === c.id} arrived={arrived === c.id} />
+              ))}
+              {similar.length > 0 ? (
+                <div className="csimilar">
+                  <h2 className="csimilar__title">{visible.length === 0 ? t.carta.similarHelp : t.carta.alsoLike}</h2>
+                  {similar.map((c) => (
+                    <SimilarCategory key={c.id} category={c} ws={ws} />
+                  ))}
+                </div>
+              ) : null}
+            </>
           )}
           <footer className="carta-foot">
             <p>{t.carta.footnote}</p>

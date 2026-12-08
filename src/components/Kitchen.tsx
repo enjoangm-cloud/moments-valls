@@ -13,19 +13,19 @@ export function Kitchen({ t }: { t: Dictionary }) {
         <p className="kitchen__lead">{t.kitchen.lead}</p>
 
         <div className="kitchen__a">
-          <Frame slug="taronja-fruits-secs" sizes="(min-width: 1024px) 760px, 100vw" ratio="3 / 2" reveal zoom caption={cap("taronja-fruits-secs")} />
+          <Frame slug="esmorzar-entrepans" sizes="(min-width: 1024px) 760px, 100vw" ratio="3 / 2" zoom caption={cap("esmorzar-entrepans")} />
         </div>
         <div className="kitchen__b">
-          <Frame slug="patates-braves-aperol" sizes="(min-width: 1024px) 380px, 58vw" mask="tassa" ratio="3 / 4" reveal zoom caption={cap("patates-braves-aperol")} />
+          <Frame slug="patates-braves-aperol" sizes="(min-width: 1024px) 380px, 58vw" mask="tassa" ratio="3 / 4" zoom caption={cap("patates-braves-aperol")} />
         </div>
         <DrawIn className="kitchen__branch">
           <BrancaOlivera aria-hidden="true" />
         </DrawIn>
         <div className="kitchen__c">
-          <Frame slug="escalivada-anxoves" sizes="(min-width: 1024px) 440px, 72vw" ratio="1 / 1" reveal zoom caption={cap("escalivada-anxoves")} />
+          <Frame slug="escalivada-anxoves" sizes="(min-width: 1024px) 440px, 72vw" ratio="1 / 1" zoom caption={cap("escalivada-anxoves")} />
         </div>
         <div className="kitchen__d">
-          <Frame slug="cava-torradetes" sizes="(min-width: 1024px) 300px, 38vw" ratio="2 / 3" reveal zoom caption={cap("cava-torradetes")} />
+          <Frame slug="cava-torradetes" sizes="(min-width: 1024px) 300px, 38vw" ratio="2 / 3" zoom caption={cap("cava-torradetes")} />
         </div>
         <div className="kitchen__e">
           <Frame slug="anxoves-vermut" sizes="220px" ratio="1 / 2" zoom caption={cap("anxoves-vermut")} />

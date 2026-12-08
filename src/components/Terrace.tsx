@@ -18,7 +18,7 @@ export function Terrace({ t }: { t: Dictionary }) {
           <p className="services-line">{t.terrace.services}</p>
         </div>
         <div className="terrace__main">
-          <Frame slug="vermut-olives-terrassa" sizes="(min-width: 1024px) 480px, 84vw" mask="tassa" ratio="3 / 4" reveal />
+          <Frame slug="vermut-olives-terrassa" sizes="(min-width: 1024px) 480px, 84vw" mask="tassa" ratio="3 / 4" />
         </div>
         <SeparadorTija className="terrace__sep" aria-hidden="true" />
       </div>

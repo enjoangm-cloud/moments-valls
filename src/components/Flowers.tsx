@@ -35,8 +35,8 @@ export function Flowers() {
     <section id="floristeria" className="field field--paper flowers">
       <div className="container flowers__grid">
         <h2 className="flowers__title">
-          {t.flowers.title.map((line, i) => (
-            <span key={line} className={i === 2 ? "flowers__line flowers__line--flors" : "flowers__line"}>
+          {t.flowers.title.map((line) => (
+            <span key={line} className="flowers__line">
               {line}{" "}
             </span>
           ))}

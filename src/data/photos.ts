@@ -42,9 +42,9 @@ export const photoMeta: Record<PhotoSlug, PhotoMeta> = {
     caption: "Patates braves i un còctel al sol",
     position: "50% 70%",
   },
-  "taronja-fruits-secs": {
-    alt: "Plat de gotims de taronja amb panses, ametlles i una cullerada de melmelada fosca.",
-    caption: "Taronja amb fruits secs",
+  "esmorzar-entrepans": {
+    alt: "Esmorzar a la terrassa: un cafè, un te en got de vidre i dos entrepans de pa cruixent, un d'ells tallat per la meitat amb embotit, sobre una taula de vímet.",
+    caption: "Esmorzar amb cafè i entrepans",
     position: "50% 50%",
   },
   "escalivada-anxoves": {

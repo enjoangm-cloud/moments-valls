@@ -7,7 +7,8 @@ import { carta } from "@/data/carta";
 import { Frame } from "@/components/Frame";
 import { ArrowButton } from "@/components/Buttons";
 import { Margarida } from "@/components/art/Art";
-import { countItems, flatten, priceText, search, type FlatItem } from "@/lib/carta-utils";
+import { countItems, flatten, priceText, type FlatItem } from "@/lib/carta-utils";
+import { searchCarta } from "@/lib/carta-search";
 import type { PhotoSlug } from "@/data/photos";
 import { getDictionary } from "@/content/ca";
 
@@ -25,9 +26,14 @@ export function CartaTaste() {
 
   const category = carta.categories.find((c) => c.id === active) ?? carta.categories[0];
   const query = q.trim();
-  const found = query ? search(query) : [];
-  const rows: FlatItem[] = query ? found.slice(0, MAX) : flatten(category).slice(0, MAX);
-  const total = query ? found.length : countItems(category);
+  // El mateix cercador que /carta: ignora accents i paraules buides, entén el castellà més comú,
+  // corregeix errades i, si no hi ha coincidència exacta, proposa plats semblants.
+  const result = query ? searchCarta(carta.categories, query) : null;
+  const found: FlatItem[] = result ? result.categories.flatMap(flatten) : [];
+  const similar: FlatItem[] = result ? result.similar.flatMap(flatten) : [];
+  const listed = found.length ? found : similar;
+  const rows: FlatItem[] = query ? listed.slice(0, MAX) : flatten(category).slice(0, MAX);
+  const total = query ? listed.length : countItems(category);
   const thumbKey = Object.keys(THUMBS).find((id) => flatten(category).some((f) => f.item.id === id));
 
   const onKey = (e: KeyboardEvent, i: number) => {
@@ -97,7 +103,7 @@ export function CartaTaste() {
 
           <div id="taste-panel" role="tabpanel" aria-labelledby={query ? undefined : `taste-tab-${active}`} aria-label={query ? t.carta.searchLabel : undefined} className="pissarra__body">
             <p className="visually-hidden" aria-live="polite">
-              {query ? t.carta.results(found.length) : ""}
+              {query ? (found.length ? t.carta.results(found.length) : similar.length ? t.carta.noExactTitle(query) : t.carta.results(0)) : ""}
             </p>
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
@@ -108,6 +114,9 @@ export function CartaTaste() {
                 transition={{ duration: reduce ? 0 : 0.22, ease: [0.22, 0.9, 0.24, 1] }}
               >
                 {rows.length ? (
+                  <>
+                  {result && result.corrections.length > 0 ? <p className="dish__note">{t.carta.corrected(result.corrections)}</p> : null}
+                  {query && !found.length ? <p className="dish__note">{t.carta.noExactTitle(query)} {t.carta.similarHelp}</p> : null}
                   <ul className="dishes">
                     {rows.map((r) => (
                       <li key={r.item.id} className="dish">
@@ -119,6 +128,7 @@ export function CartaTaste() {
                       </li>
                     ))}
                   </ul>
+                  </>
                 ) : (
                   <div className="empty">
                     <Margarida className="empty__art" aria-hidden="true" />
@@ -139,7 +149,7 @@ export function CartaTaste() {
             <div className="pissarra__foot">
               {rows.length ? (
                 query ? (
-                  total > MAX ? (
+                  found.length > MAX ? (
                     <a className="link-tija link-tija--lime" href={`/carta?q=${encodeURIComponent(query)}`}>
                       {t.taste.more(total)}
                     </a>

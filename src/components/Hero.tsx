@@ -3,7 +3,6 @@ import { business } from "@/data/business";
 import { Margarida, TassaFloreix } from "@/components/art/Art";
 import { Frame } from "@/components/Frame";
 import { ArrowButton } from "@/components/Buttons";
-import { CountUp } from "@/components/CountUp";
 import type { Dictionary } from "@/content/ca";
 
 export function Hero({ t }: { t: Dictionary }) {
@@ -56,11 +55,11 @@ export function Hero({ t }: { t: Dictionary }) {
             <span className="rating-tag__thread" aria-hidden="true" />
             <span className="rating-tag__card" aria-hidden="true">
               <span className="rating-tag__value num">
-                <CountUp value={business.rating.value} decimals={1} delay={900} />
+                {value}
               </span>
               <span className="rating-tag__line">{t.hero.ratingOf}</span>
               <span className="rating-tag__line num">
-                <CountUp value={business.rating.count} delay={900} duration={1700} /> {t.hero.ratingCountWord}
+                {business.rating.count} {t.hero.ratingCountWord}
               </span>
               <span className="rating-tag__date">{t.hero.ratingDate}</span>
             </span>

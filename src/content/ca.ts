@@ -46,8 +46,8 @@ export const ca = {
     ratingLabel: (value: string, count: number) => `${value} de 5 a Google ${count} ressenyes des. 2026. Obre la fitxa de Google Maps.`,
   },
   terrace: {
-    title: ["Un vermut,", "una conversa,", "una pausa."],
-    body: "A Moments el cafè conviu amb les plantes i els rams. Pots esmorzar, fer el vermut al sol de la terrassa, compartir un àpat o endur-te un detall floral, tot al mateix racó del carrer Vapor de Maó.",
+    title: ["Un racó per esmorzar,", "fer el vermut", "i triar flors."],
+    body: "A Moments el cafè conviu amb les plantes i els rams. Pots esmorzar, fer el vermut al sol de la terrassa, compartir un àpat o endur-te un detall floral, tot al carrer Vapor de Maó.",
     services: "A taula, per emportar i a domicili. Terrassa i sala interior. Flors i plantes. Espai LGBTQ+ friendly.",
   },
   kitchen: {
@@ -93,8 +93,8 @@ export const ca = {
     instagram: "Segueix-nos a Instagram",
   },
   flowers: {
-    title: ["Hi ha coses que", "només les", "flors", "saben dir."],
-    body: "Rams per regalar o per tenir a casa, plantes per endur-te una mica de verd, detalls florals i jardineria urbana, al mateix espai on prens el cafè.",
+    title: ["Flors per regalar,", "plantes per tenir", "a casa."],
+    body: "Rams de flors, plantes, detalls florals i jardineria urbana, al mateix espai on prens el cafè.",
     items: ["Rams de flors", "Plantes", "Detalls florals", "Jardineria urbana"],
     cta: "Truca per consultar disponibilitat",
     more: "Més sobre la floristeria",
@@ -163,6 +163,9 @@ export const ca = {
     categoriesLabel: "Categories de la carta",
     noResultsTitle: (q: string) => `Cap resultat per a «${q}».`,
     noResultsHelp: "Prova amb una paraula més curta o tria una categoria.",
+    noExactTitle: (q: string) => `Cap resultat exacte per a «${q}».`,
+    similarHelp: "Potser t'interessa:",
+    alsoLike: "També et pot interessar",
     corrected: (c: { from: string; to: string }[]) => `Hem entès ${c.map((x) => `«${x.from}» com a «${x.to}»`).join(" i ")}.`,
     results: (n: number) => (n === 1 ? "1 resultat" : `${n} resultats`),
     allergens: "Si tens al·lèrgies o intoleràncies, consulta-ho amb el personal.",

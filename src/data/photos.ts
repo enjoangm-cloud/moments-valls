@@ -17,16 +17,6 @@ export const photoMeta: Record<PhotoSlug, PhotoMeta> = {
     alt: "Façana de Moments: retolació verd llima amb una planta i una tassa de cafè sobre un prestatge, finestra amb el rètol «Jardineria Floristeria» i una barra de caixes de fusta amb plantes davant la porta.",
     position: "88% 30%",
   },
-  "cava-torradetes": {
-    alt: "Copa de cava amb bombolles i, difuminades al fons, torradetes d'anxova sobre una safata.",
-    caption: "Cava i torradetes",
-    position: "55% 40%",
-  },
-  "anxoves-vermut": {
-    alt: "Plat d'anxoves en oli i julivert, un bol d'olives verdes i un vermut amb gel i oliva.",
-    caption: "Anxoves, olives i vermut",
-    position: "50% 55%",
-  },
   "vermut-olives-terrassa": {
     alt: "A la terrassa, un bol d'olives farcides amb pebrot, un vermut amb gel i un gerro de clavells rosa intens sota el sol.",
     caption: "Vermut a la terrassa",
@@ -45,11 +35,6 @@ export const photoMeta: Record<PhotoSlug, PhotoMeta> = {
   "esmorzar-entrepans": {
     alt: "Esmorzar a la terrassa: un cafè, un te en got de vidre i dos entrepans de pa cruixent, un d'ells tallat per la meitat amb embotit, sobre una taula de vímet.",
     caption: "Esmorzar amb cafè i entrepans",
-    position: "50% 50%",
-  },
-  "escalivada-anxoves": {
-    alt: "Vista des de dalt d'una taula de marbre amb dos plats d'escalivada amb anxoves i olives negres.",
-    caption: "Escalivada amb anxoves",
     position: "50% 50%",
   },
   "pota-de-pop": {

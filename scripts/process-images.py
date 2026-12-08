@@ -18,13 +18,10 @@ WIDTHS = [480, 800, 1200, 1600]
 # slug: (fitxer origen, retall (esq, dalt, dreta, baix) o None, pes de qualitat)
 JOBS = {
     "facana": ("975c2742-image.png", (0, 0, 968, 1010), 86),
-    "cava-torradetes": ("7c5ecdc1-image.png", None, 84),
-    "anxoves-vermut": ("3838d44b-image.png", None, 84),
     "vermut-olives-terrassa": ("a1e0bd55-image.png", None, 84),
     "clavells-terrassa": ("a1e0bd55-image.png", (0, 0, 1015, 700), 84),
     "patates-braves-aperol": ("1331afc8-image.png", None, 84),
     "esmorzar-entrepans": ("96676a8b-image.png", None, 86),
-    "escalivada-anxoves": ("3945f019-image.png", None, 84),
     "pota-de-pop": ("a53af70c-image.png", (0, 0, 460, 758), 88),
     "roses": ("00bbdfc3-image.png", (0, 0, 761, 752), 88),
     "cafe-galeta": ("c8a906f3-image.png", None, 88),

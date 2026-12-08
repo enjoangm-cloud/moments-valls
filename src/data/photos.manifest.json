@@ -17,42 +17,6 @@
       }
     ]
   },
-  "cava-torradetes": {
-    "width": 950,
-    "height": 1656,
-    "variants": [
-      {
-        "w": 480,
-        "src": "/img/cava-torradetes-480.webp"
-      },
-      {
-        "w": 800,
-        "src": "/img/cava-torradetes-800.webp"
-      },
-      {
-        "w": 950,
-        "src": "/img/cava-torradetes-950.webp"
-      }
-    ]
-  },
-  "anxoves-vermut": {
-    "width": 907,
-    "height": 1733,
-    "variants": [
-      {
-        "w": 480,
-        "src": "/img/anxoves-vermut-480.webp"
-      },
-      {
-        "w": 800,
-        "src": "/img/anxoves-vermut-800.webp"
-      },
-      {
-        "w": 907,
-        "src": "/img/anxoves-vermut-907.webp"
-      }
-    ]
-  },
   "vermut-olives-terrassa": {
     "width": 1015,
     "height": 1549,
@@ -126,24 +90,6 @@
       {
         "w": 1536,
         "src": "/img/esmorzar-entrepans-1536.webp"
-      }
-    ]
-  },
-  "escalivada-anxoves": {
-    "width": 1174,
-    "height": 1339,
-    "variants": [
-      {
-        "w": 480,
-        "src": "/img/escalivada-anxoves-480.webp"
-      },
-      {
-        "w": 800,
-        "src": "/img/escalivada-anxoves-800.webp"
-      },
-      {
-        "w": 1174,
-        "src": "/img/escalivada-anxoves-1174.webp"
       }
     ]
   },

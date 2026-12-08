@@ -21,15 +21,6 @@ export function Kitchen({ t }: { t: Dictionary }) {
         <DrawIn className="kitchen__branch">
           <BrancaOlivera aria-hidden="true" />
         </DrawIn>
-        <div className="kitchen__c">
-          <Frame slug="escalivada-anxoves" sizes="(min-width: 1024px) 440px, 72vw" ratio="1 / 1" zoom caption={cap("escalivada-anxoves")} />
-        </div>
-        <div className="kitchen__d">
-          <Frame slug="cava-torradetes" sizes="(min-width: 1024px) 300px, 38vw" ratio="2 / 3" zoom caption={cap("cava-torradetes")} />
-        </div>
-        <div className="kitchen__e">
-          <Frame slug="anxoves-vermut" sizes="220px" ratio="1 / 2" zoom caption={cap("anxoves-vermut")} />
-        </div>
         <div className="kitchen__shelf">
           <a className="link-tija link-tija--lime" href="#carta">
             {t.kitchen.cta}

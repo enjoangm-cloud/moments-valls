@@ -18,6 +18,12 @@ export const business = {
   phone: { display: "666 69 87 08", e164: "+34666698708" },
   priceRange: "10-20 € per persona",
 
+  /**
+   * WhatsApp per als encàrrecs del catàleg. `confirmed` = el propietari ha confirmat que el número
+   * té WhatsApp (confirmat al desembre de 2026). Si passés a false, el catàleg torna a "Truca per encarregar".
+   */
+  whatsapp: { e164Digits: "34666698708", confirmed: true },
+
   /** Valoració de Google Maps facilitada per al projecte. NO s'actualitza en temps real. */
   rating: { value: 4.4, count: 281, source: "Google Maps", providedOn: "2026-12" },
 

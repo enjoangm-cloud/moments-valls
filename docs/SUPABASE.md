@@ -71,9 +71,9 @@ Només es crea **un** projecte, per a Moments. L'esborrany del mòdul SEO (`supa
 5. **Opcions de seguretat del formulari.** Deixa activada l'API de dades (la web llegeix per aquí). Si el formulari ofereix "RLS automàtica" per a taules noves, activa-la; si ofereix
    "exposar automàticament les taules noves", **desactiva-ho**: les nostres migracions ja donen els permisos un per un.
 6. **Authentication → Sign In / Providers:** desactiva "Allow new users to sign up" (registre públic). Encara no convidis ningú.
-7. **Aplica les migracions, en ordre.** SQL Editor → enganxa i executa `supabase/migrations/20261207100000_core_schema.sql` i després `20261207100100_rls_policies_storage.sql`.
+7. **Aplica les migracions, en ordre.** SQL Editor → enganxa i executa `supabase/migrations/20261207100000_core_schema.sql` `20261207100100_rls_policies_storage.sql` i `20261208100000_catalog_orders.sql` (catàleg i sol·licituds d'encàrrec).
    Cada una ha d'acabar amb "Success". (Alternativa amb CLI: `npx supabase link --project-ref <ref>` i `npx supabase db push`; demana la contrasenya del pas 3 al teu terminal, mai en un xat.)
-8. **Comprova a Table Editor** que hi ha 6 taules i que totes diuen RLS activada; a Storage, dos buckets (`public-media` públic, `private-uploads` privat).
+8. **Comprova a Table Editor** que hi ha 7 taules (les 6 de contingut i `order_requests`) i que totes diuen RLS activada; a Storage, dos buckets (`public-media` públic, `private-uploads` privat).
 9. **Claus.** Botó **Connect** del projecte (o Settings → API Keys): copia la **Project URL** i la clau **publishable** (`sb_publishable_...`). Aquestes dues són públiques per disseny.
    La clau **secret** (`sb_secret_...`) no la copiïs enlloc ara: no cal fins que hi hagi àrea privada.
 10. **Dades exposades.** A la configuració de l'API de dades (Integrations → Data API, o Settings → API segons la versió del tauler) deixa exposat només l'esquema `public`. **No** hi afegeixis `private`.

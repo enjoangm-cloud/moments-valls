@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { useReducedMotion } from "motion/react";
+import { useReducedMotionSafe } from "@/lib/use-reduced-motion";
 import Stack from "@/components/react-bits/Stack";
 import { Photo } from "@/components/Photo";
 import { DrawIn } from "@/components/DrawIn";
@@ -17,7 +17,7 @@ const PILE: PhotoSlug[] = ["roses", "taulell-narcisos", "plantes-entrada"];
 
 export function Flowers() {
   const t = getDictionary();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const [top, setTop] = useState(0);
   const [single, setSingle] = useState(0);
   const holder = useRef<HTMLDivElement>(null);

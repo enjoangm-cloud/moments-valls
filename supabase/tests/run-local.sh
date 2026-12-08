@@ -25,3 +25,5 @@ for f in supabase/migrations/*.sql; do echo "migració: $f"; "${P[@]}" -f "$f"; 
 # Esborrany del mòdul SEO multi-client (no és a migrations/): s'aplica només en aquest clúster temporal.
 echo "esborrany: supabase/drafts/seo_module.sql"; "${P[@]}" -f supabase/drafts/seo_module.sql
 "${P[@]}" -f supabase/tests/02_seo_module.test.sql 2>&1
+# Catàleg i encàrrecs: la migració ja s'ha aplicat; la prova hi carrega l'esborrany del formulari públic dins d'una transacció.
+"${P[@]}" -f supabase/tests/03_orders.test.sql 2>&1

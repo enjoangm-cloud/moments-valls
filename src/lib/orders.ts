@@ -1,0 +1,18 @@
+import { business, telHref } from "@/data/business";
+import { getDictionary } from "@/content/ca";
+
+/**
+ * Enllaç per encarregar un producte del catàleg.
+ *
+ * Opció A (activa): WhatsApp amb un missatge ja escrit pel producte. El client el veu i el pot
+ * canviar abans d'enviar-lo: no s'envia res automàticament. Només s'usa el número si el propietari
+ * ha confirmat que té WhatsApp (`business.whatsapp.confirmed`); si no, es torna a la trucada.
+ *
+ * Opció B (formulari web): NO s'activa a la web pública fins que hi hagi àrea privada, seguretat
+ * i recepció d'encàrrecs operatives. La taula `order_requests` ja està preparada (vegeu docs/CATALEG.md).
+ */
+export function orderHref(productName: string): { href: string; channel: "whatsapp" | "phone" } {
+  if (!business.whatsapp.confirmed) return { href: telHref, channel: "phone" };
+  const text = getDictionary().cataleg.whatsappMessage(productName);
+  return { href: `https://wa.me/${business.whatsapp.e164Digits}?text=${encodeURIComponent(text)}`, channel: "whatsapp" };
+}

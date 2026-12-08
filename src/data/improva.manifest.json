@@ -1,0 +1,202 @@
+{
+  "roses-vermelles": {
+    "width": 957,
+    "height": 1196,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/improva/roses-vermelles-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/improva/roses-vermelles-800.webp"
+      },
+      {
+        "w": 957,
+        "src": "/improva/roses-vermelles-957.webp"
+      }
+    ],
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/0qdoRy8KwRg",
+      "author": "Tatiana Reusche",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "lliris-blancs": {
+    "width": 961,
+    "height": 1201,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/improva/lliris-blancs-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/improva/lliris-blancs-800.webp"
+      },
+      {
+        "w": 961,
+        "src": "/improva/lliris-blancs-961.webp"
+      }
+    ],
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/HKaX84_IMmA",
+      "author": "Jerry Wang",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "tulipes": {
+    "width": 1200,
+    "height": 1500,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/improva/tulipes-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/improva/tulipes-800.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/improva/tulipes-1200.webp"
+      }
+    ],
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/vr8kXY3KWM8",
+      "author": "Grigorii Shcheglov",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "flors-de-temporada": {
+    "width": 1080,
+    "height": 1350,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/improva/flors-de-temporada-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/improva/flors-de-temporada-800.webp"
+      },
+      {
+        "w": 1080,
+        "src": "/improva/flors-de-temporada-1080.webp"
+      }
+    ],
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/74QmIJDTD-c",
+      "author": "Niklas Ohlrogge",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "peonies": {
+    "width": 960,
+    "height": 1200,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/improva/peonies-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/improva/peonies-800.webp"
+      },
+      {
+        "w": 960,
+        "src": "/improva/peonies-960.webp"
+      }
+    ],
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/_DqCZ23ly7s",
+      "author": "Volodymyr Lymariev",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "detall-floral": {
+    "width": 1200,
+    "height": 1500,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/improva/detall-floral-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/improva/detall-floral-800.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/improva/detall-floral-1200.webp"
+      }
+    ],
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/cpYD2MQ1DMI",
+      "author": "Volodymyr Lymariev",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "plantes-interior": {
+    "width": 1200,
+    "height": 1500,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/improva/plantes-interior-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/improva/plantes-interior-800.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/improva/plantes-interior-1200.webp"
+      }
+    ],
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/bwsTJMnhcwE",
+      "author": "feey",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  },
+  "orquidies": {
+    "width": 816,
+    "height": 1020,
+    "variants": [
+      {
+        "w": 480,
+        "src": "/improva/orquidies-480.webp"
+      },
+      {
+        "w": 800,
+        "src": "/improva/orquidies-800.webp"
+      },
+      {
+        "w": 816,
+        "src": "/improva/orquidies-816.webp"
+      }
+    ],
+    "source": {
+      "site": "Unsplash",
+      "page": "https://unsplash.com/photos/LLBHaRrsA2Y",
+      "author": "Pawel Czerwinski",
+      "license": "Unsplash License",
+      "provisional": true
+    }
+  }
+}

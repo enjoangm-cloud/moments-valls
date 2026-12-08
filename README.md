@@ -25,9 +25,10 @@ src/app/tokens.css  colors, tipografia, espais, ritmes (tot el disseny parteix d
 src/app/site.css    estils de components, amb tokens
 src/components/     seccions de la home i components de /carta
 src/content/ca.ts   tots els textos de la interfície en català
-src/data/           business.ts (dades del negoci), carta.ts, reviews.ts, photos.ts
+src/data/           business.ts (dades del negoci), carta.ts, cataleg.ts, reviews.ts, photos.ts
 public/img/         fotografies optimitzades (WebP, diverses mides)
-scripts/            process-images.py (pipeline de fotografies)
+public/improva/     fotos de MOSTRA provisionals del catàleg (Unsplash): s'esborren quan hi hagi les reals
+scripts/            process-images.py (fotos de Moments), process-improva.py (fotos de mostra)
 ```
 
 ## Actualitzar la carta
@@ -85,7 +86,8 @@ retocada amb IA; s'ha retallat per sobre del cartell de pissarra, que quedava il
 - Carta: preus, productes, descripcions i disponibilitat; al·lèrgens; preu del suplement de pa amb tomàquet;
   preus de tes (a la captura no s'assignen a cada ítem); text "Platet estrella" i "T'ho recomanem: Volcà".
 - Horari (no es mostra cap; es diu "Per consultar l'horari, truca'ns").
-- Si disposa de WhatsApp Business (no s'ha afegit).
+- WhatsApp: el propietari ha confirmat que 666 69 87 08 té WhatsApp (desembre de 2026); el botó "Encarregar" del catàleg l'usa.
+- Catàleg: productes, preus, disponibilitat i fotos reals (ara són d'exemple; vegeu docs/CATALEG.md).
 - Drets d'ús de les fotografies; consentiment de la persona de la foto de façana; instal·lació "BAR" de caixes.
 - Logotip original (vectorial) per substituir el retall que s'usa com a icona.
 - "A uns 650 m de l'estació de tren": dada d'un directori públic, pendent de confirmar.

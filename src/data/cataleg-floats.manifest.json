@@ -1,18 +1,8 @@
 {
-  "roses-vermelles/rosa": {
-    "src": "/cataleg/float/roses-vermelles-rosa.webp",
-    "width": 159,
-    "height": 380
-  },
-  "roses-vermelles/fulla-b": {
-    "src": "/cataleg/float/roses-vermelles-fulla-b.webp",
-    "width": 82,
-    "height": 261
-  },
   "roses-vermelles/petal": {
     "src": "/cataleg/float/roses-vermelles-petal.webp",
-    "width": 265,
-    "height": 241
+    "width": 260,
+    "height": 227
   },
   "lliris-blancs/lliri-a": {
     "src": "/cataleg/float/lliris-blancs-lliri-a.webp",
@@ -82,17 +72,17 @@
   "detall-floral/peonia": {
     "src": "/cataleg/float/detall-floral-peonia.webp",
     "width": 380,
-    "height": 269
+    "height": 334
   },
   "detall-floral/hortensia": {
     "src": "/cataleg/float/detall-floral-hortensia.webp",
-    "width": 352,
-    "height": 330
+    "width": 342,
+    "height": 380
   },
   "detall-floral/petal": {
     "src": "/cataleg/float/detall-floral-petal.webp",
     "width": 320,
-    "height": 272
+    "height": 304
   },
   "plantes-interior/fulla-a": {
     "src": "/cataleg/float/plantes-interior-fulla-a.webp",

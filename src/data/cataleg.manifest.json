@@ -2,7 +2,7 @@
   "roses-vermelles": {
     "src": "/cataleg/roses-vermelles.webp",
     "width": 1100,
-    "height": 760,
+    "height": 701,
     "source": {
       "site": "Unsplash",
       "page": "https://unsplash.com/photos/0qdoRy8KwRg",
@@ -62,7 +62,7 @@
   "detall-floral": {
     "src": "/cataleg/detall-floral.webp",
     "width": 1100,
-    "height": 744,
+    "height": 901,
     "source": {
       "site": "Unsplash",
       "page": "https://unsplash.com/photos/cpYD2MQ1DMI",

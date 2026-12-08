@@ -31,17 +31,18 @@ export interface CutoutImage {
   alt: string;
 }
 
-/** Flor, fulla o pètal que flota al voltant del ram actiu. */
+/**
+ * Flor, fulla o pètal que acompanya el ram actiu. La posició és relativa a la mida `S` del ram central
+ * (així la composició és la mateixa en escriptori i en mòbil): `x` = desplaçament horitzontal del centre
+ * (+ dreta), `y` = alçada del centre sobre la base del ram, `scale` = amplada. Es col·loquen al voltant de
+ * la silueta del ram, mai a sobre.
+ */
 export interface FloatingElement {
   asset: { src: string; width: number; height: number };
-  /** Centre de l'element, en % de l'escenari (0 = esquerra/dalt, 100 = dreta/baix). */
   position: { x: number; y: number };
-  /** Amplada com a fracció de la mida del ram central (0.2 = una cinquena part). */
   scale: number;
   /** Graus. */
   rotation: number;
-  /** 0 = al fons (borrós, darrere del ram), 1 = al davant (nítid, davant del ram). */
-  depth: number;
   opacity: number;
   /** Recorregut del moviment orgànic, en px. */
   motionAmplitude: number;
@@ -100,7 +101,6 @@ function fl(
   y: number,
   scale: number,
   rotation: number,
-  depth: number,
   opts: { opacity?: number; amp?: number; mobile?: "show" | "hide"; flip?: boolean } = {},
 ): FloatingElement {
   let asset: FloatingElement["asset"];
@@ -116,7 +116,6 @@ function fl(
     position: { x, y },
     scale,
     rotation,
-    depth,
     opacity: opts.opacity ?? 1,
     motionAmplitude: opts.amp ?? 10,
     mobileVisibility: opts.mobile ?? "hide",
@@ -136,11 +135,9 @@ const rawCatalog: CatalogProduct[] = [
     foregroundColor: INK,
     floralComposition: ["Roses vermelles", "Fullatge verd"],
     floatingElements: [
-      fl("roses-vermelles/rosa", 14, 26, 0.26, -22, 0.85, { amp: 12, mobile: "show" }),
-      fl("roses-vermelles/fulla-b", 88, 18, 0.13, 16, 0.3, { amp: 9 }),
-      fl("roses-vermelles/petal", 70, 42, 0.13, 30, 0.9, { amp: 14, mobile: "show" }),
-      fl("roses-vermelles/petal", 27, 10, 0.091, -48, 0.15, { amp: 8, opacity: 0.85, flip: true }),
-      fl("roses-vermelles/fulla-b", 36, 40, 0.117, -28, 0.2, { amp: 8, flip: true, mobile: "show" }),
+      fl("botanica:rosa-sola", -0.78, 0.78, 0.15, -22, { amp: 11, mobile: "show" }),
+      fl("botanica:eucaliptus", 0.84, 0.74, 0.19, 10, { amp: 9 }),
+      fl("roses-vermelles/petal", 0.66, 0.1, 0.09, 28, { amp: 10, mobile: "show" }),
     ],
     price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
@@ -163,11 +160,9 @@ const rawCatalog: CatalogProduct[] = [
     foregroundColor: INK,
     floralComposition: ["Lliris blancs"],
     floatingElements: [
-      fl("lliris-blancs/lliri-a", 86, 26, 0.26, -14, 0.8, { amp: 12, mobile: "show" }),
-      fl("lliris-blancs/poncella", 12, 18, 0.208, 28, 0.3, { amp: 9 }),
-      fl("lliris-blancs/petal", 30, 42, 0.117, 24, 0.9, { amp: 13, mobile: "show" }),
-      fl("lliris-blancs/petal", 73, 10, 0.091, -34, 0.15, { amp: 8, opacity: 0.85, flip: true, mobile: "show" }),
-      fl("lliris-blancs/petal", 64, 40, 0.078, 60, 0.2, { amp: 8, opacity: 0.8 }),
+      fl("lliris-blancs/lliri-a", 0.82, 0.8, 0.24, -12, { amp: 11, mobile: "show" }),
+      fl("lliris-blancs/poncella", -0.8, 0.74, 0.17, 24, { amp: 9 }),
+      fl("lliris-blancs/petal", -0.62, 0.1, 0.09, 20, { amp: 10, mobile: "show" }),
     ],
     price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
@@ -190,10 +185,9 @@ const rawCatalog: CatalogProduct[] = [
     foregroundColor: INK,
     floralComposition: ["Tulipes rosades", "Paper kraft"],
     floatingElements: [
-      fl("tulipes/cap-c", 14, 26, 0.195, -16, 0.85, { amp: 11, mobile: "show" }),
-      fl("tulipes/cap-b", 88, 18, 0.13, 22, 0.3, { amp: 9 }),
-      fl("tulipes/paper", 70, 42, 0.156, 14, 0.9, { amp: 13, mobile: "show" }),
-      fl("tulipes/cap-b", 27, 10, 0.091, -34, 0.15, { amp: 8, opacity: 0.85, flip: true }),
+      fl("botanica:eucaliptus", -0.82, 0.78, 0.19, -14, { amp: 9, mobile: "show" }),
+      fl("tulipes/cap-c", 0.8, 0.76, 0.14, 16, { amp: 10 }),
+      fl("tulipes/cap-b", 0.62, 0.1, 0.08, -20, { amp: 9, mobile: "show" }),
     ],
     price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
@@ -216,12 +210,9 @@ const rawCatalog: CatalogProduct[] = [
     foregroundColor: INK,
     floralComposition: ["Gira-sol", "Margarides", "Flors de camp"],
     floatingElements: [
-      fl("flors-de-temporada/gira-sol", 86, 26, 0.221, -12, 0.85, { amp: 12, mobile: "show" }),
-      fl("flors-de-temporada/margarida", 12, 18, 0.156, 20, 0.35, { amp: 9 }),
-      fl("botanica:camamilla-flor", 30, 42, 0.13, 26, 0.9, { amp: 14, mobile: "show" }),
-      fl("flors-de-temporada/lila", 73, 10, 0.104, -26, 0.15, { amp: 8, opacity: 0.85, mobile: "show" }),
-      fl("botanica:camamilla-flor", 64, 40, 0.091, 40, 0.2, { amp: 8, opacity: 0.8, flip: true }),
-      fl("flors-de-temporada/lila", 20, 8, 0.091, 18, 0.15, { amp: 8, opacity: 0.8, flip: true }),
+      fl("botanica:camamilla-flor", 0.84, 0.78, 0.17, 20, { amp: 11, mobile: "show" }),
+      fl("flors-de-temporada/margarida", -0.82, 0.74, 0.12, -16, { amp: 9 }),
+      fl("botanica:camamilla-tija", -0.62, 0.12, 0.13, 38, { amp: 9, mobile: "show" }),
     ],
     price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
@@ -244,11 +235,9 @@ const rawCatalog: CatalogProduct[] = [
     foregroundColor: INK,
     floralComposition: ["Peònies", "Clavells rosats", "Roses empolvorades"],
     floatingElements: [
-      fl("peonies/peonia", 14, 26, 0.247, -10, 0.85, { amp: 12, mobile: "show" }),
-      fl("peonies/clavell", 88, 18, 0.169, 16, 0.3, { amp: 9 }),
-      fl("peonies/petal", 70, 42, 0.13, 22, 0.9, { amp: 13, mobile: "show" }),
-      fl("peonies/rosa", 27, 10, 0.117, -20, 0.15, { amp: 8, opacity: 0.85, mobile: "show" }),
-      fl("peonies/petal", 36, 40, 0.091, -44, 0.2, { amp: 8, opacity: 0.8, flip: true }),
+      fl("botanica:eucaliptus", -0.82, 0.76, 0.19, -10, { amp: 9, mobile: "show" }),
+      fl("peonies/petal", 0.78, 0.78, 0.13, 18, { amp: 11 }),
+      fl("peonies/petal", 0.58, 0.1, 0.08, -40, { amp: 9, flip: true, mobile: "show" }),
     ],
     price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
@@ -271,10 +260,9 @@ const rawCatalog: CatalogProduct[] = [
     foregroundColor: INK,
     floralComposition: ["Flors rosades i blanques de tija llarga"],
     floatingElements: [
-      fl("detall-floral/peonia", 86, 26, 0.234, -12, 0.85, { amp: 12, mobile: "show" }),
-      fl("detall-floral/hortensia", 12, 18, 0.182, 14, 0.3, { amp: 9 }),
-      fl("detall-floral/petal", 30, 42, 0.13, 22, 0.9, { amp: 13, mobile: "show" }),
-      fl("detall-floral/petal", 73, 10, 0.091, -38, 0.15, { amp: 8, opacity: 0.85, flip: true, mobile: "show" }),
+      fl("botanica:eucaliptus", 0.84, 0.76, 0.19, 12, { amp: 9, mobile: "show" }),
+      fl("detall-floral/petal", -0.78, 0.76, 0.12, -20, { amp: 11 }),
+      fl("detall-floral/petal", -0.6, 0.1, 0.08, 34, { amp: 9, mobile: "show" }),
     ],
     price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
@@ -297,10 +285,8 @@ const rawCatalog: CatalogProduct[] = [
     foregroundColor: INK,
     floralComposition: ["Planta de fulla gran", "Test blanc"],
     floatingElements: [
-      fl("plantes-interior/fulla-a", 14, 26, 0.26, -18, 0.85, { amp: 11, mobile: "show" }),
-      fl("plantes-interior/fulla-c", 88, 18, 0.182, 24, 0.3, { amp: 9 }),
-      fl("plantes-interior/fulla-b", 70, 42, 0.143, 16, 0.9, { amp: 13, mobile: "show" }),
-      fl("plantes-interior/fulla-c", 27, 10, 0.117, -30, 0.15, { amp: 8, opacity: 0.85, flip: true }),
+      fl("plantes-interior/fulla-c", 0.84, 0.78, 0.16, 24, { amp: 10, mobile: "show" }),
+      fl("plantes-interior/fulla-b", -0.82, 0.74, 0.12, -18, { amp: 9, mobile: "show" }),
     ],
     price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
@@ -323,10 +309,9 @@ const rawCatalog: CatalogProduct[] = [
     foregroundColor: INK,
     floralComposition: ["Orquídia amb flors fúcsia", "Test blanc"],
     floatingElements: [
-      fl("orquidies/flor-a", 86, 26, 0.234, -10, 0.85, { amp: 12, mobile: "show" }),
-      fl("orquidies/flor-b", 12, 18, 0.156, 16, 0.3, { amp: 9 }),
-      fl("orquidies/petal", 30, 42, 0.104, 24, 0.9, { amp: 13, mobile: "show" }),
-      fl("orquidies/fulla", 73, 10, 0.117, -20, 0.15, { amp: 8, opacity: 0.85 }),
+      fl("orquidies/flor-a", -0.8, 0.74, 0.19, 12, { amp: 10 }),
+      fl("orquidies/flor-b", 0.82, 0.78, 0.13, -10, { amp: 11, mobile: "show" }),
+      fl("orquidies/petal", 0.6, 0.1, 0.08, 30, { amp: 9, mobile: "show" }),
     ],
     price: NO_PRICE_PLACEHOLDER,
     priceCents: null,

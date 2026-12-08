@@ -12,7 +12,7 @@
 .hero__title { line-height: var(--dlh); }
 /* Accent cursiu: només l'última paraula del titular (la que floreix). */
 .hero__title .mask-line[data-line="2"] { font-style: italic; padding-right: 0.14em; }
-.cs__title { font-size: calc(clamp(2rem, 1rem + 4.2vw, 4.75rem) * var(--ds)); line-height: 1.04; }
+.cs__title { line-height: 1.04; }
 .cs__heading { font-size: var(--t-h2); line-height: 1; }
 .nav__brand, .carta-brand { font-weight: 600; letter-spacing: 0.005em; }
 .rating-tag__value, .reviews__big, .footer__wordmark { font-weight: 600; }

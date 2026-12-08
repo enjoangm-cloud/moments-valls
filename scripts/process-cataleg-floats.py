@@ -21,9 +21,7 @@ os.makedirs(OUT, exist_ok=True)
 # producte: [(nom, forma, (x0,y0,x1,y1) en fracció del retall, mida màxima px, angle opcional)]
 SPEC = {
     "roses-vermelles": [
-        ("rosa", "comp", (0.63, 0.08, 0.83, 0.80), 380, 0),
-        ("fulla-b", "comp", (0.83, 0.16, 0.94, 0.55), 300, 0),
-        ("petal", "petal", (0.42, 0.04, 0.62, 0.28), 300, -20),
+        ("petal", "petal", (0.26, 0.02, 0.46, 0.26), 300, -20),
     ],
     "lliris-blancs": [
         ("lliri-a", "ellipse", (0.66, 0.08, 1.0, 0.60), 420, 0),

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type AnimationPlaybackControls, type MotionValue } from "motion/react";
-import { ArrowLeft, ArrowRight, MoveHorizontal } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageCircle, MoveHorizontal, Phone } from "lucide-react";
 import { getCatalog } from "@/data/cataleg.i18n";
 import type { CatalogProduct } from "@/data/cataleg";
 import { orderHref } from "@/lib/orders";
@@ -17,19 +17,19 @@ const EASE = [0.23, 1, 0.32, 1] as const;
 const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === "true";
 
 /**
- * Geometria de l'arc. Cada taula té un valor per a |offset| = 0, 1, 2, 3, 4 (interpolat entre enters,
- * així un ram que s'arrossega passa de manera contínua d'un lloc a l'altre).
- * Escala i angle: els de la proposta (centre 1/0°, veïns .74/8°, següents .52/15°, extrems .36/22°).
+ * Geometria de l'arc: un valor per a |offset| = 0, 1, 2, 3, 4 (interpolat entre enters, de manera que un ram que
+ * s'arrossega passa de forma contínua d'un lloc a l'altre). La profunditat es fa amb escala, posició i una
+ * opacitat moderada: res de desenfocaments. El central és escala 1; els veïns, ~0,6; els següents, ~0,36; la resta, amagats.
  */
-const SCALE = [1, 0.74, 0.52, 0.36, 0.28] as const;
-const SCALE_NARROW = [1, 0.68, 0.5, 0.36, 0.28] as const;
-const TILT = [0, 8, 15, 22, 26] as const;
-const DROP = [0, 0.07, 0.15, 0.25, 0.34] as const; // baixada, en fracció de la mida del ram
-const SPREAD_WIDE = [0, 1.02, 1.58, 1.95, 2.2] as const; // separació horitzontal, en fracció de la mida del ram
-const SPREAD_NARROW = [0, 0.66, 1.05, 1.3, 1.5] as const;
-const FADE_WIDE = [1, 0.95, 0.85, 0.4, 0] as const;
-const FADE_NARROW = [1, 1, 0.5, 0, 0] as const;
-const MOBILE_MAX = 768;
+const SCALE = [1, 0.54, 0.34, 0.3, 0.3] as const;
+const SCALE_NARROW = [1, 0.52, 0.4, 0.3, 0.3] as const;
+const TILT = [0, 4, 8, 11, 14] as const;
+const DROP = [0, 0.015, 0.04, 0.07, 0.1] as const; // baixada, en fracció de la mida S
+const SPREAD_WIDE = [0, 1.06, 1.6, 1.9, 2.2] as const; // separació horitzontal, en fracció de S
+const SPREAD_NARROW = [0, 0.64, 1.2, 1.5, 1.5] as const;
+const FADE_WIDE = [1, 0.68, 0.32, 0, 0] as const;
+const FADE_NARROW = [1, 0.72, 0, 0, 0] as const;
+const MOBILE_MAX = 640;
 
 function interp(table: readonly number[], a: number) {
   const c = Math.min(Math.max(a, 0), table.length - 1);
@@ -41,6 +41,18 @@ function wrap(d: number) {
   return ((((d + N / 2) % N) + N) % N) - N / 2;
 }
 const mod = (i: number) => ((i % N) + N) % N;
+
+/**
+ * Enquadrament normalitzat: cada retall ocupa una àrea visual comparable dins la caixa S x S, sense estirar-lo
+ * (només es redimensiona proporcionalment). Un ram ample queda més baix que un d'alt, però no minúscul.
+ */
+function frame(w: number, h: number) {
+  const ar = w / h;
+  const fw = Math.sqrt(ar);
+  const fh = 1 / Math.sqrt(ar);
+  const k = Math.min(1, 1.3 / fw, 1 / fh);
+  return { w: fw * k, h: fh * k };
+}
 
 function Slide({
   item,
@@ -69,6 +81,7 @@ function Slide({
   });
   const opacity = useTransform([pos, narrow], ([v, nw]: number[]) => interp(nw > 0.5 ? FADE_NARROW : FADE_WIDE, Math.abs(wrap(index - v))));
   const zIndex = useTransform(pos, (v) => 100 - Math.round(Math.abs(wrap(index - v)) * 10));
+  const f = frame(item.image.width, item.image.height);
   return (
     <motion.button
       type="button"
@@ -79,39 +92,39 @@ function Slide({
       tabIndex={-1}
       onClick={onPick}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- WebP transparent ja optimitzat (scripts/process-cataleg.py) */}
-      <img
-        src={item.image.src}
-        width={item.image.width}
-        height={item.image.height}
-        alt={item.image.alt}
-        loading="lazy"
-        decoding="async"
-        draggable={false}
-      />
+      <span className="cs__obj" style={{ width: `${(f.w * 100).toFixed(1)}%`, height: `${(f.h * 100).toFixed(1)}%` }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- WebP transparent ja optimitzat (scripts/process-cataleg.py) */}
+        <img
+          src={item.image.src}
+          width={item.image.width}
+          height={item.image.height}
+          alt={item.image.alt}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
+      </span>
     </motion.button>
   );
 }
 
 function FloatItem({ el, index, reduce }: { el: CatalogProduct["floatingElements"][number]; index: number; reduce: boolean }) {
-  const blur = el.depth < 0.5 ? (0.5 - el.depth) * 5 : 0;
   const style = {
-    "--fx": `${el.position.x}%`,
-    "--fy": `${el.position.y}%`,
+    "--fx": el.position.x,
+    "--fy": el.position.y,
     "--fs": el.scale,
     "--amp": `${el.motionAmplitude}px`,
     "--dur": `${7 + ((index * 1.7) % 5)}s`,
     "--delay": `${-index * 1.3}s`,
-    zIndex: el.depth < 0.5 ? 1 : 200,
   } as CSSProperties;
   return (
     <motion.span
       className="cs__float"
       style={style}
-      initial={reduce ? false : { opacity: 0, scale: 0.82, y: 26 }}
+      initial={reduce ? false : { opacity: 0, scale: 0.85, y: 18 }}
       animate={{ opacity: el.opacity, scale: 1, y: 0 }}
-      exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.9, y: -18, transition: { duration: 0.4, ease: EASE } }}
-      transition={reduce ? { duration: 0 } : { duration: 0.8, delay: 0.28 + index * 0.07, ease: EASE }}
+      exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.92, y: -12, transition: { duration: 0.26, ease: EASE } }}
+      transition={reduce ? { duration: 0 } : { duration: 0.55, delay: 0.16 + index * 0.06, ease: EASE }}
     >
       <span className="cs__drift">
         {/* eslint-disable-next-line @next/next/no-img-element -- element decoratiu, WebP transparent */}
@@ -123,7 +136,7 @@ function FloatItem({ el, index, reduce }: { el: CatalogProduct["floatingElements
           loading="lazy"
           decoding="async"
           draggable={false}
-          style={{ transform: `rotate(${el.rotation}deg) scaleX(${el.flip ? -1 : 1})`, filter: blur ? `blur(${blur.toFixed(1)}px)` : undefined }}
+          style={{ transform: `rotate(${el.rotation}deg) scaleX(${el.flip ? -1 : 1})` }}
         />
       </span>
     </motion.span>
@@ -154,32 +167,19 @@ function Letters({ text }: { text: string }) {
   );
 }
 
+/** Fitxa comercial del ram actiu: descripció, preu i encàrrec formen una sola unitat (el nom és a sobre, animat). */
 function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
   const locale = useLocale();
   const t = useDict().cataleg;
   const order = orderHref(product, locale);
   const cta = t.order[product.category];
   const price = visiblePrice(product.price, INDEXABLE, locale);
+  const hasDetails = product.floralComposition.length > 0 || product.referencePhoto || product.availability;
   return (
     <article className="cs__panel" inert={!on} data-on={on} aria-labelledby={`cs-${product.id}`}>
       <h3 id={`cs-${product.id}`} className="visually-hidden">
         {product.name}
       </h3>
-      <div className="cs__text">
-        <p className="cs__desc">{product.description}</p>
-        {product.floralComposition.length > 0 ? (
-          <p className="cs__comp">
-            <span className="cs__comp-label">{product.isDemo ? t.compositionDemo : t.composition}</span>
-            <span>{product.floralComposition.join(" · ")}</span>
-          </p>
-        ) : null}
-        {product.referencePhoto ? (
-          <figure className="cs__ref">
-            <Photo slug={product.referencePhoto} sizes="96px" alt="" />
-            <figcaption>{t.referencePhoto}</figcaption>
-          </figure>
-        ) : null}
-      </div>
       <div className="cs__buy">
         {price ? (
           <p className="cs__price">
@@ -189,13 +189,37 @@ function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
         ) : (
           <p className="cs__price cs__price--none">{t.noPrice}</p>
         )}
-        {product.availability ? <p className="cs__avail">{t.availability[product.availability]}</p> : null}
+        <div className="cs__copy">
+          <p className="cs__desc">{product.description}</p>
+          {hasDetails ? (
+            <details className="cs__details">
+              <summary>{t.detailsLabel}</summary>
+              <div className="cs__details-body">
+                {product.floralComposition.length > 0 ? (
+                  <p className="cs__comp">
+                    <span className="cs__comp-label">{product.isDemo ? t.compositionDemo : t.composition}</span>
+                    <span>{product.floralComposition.join(" · ")}</span>
+                  </p>
+                ) : null}
+                {product.availability ? <p className="cs__avail">{t.availability[product.availability]}</p> : null}
+                {product.referencePhoto ? (
+                  <figure className="cs__ref">
+                    <Photo slug={product.referencePhoto} sizes="96px" alt="" />
+                    <figcaption>{t.referencePhoto}</figcaption>
+                  </figure>
+                ) : null}
+              </div>
+            </details>
+          ) : null}
+        </div>
         <a
           className="btn cs__cta"
           href={order.href}
           {...(order.channel === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer", "aria-label": t.orderAria(cta, product.name) } : {})}
         >
+          {order.channel === "whatsapp" ? <MessageCircle className="cs__cta-icon" size={22} strokeWidth={2} aria-hidden="true" /> : <Phone className="cs__cta-icon" size={22} strokeWidth={2} aria-hidden="true" />}
           <span>{order.channel === "whatsapp" ? cta : t.orderCall}</span>
+          <ArrowRight className="cs__cta-arrow" size={20} strokeWidth={2} aria-hidden="true" />
         </a>
       </div>
     </article>
@@ -203,9 +227,9 @@ function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
 }
 
 /**
- * Catàleg floral immersiu. L'escenari és un arc de rams (centre gran, veïns més petits, caiguts i inclinats) que
- * s'arrossega en temps real, amb inèrcia i ajust al ram més proper. El fons canvia de color amb un revelat circular
- * que surt del ram central, i els elements flotants (flors, fulles, pètals) són els del ram actiu.
+ * Catàleg floral immersiu. L'escenari és un arc de rams amb el central com a protagonista absolut (escala 1) i els
+ * veïns molt subordinats; s'arrossega en temps real amb inèrcia i ajust al ram més proper. El fons canvia de color
+ * amb un revelat circular que surt del ram central i els elements flotants (3–5) són els del ram actiu.
  * Tot el contingut és HTML real (noms, descripcions, enllaços); res depèn d'un canvas.
  * Dades: `src/data/cataleg.ts`. Aquest component no sap res de cap ram concret.
  */
@@ -228,12 +252,15 @@ export function Cataleg() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const baseRef = useRef<HTMLDivElement>(null);
+  const thumbsRef = useRef<HTMLUListElement>(null);
   const layers = useRef<HTMLDivElement[]>([]);
   const ctrl = useRef<AnimationPlaybackControls | null>(null);
   const target = useRef(0);
   const drag = useRef<{ id: number; x0: number; p0: number; on: boolean; samples: { t: number; x: number }[] } | null>(null);
   const blockClick = useRef(false);
   const firstReveal = useRef(true);
+  const nudged = useRef(false);
+  const touchedRef = useRef(false);
 
   const product = catalog[active];
 
@@ -247,28 +274,44 @@ export function Cataleg() {
   if (view.cur !== active) setView({ cur: active, prev: view.cur });
   useEffect(() => {
     if (view.prev === null) return;
-    const id = window.setTimeout(() => setView((v) => (v.prev === null ? v : { cur: v.cur, prev: null })), 700);
+    const id = window.setTimeout(() => setView((v) => (v.prev === null ? v : { cur: v.cur, prev: null })), 520);
     return () => window.clearTimeout(id);
   }, [view]);
 
-  // Mida de l'escenari -> mida del ram central i disposició d'escriptori o mòbil.
+  // Mida de l'escenari -> mida S del ram central (en funció de l'amplada i de l'alçada de la pantalla).
   useEffect(() => {
     const el = stageRef.current;
-    if (!el) return;
+    const sec = sectionRef.current;
+    if (!el || !sec) return;
     const measure = () => {
-      const { width, height } = el.getBoundingClientRect();
+      const width = el.getBoundingClientRect().width;
+      const vh = window.innerHeight;
+      const side = window.innerWidth >= 1024; // escriptori: ram a l'esquerra i fitxa a la dreta
       const small = width < MOBILE_MAX;
-      const s = Math.min(height / 1.16, width * (small ? 0.8 : width < 1100 ? 0.5 : 0.4));
+      let s: number;
+      let nar = true; // veïns que només assomen (mòbil, tauleta i escriptori amb fitxa lateral)
+      if (side) s = Math.min(width / 1.5, (vh - 300) / 1.15, 620);
+      else if (small) s = Math.min(width * 0.78, (vh - 430) / 1.12, 480);
+      else if (width < 900) s = Math.min(width * 0.74, (vh - 470) / 1.12, 560);
+      else {
+        s = Math.min(width * 0.42, (vh - 395) / 1.1, 560);
+        nar = false;
+      }
+      s = Math.max(s, 200);
       size.set(s);
-      narrow.set(small ? 1 : 0);
-      el.style.setProperty("--S", `${s.toFixed(1)}px`);
+      narrow.set(nar ? 1 : 0);
+      sec.style.setProperty("--S", `${s.toFixed(1)}px`);
       el.dataset.ready = "true";
       setMobile(small);
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    return () => ro.disconnect();
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, [size, narrow]);
 
   // Pausa els moviments quan la secció no es veu.
@@ -319,7 +362,7 @@ export function Cataleg() {
     layers.current.push(rev);
     const a = rev.animate(
       [{ clipPath: `circle(0px at ${cx}px ${cy}px)` }, { clipPath: `circle(${r}px at ${cx}px ${cy}px)` }],
-      { duration: 760, easing: "cubic-bezier(0.77, 0, 0.18, 1)", fill: "forwards" },
+      { duration: 620, easing: "cubic-bezier(0.77, 0, 0.18, 1)", fill: "forwards" },
     );
     a.onfinish = () => {
       base.style.background = color;
@@ -332,20 +375,43 @@ export function Cataleg() {
     return () => list.splice(0).forEach((l) => l.remove());
   }, []);
 
+  // Les miniatures es desplacen perquè l'activa sempre sigui visible (mòbil).
+  useEffect(() => {
+    const list = thumbsRef.current;
+    const btn = list?.children[active]?.firstElementChild as HTMLElement | undefined;
+    if (!list || !btn || list.scrollWidth <= list.clientWidth + 1) return;
+    list.scrollTo({ left: btn.offsetLeft - (list.clientWidth - btn.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+  }, [active, reduce]);
+
   const goTo = (to: number) => {
     ctrl.current?.stop();
     target.current = to;
-    ctrl.current = animate(pos, to, reduce ? { duration: 0 } : { duration: 0.66, ease: EASE });
+    ctrl.current = animate(pos, to, reduce ? { duration: 0 } : { duration: 0.5, ease: EASE });
+  };
+  const touch = () => {
+    touchedRef.current = true;
+    setTouched(true);
   };
   const step = (dir: number) => {
-    setTouched(true);
+    touch();
     goTo(target.current + dir);
   };
   const pick = (i: number) => {
-    setTouched(true);
+    touch();
     const delta = wrap(i - target.current);
     goTo(target.current + Math.round(delta));
   };
+
+  // Microanimació inicial (una sola vegada, sense autoplay): els veïns es mouen una mica i tornen, per suggerir que es poden arrossegar.
+  useEffect(() => {
+    if (!inView || nudged.current || reduce || touchedRef.current) return;
+    const id = window.setTimeout(() => {
+      if (touchedRef.current || nudged.current) return;
+      nudged.current = true;
+      ctrl.current = animate(pos, [0, 0.2, -0.08, 0], { duration: 1.5, ease: "easeInOut", times: [0, 0.38, 0.72, 1] });
+    }, 1400);
+    return () => window.clearTimeout(id);
+  }, [inView, reduce, pos]);
 
   const stepPx = () => (narrow.get() > 0.5 ? SPREAD_NARROW[1] : SPREAD_WIDE[1]) * size.get();
 
@@ -365,7 +431,7 @@ export function Cataleg() {
       d.on = true;
       stageRef.current?.setPointerCapture(e.pointerId);
       setGrabbing(true);
-      setTouched(true);
+      touch();
     }
     pos.set(d.p0 - dx / stepPx());
     d.samples.push({ t: e.timeStamp, x: e.clientX });
@@ -415,7 +481,7 @@ export function Cataleg() {
       className="cs"
       aria-labelledby="cataleg-title"
       data-inview={inView}
-      style={{ "--cs-fg": product.foregroundColor } as CSSProperties}
+      style={{ "--cs-fg": product.foregroundColor, "--cs-bg": product.themeColor, "--fw": frame(product.image.width, product.image.height).w.toFixed(3) } as CSSProperties}
     >
       <div className="cs__bg" ref={baseRef} aria-hidden="true" style={{ background: catalog[0].themeColor }} />
 
@@ -425,73 +491,75 @@ export function Cataleg() {
             {t.title}
           </h2>
           <p className="cs__tag">{t.tag}</p>
-          <p className="cs__hint" data-hidden={touched} aria-hidden="true">
-            <MoveHorizontal size={18} strokeWidth={2} aria-hidden="true" />
-            {t.hint}
-          </p>
         </header>
 
-        <div className="cs__viewport" role="group" aria-roledescription="carrusel" aria-label={t.label} tabIndex={0} onKeyDown={onKey}>
-          <div
-            className="cs__stage"
-            ref={stageRef}
-            data-grab={grabbing}
-            onPointerDown={onDown}
-            onPointerMove={onMove}
-            onPointerUp={onUp}
-            onPointerCancel={onUp}
-            onClickCapture={(e) => {
-              if (blockClick.current) {
-                e.preventDefault();
-                e.stopPropagation();
-              }
-            }}
-          >
-            <div className="cs__floats" aria-hidden="true">
-              <AnimatePresence initial={false}>
-                {floats.map((f, i) => (
-                  <FloatItem key={`${product.id}:${i}`} el={f} index={i} reduce={reduce} />
-                ))}
-              </AnimatePresence>
+        <div className="container cs__layout">
+          <div className="cs__viewport" role="group" aria-roledescription="carrusel" aria-label={t.label} tabIndex={0} onKeyDown={onKey}>
+            <div
+              className="cs__stage"
+              ref={stageRef}
+              data-grab={grabbing}
+              onPointerDown={onDown}
+              onPointerMove={onMove}
+              onPointerUp={onUp}
+              onPointerCancel={onUp}
+              onClickCapture={(e) => {
+                if (blockClick.current) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }
+              }}
+            >
+              <div className="cs__halo" aria-hidden="true" />
+              <div className="cs__floats" aria-hidden="true">
+                <AnimatePresence initial={false}>
+                  {floats.map((f, i) => (
+                    <FloatItem key={`${product.id}:${i}`} el={f} index={i} reduce={reduce} />
+                  ))}
+                </AnimatePresence>
+              </div>
+              {catalog.map((item, i) => (
+                <Slide
+                  key={item.id}
+                  item={item}
+                  index={i}
+                  pos={pos}
+                  size={size}
+                  narrow={narrow}
+                  current={i === active}
+                  onPick={() => pick(i)}
+                />
+              ))}
             </div>
-            {catalog.map((item, i) => (
-              <Slide
-                key={item.id}
-                item={item}
-                index={i}
-                pos={pos}
-                size={size}
-                narrow={narrow}
-                current={i === active}
-                onPick={() => pick(i)}
-              />
-            ))}
+
+            <button type="button" className="cs__arrow cs__arrow--prev" onClick={() => step(-1)} aria-label={t.prev}>
+              <ArrowLeft size={24} strokeWidth={2} aria-hidden="true" />
+            </button>
+            <button type="button" className="cs__arrow cs__arrow--next" onClick={() => step(1)} aria-label={t.next}>
+              <ArrowRight size={24} strokeWidth={2} aria-hidden="true" />
+            </button>
+            <p className="cs__hint" data-hidden={touched} aria-hidden="true">
+              <MoveHorizontal size={18} strokeWidth={2} aria-hidden="true" />
+              {t.hint}
+            </p>
           </div>
 
-          <button type="button" className="cs__arrow cs__arrow--prev" onClick={() => step(-1)} aria-label={t.prev}>
-            <ArrowLeft size={26} strokeWidth={2} aria-hidden="true" />
-          </button>
-          <button type="button" className="cs__arrow cs__arrow--next" onClick={() => step(1)} aria-label={t.next}>
-            <ArrowRight size={26} strokeWidth={2} aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="container cs__body">
-          <div className="cs__title" aria-hidden="true">
-            <span className="cs__title-in" key={`in-${view.cur}`}>
-              <Letters text={catalog[view.cur].name} />
-            </span>
-            {view.prev !== null ? (
-              <span className="cs__title-out" key={`out-${view.prev}`}>
-                <Letters text={catalog[view.prev].name} />
+          <div className="cs__unit">
+            <div className="cs__title" aria-hidden="true">
+              <span className="cs__title-in" key={`in-${view.cur}`}>
+                <Letters text={catalog[view.cur].name} />
               </span>
-            ) : null}
-          </div>
-
-          <div className="cs__info">
-            {catalog.map((p, i) => (
-              <Panel key={p.id} product={p} on={i === active} />
-            ))}
+              {view.prev !== null ? (
+                <span className="cs__title-out" key={`out-${view.prev}`}>
+                  <Letters text={catalog[view.prev].name} />
+                </span>
+              ) : null}
+            </div>
+            <div className="cs__info">
+              {catalog.map((p, i) => (
+                <Panel key={p.id} product={p} on={i === active} />
+              ))}
+            </div>
           </div>
 
           <div className="cs__nav">
@@ -501,7 +569,7 @@ export function Cataleg() {
               </span>
               <span className="cs__count-of"> / {num(N)}</span>
             </p>
-            <ul className="cs__thumbs" aria-label={t.jumpLabel}>
+            <ul className="cs__thumbs" ref={thumbsRef} aria-label={t.jumpLabel}>
               {catalog.map((p, i) => (
                 <li key={p.id}>
                   <button type="button" className="cs__thumb" aria-label={p.name} aria-current={i === active ? "true" : undefined} onClick={() => pick(i)}>

@@ -1,35 +1,19 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- el segell és un SVG propi de mida fixa */
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { business, telHref } from "@/data/business";
 import { RetolLinia } from "@/components/art/Art";
 import { ArrowButton } from "@/components/Buttons";
 import { getDictionary } from "@/content/ca";
+import { useMapConsent } from "@/lib/map-consent";
 import type { CSSProperties } from "react";
 
 export function Contact() {
   const t = getDictionary();
   const a = business.address;
-  const box = useRef<HTMLDivElement>(null);
-  const [mount, setMount] = useState(false);
+  const { consent, grant } = useMapConsent();
   const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setMount(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "300px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
   return (
     <section id="contacte" className="field field--paper contact">
@@ -61,15 +45,24 @@ export function Contact() {
 
         <div className="contact__map">
           <img className="contact__segell" src="/art/segell-tinta.svg" alt="" width={112} height={112} />
-          <div ref={box} className="map" data-loaded={loaded}>
+          <div className="map" data-loaded={consent && loaded}>
             <div className="map__facade">
               <RetolLinia aria-hidden="true" style={{ "--accent": "var(--c-terra)" } as CSSProperties} />
-              <p className="map__loading">{t.contact.mapLoading}</p>
-              <a className="link-tija" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer">
-                {t.contact.mapOpen}
-              </a>
+              {consent ? (
+                <p className="map__loading">{t.contact.mapLoading}</p>
+              ) : (
+                <>
+                  <p className="map__consent">{t.contact.mapConsent}</p>
+                  <button type="button" className="btn map__load" onClick={grant}>
+                    {t.contact.mapLoad}
+                  </button>
+                  <a className="link-tija" href="/politica-cookies">
+                    {t.contact.mapMore}
+                  </a>
+                </>
+              )}
             </div>
-            {mount ? <iframe className="map__frame" title={t.contact.mapTitle} src={business.maps.embedUrl} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" onLoad={() => setLoaded(true)} /> : null}
+            {consent ? <iframe className="map__frame" title={t.contact.mapTitle} src={business.maps.embedUrl} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" onLoad={() => setLoaded(true)} /> : null}
           </div>
           <div className="map__shelf" />
           <a className="link-tija map__open" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer">

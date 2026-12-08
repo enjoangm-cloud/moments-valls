@@ -39,6 +39,13 @@ export function Footer({ t }: { t: Dictionary }) {
             </a>
           </div>
         </div>
+        <nav className="footer__legal" aria-label={t.footer.legalTitle}>
+          {t.footer.legal.map((l) => (
+            <a key={l.href} href={l.href}>
+              {l.label}
+            </a>
+          ))}
+        </nav>
       </div>
       <p className="footer__wordmark" aria-hidden="true">
         {business.shortName}

@@ -141,11 +141,20 @@ export const ca = {
     mapTitle: "Mapa de Google Maps amb la ubicació de Moments, al carrer Vapor de Maó, 13, Valls",
     mapOpen: "Obre a Google Maps",
     mapLoading: "Carregant el mapa…",
+    mapConsent: "El mapa és de Google. Si el carregues, Google rebrà la teva adreça IP i podrà desar cookies al teu navegador.",
+    mapLoad: "Carrega el mapa",
+    mapMore: "Més informació",
   },
   footer: {
     blurb: "Floristeria i cafeteria a Valls.",
     navTitle: "Navegació",
     contactTitle: "Contacte",
+    legalTitle: "Informació legal",
+    legal: [
+      { href: "/avis-legal", label: "Avís legal" },
+      { href: "/politica-privacitat", label: "Privacitat" },
+      { href: "/politica-cookies", label: "Cookies" },
+    ],
   },
   mobileBar: {
     label: "Accessos ràpids",

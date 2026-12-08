@@ -324,7 +324,7 @@ html[data-menu="open"] .mobilebar, body:has(input:focus) .mobilebar { transform:
 .map__facade { position: absolute; inset: 0; background: var(--c-lime); display: grid; place-content: center; justify-items: center; gap: var(--space-sm); padding: var(--space-md); text-align: center; }
 .map__facade svg { width: 200px; height: auto; color: var(--c-ink); }
 .map__loading { font-weight: 600; }
-.map__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; filter: grayscale(1) contrast(1.06) brightness(1.03); transition: opacity 300ms var(--ease-press); }
+.map__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity 300ms var(--ease-press); }
 .map[data-loaded="true"] .map__frame { opacity: 1; }
 .map[data-loaded="true"] .map__facade { visibility: hidden; }
 .map[data-loaded="true"] .contact__segell { position: absolute; top: -32px; right: 0; z-index: 3; width: 112px; height: 112px; rotate: 8deg; }
@@ -581,3 +581,29 @@ html:has(.carta-page) { scroll-padding-top: 0; }
 @media (min-width: 48rem) and (max-width: 63.99rem) { .bt--notab { display: none; } }
 .sfloat { display: block; }
 .sfloat > span { display: block; }
+
+/* ============ mapa amb consentiment ============ */
+.map__consent { max-width: 34ch; font-weight: 600; line-height: 1.35; }
+.map__load { cursor: pointer; }
+
+/* ============ pàgines legals ============ */
+.footer__legal { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); margin-top: var(--space-md); font-size: var(--t-small); }
+.footer__legal a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.legal__head { padding-block: calc(var(--space-6xl) - var(--space-xl)) var(--space-3xl); }
+.legal__title { font-size: var(--t-h2); line-height: 1; letter-spacing: var(--tracking-display); margin: 0; overflow-wrap: break-word; min-width: 0; }
+.legal__body { padding-block: var(--space-2xl) var(--space-4xl); }
+.legal__prose { max-width: 68ch; }
+.legal__prose h2 { font-size: var(--t-h3); line-height: 1.15; margin: var(--space-2xl) 0 var(--space-sm); letter-spacing: var(--tracking-display); }
+.legal__prose h2:first-child { margin-top: 0; }
+.legal__prose p, .legal__prose li { line-height: 1.6; }
+.legal__prose p + p { margin-top: var(--space-sm); }
+.legal__prose ul { padding-left: 1.2em; display: grid; gap: var(--space-2xs); margin-top: var(--space-sm); }
+.legal__prose a { text-underline-offset: 4px; }
+.legal__prose dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2xs) var(--space-md); margin-top: var(--space-sm); }
+.legal__prose dt { font-weight: 700; }
+.legal__prose dd { margin: 0; }
+.legal__table { width: 100%; border-collapse: collapse; margin-top: var(--space-sm); font-size: var(--t-small); }
+.legal__table th, .legal__table td { text-align: left; vertical-align: top; padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; border-bottom: 1px solid currentColor; }
+.legal__pending { background: var(--c-clavell); color: var(--c-paper); padding: 0.05em 0.45em; border-radius: 3px; font-weight: 600; font-size: 0.92em; }
+.legal__note { margin-top: var(--space-xl); padding: var(--space-md); border: 2px solid var(--c-ink); max-width: 68ch; font-size: var(--t-small); }
+.legal__reset { margin-top: var(--space-sm); }

@@ -66,11 +66,6 @@ export const photoMeta: Record<PhotoSlug, PhotoMeta> = {
     caption: "Esmorzar",
     position: "50% 50%",
   },
-  "plantes-entrada": {
-    alt: "Boix en un test de terracota sobre gespa artificial, davant de la barra de caixes de fusta de l'entrada.",
-    caption: "Plantes a l'entrada",
-    position: "50% 50%",
-  },
   "gerberes-fons": {
     alt: "Gerberes grogues i taronges amb tiges llargues i herba decorativa, damunt la taula de treball de la floristeria.",
     caption: "Gerberes a la taula de treball",

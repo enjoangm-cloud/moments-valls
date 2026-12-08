@@ -155,20 +155,6 @@
       }
     ]
   },
-  "plantes-entrada": {
-    "width": 560,
-    "height": 370,
-    "variants": [
-      {
-        "w": 480,
-        "src": "/img/plantes-entrada-480.webp"
-      },
-      {
-        "w": 560,
-        "src": "/img/plantes-entrada-560.webp"
-      }
-    ]
-  },
   "gerberes-fons": {
     "width": 1063,
     "height": 759,

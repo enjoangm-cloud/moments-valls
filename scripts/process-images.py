@@ -27,7 +27,6 @@ JOBS = {
     "cafe-galeta": ("c8a906f3-image.png", None, 88),
     "taulell-narcisos": ("7394fafb-image.png", None, 88),
     "esmorzar": ("ee966152-image.png", (0, 0, 449, 758), 88),
-    "plantes-entrada": ("975c2742-image.png", (0, 880, 560, 1250), 86),
     # desembre 2026 (segona tanda): fons de /floristeria i rams de la galeria
     "gerberes-fons": ("006c93b0-image.png", None, 84),
     "ram-gerberes-roses": ("4cf414f3-image.png", None, 86),

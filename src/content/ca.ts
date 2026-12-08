@@ -120,8 +120,6 @@ export const ca = {
     order: { ram: "Encarregar aquest ram", planta: "Encarregar aquesta planta", detall: "Encarregar aquest detall" },
     orderCall: "Truca per encarregar",
     orderAria: (cta: string, name: string) => `${cta}: ${name}. S'obre WhatsApp en una pestanya nova`,
-    orderHint: "S'obre WhatsApp amb el missatge ja escrit; el pots canviar abans d'enviar-lo.",
-    orCall: "O truca al",
     more: "Més sobre la floristeria",
     note: "Imatges de mostra: no són rams de Moments. Encarregar no és comprar: no es paga res a la web, la floristeria et confirma preu, disponibilitat i data.",
     whatsappMessage: (name: string) =>

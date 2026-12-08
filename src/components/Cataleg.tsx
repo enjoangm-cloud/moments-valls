@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, ty
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type AnimationPlaybackControls, type MotionValue } from "motion/react";
 import { ArrowLeft, ArrowRight, MoveHorizontal } from "lucide-react";
 import { catalog, type CatalogProduct } from "@/data/cataleg";
-import { business, telHref } from "@/data/business";
 import { orderHref } from "@/lib/orders";
 import { getDictionary } from "@/content/ca";
 
@@ -191,11 +190,6 @@ function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
         >
           <span>{order.channel === "whatsapp" ? cta : t.orderCall}</span>
         </a>
-        {order.channel === "whatsapp" ? (
-          <p className="cs__fine">
-            {t.orderHint} {t.orCall} <a href={telHref}>{business.phone.display}</a>.
-          </p>
-        ) : null}
       </div>
     </article>
   );

@@ -45,7 +45,7 @@ inclouen les tres llengües.
 ## Què falta o cal revisar
 
 1. **Revisió humana** de totes les traduccions (to, termes gastronòmics: *llonganissa*, *botifarra*, *calçot*, *baldana*, *escopinyes*).
-2. **Noms comercials dubtosos** («Te negre xai», «Xai latte», «Somnis de canyella»…): es tradueixen tal com són fins que el negoci els confirmi. No s'ha corregit cap nom.
+2. **Noms comercials dubtosos** («Somnis de canyella»…): es tradueixen tal com són fins que el negoci els confirmi. «Te negre chai» i «Chai latte» ja estan confirmats.
 3. **Textos legals**: continuen sent un esborrany base en els tres idiomes, pendents del titular o del seu assessor (vegeu `LEGAL.md`). Les dades del titular s'omplen a `src/data/legal.ts` i apareixen als tres idiomes.
 4. **Ressenyes de Google**: es mostren en el seu idioma original (català), marcades amb `lang="ca"` i amb una nota a `/es` i `/en`. No s'han traduït perquè són textos reals de clients.
 5. **Dades estructurades i fitxa de Google**: la descripció de la fitxa de Google Business Profile és un sol text; si es vol en altres idiomes, s'ha de fer allà.

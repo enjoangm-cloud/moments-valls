@@ -53,10 +53,10 @@ Es manté la identitat (crema `#F6F3E9`, verd botànic `#203125`, groc Moments `
 - Revisió independent de direcció creativa (agent distint): tipografia millor de manera clara; queda constància dels punts oberts (§8).
 
 ## 7. Pendent del propietari
-- Horari habitual del **dimarts** (ara «Truca'ns»; no s'inventa).
+- ~~Horari del dimarts~~: confirmat el 8 de desembre de 2026, igual que el dilluns (8:30–14:00).
 - Confirmar que el número 666 69 87 08 té **WhatsApp** i que se'n vol fer ús comercial.
 - **Preus reals** i disponibilitat del catàleg; fotos reals de cada producte; confirmar quines fotos «mostra» són reals.
-- Carta: validar noms transcrits de captures de baixa resolució: «Te negre xai» i «Xai latte» (probablement *chai*), «Pernil país», «Cafè Brasilia» (marca), preus de te/infusions (la carta no els assigna) i les etiquetes «Ecològic». No s'ha canviat cap nom ni preu.
+- Carta: validar noms transcrits de captures de baixa resolució: ~~«Te negre xai» i «Xai latte»~~ (confirmat: *chai*), «Pernil país», «Cafè Brasilia» (marca), preus de te/infusions (la carta no els assigna) i les etiquetes «Ecològic». No s'ha canviat cap nom ni preu.
 - Dades legals: titular, NIF/CIF, adreça fiscal, correu (`src/data/legal.ts`).
 - Decisions d'infraestructura: Vercel Hobby (ús no comercial) vs pla de pagament; repositori privat després de la demo; migració `20261208100000_catalog_orders.sql` no aplicada; esborrar les novetats «Prova%».
 

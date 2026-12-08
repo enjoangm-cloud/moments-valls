@@ -82,7 +82,7 @@ export const en: Dictionary = {
     faq: [
       { q: "Where is the Moments florist?", a: "At Carrer Vapor de Maó 13, 43800 Valls (Tarragona). The florist and the café share the same space." },
       { q: "How can I find out whether you have particular flowers?", a: "The quickest way is to call +34 666 69 87 08. We will tell you what we have and, if needed, talk it through." },
-      { q: "What are the opening hours?", a: "Monday 8:30 to 14:00, Wednesday to Friday 8:30 to 14:30 and Saturday 8:30 to 15:00. Closed on Sunday. On Tuesdays and public holidays, please call to confirm: hours may vary." },
+      { q: "What are the opening hours?", a: "Monday and Tuesday 8:30 to 14:00, Wednesday to Friday 8:30 to 14:30 and Saturday 8:30 to 15:00. Closed on Sunday. On public holidays, please call to confirm: hours may vary." },
       { q: "Can I have something to drink while I choose flowers?", a: "Yes. Moments is also a café, with an indoor room and an outdoor terrace. See the digital menu to find out what is on offer." },
     ],
     moreTitle: "Florist and café, in the same place",

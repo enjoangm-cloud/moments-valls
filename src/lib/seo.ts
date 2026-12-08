@@ -5,9 +5,26 @@ import { htmlLang, languageAlternates, localePath, ogLocale, type Locale } from 
 /** Identificador estable del negoci: totes les pàgines hi apunten, així Google ho entén com una sola entitat. */
 export const businessId = `${business.siteUrl}/#negoci`;
 
+const SCHEMA_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
+
+/** Agrupa els dies amb el mateix horari: dilluns–dimarts, dimecres–divendres, dissabte. El diumenge (tancat) no hi surt. */
+function openingHoursSpecification() {
+  const groups = new Map<string, { days: string[]; opens: string; closes: string }>();
+  for (const row of business.hours) {
+    if (row.time === null || row.time === "closed") continue;
+    const pad = (t: string) => t.padStart(5, "0");
+    const key = `${row.time.open}-${row.time.close}`;
+    const g = groups.get(key) ?? { days: [], opens: pad(row.time.open), closes: pad(row.time.close) };
+    g.days.push(SCHEMA_DAYS[row.weekday]);
+    groups.set(key, g);
+  }
+  return [...groups.values()].map((g) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: g.days, opens: g.opens, closes: g.closes }));
+}
+
 /**
  * Dades estructurades del negoci, només amb informació verificada: nom, adreça, telèfon, enllaços i carta.
- * Deliberadament NO hi ha horari, coordenades, valoració ni preus: no els tenim confirmats (vegeu docs/SEO.md).
+ * L'horari ve de `business.hours` (confirmat pel propietari). Deliberadament NO hi ha coordenades, valoració ni preus:
+ * no els tenim confirmats (vegeu docs/SEO.md).
  */
 export function localBusinessJsonLd(locale: Locale = "ca") {
   return {
@@ -26,6 +43,7 @@ export function localBusinessJsonLd(locale: Locale = "ca") {
       addressRegion: business.address.region,
       addressCountry: business.address.country,
     },
+    openingHoursSpecification: openingHoursSpecification(),
     hasMenu: `${business.siteUrl}${localePath(locale, "/carta")}`,
     sameAs: [business.social.instagram.url, business.social.facebook.url],
   };

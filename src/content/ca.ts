@@ -87,7 +87,7 @@ export const ca = {
       { q: "On és la floristeria de Moments?", a: "Al carrer Vapor de Maó, 13, 43800 Valls (Tarragona). Floristeria i cafeteria comparteixen espai." },
       { q: "Com puc saber si teniu unes flors concretes?", a: "El més ràpid és trucar al 666 69 87 08. Et diem què hi ha i, si cal, ho parlem." },
       // Mantén-ho en línia amb business.hours (src/data/business.ts).
-      { q: "Quin és l'horari?", a: "Dilluns de 8:30 a 14:00, de dimecres a divendres de 8:30 a 14:30 i dissabte de 8:30 a 15:00. Diumenge tancat. El dimarts i els festius, truca'ns per confirmar-ho: l'horari pot variar." },
+      { q: "Quin és l'horari?", a: "De dilluns a dimarts de 8:30 a 14:00, de dimecres a divendres de 8:30 a 14:30 i dissabte de 8:30 a 15:00. Diumenge tancat. Els festius, truca'ns per confirmar-ho: l'horari pot variar." },
       { q: "Puc prendre alguna cosa mentre trio flors?", a: "Sí. Moments també és cafeteria, amb sala interior i terrassa exterior. Mira la carta digital per veure què hi ha." },
     ],
     moreTitle: "Floristeria i cafeteria, al mateix lloc",

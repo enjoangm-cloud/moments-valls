@@ -31,9 +31,9 @@ body { line-height: 1.55; }
 /* Mòbil molt estret (320 px): el titular de dues línies no pot retallar-se. */
 @media (max-width: 24rem) { :root { --t-hero: 2.15rem; } }
 /* Bodoni només a partir de ~24 px: en etiquetes i interfície petita fa servir el text sans (traços fins no aguanten). */
-.mobilebar__item, .hours__title, .ctab, .rating-tag__value, .cs__from, .cs__count { font-family: var(--font-body); font-style: normal; font-weight: 600; font-optical-sizing: auto; font-variation-settings: normal; }
+.mobilebar__item, .hours__title, .ctab, .cs__from, .cs__count { font-family: var(--font-body); font-style: normal; font-weight: 600; font-optical-sizing: auto; font-variation-settings: normal; }
 .cs__from { font-size: var(--t-small); font-weight: 600; }
-.rating-tag__value { font-size: 1.75rem; }
+.rating-tag__value { font-size: 1.875rem; line-height: 1; }
 /* Botó principal únic: tinta (el ram de /floristeria deixa el fúcsia). */
 .fpage__head .btn { background: var(--c-ink); color: var(--c-lime); box-shadow: 0 4px 0 0 var(--c-ink-ledge); }
 /* El mapa en repòs no és una taca groga gran. */

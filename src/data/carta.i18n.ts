@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n";
  * Carta en castellà i anglès. El català (`carta.ts`) és la font: aquí només hi ha el text traduït, per `id`.
  * Cada parell és [castellà, anglès]. Tot el que no hi és es queda en català (noms propis, marques).
  * ESTAT: traducció de treball, pendent de validar amb el negoci igual que la carta catalana.
- * Els noms comercials dubtosos («Te negre xai», «Xai latte»…) NO s'han corregit: es deixen tal com són fins a verificar-los.
+ * «Te negre chai» i «Chai latte»: nom confirmat pel propietari (8 de desembre de 2026). Els altres noms dubtosos no s'han corregit fins a verificar-los.
  */
 type T = [string, string];
 
@@ -51,7 +51,7 @@ const NAME: Record<string, T> = {
   "til-la": ["Tila", "Linden"], "rooibos-copacabana": ["Infusión rooibos Copacabana", "Copacabana rooibos infusion"], "infusio-digest": ["Infusión Digest", "Digest infusion"],
   "infusio-fruites-del-bosc": ["Infusión frutas del bosque", "Forest fruits infusion"], "infusio-menta-poniol": ["Infusión menta poleo", "Pennyroyal mint infusion"], "infusio-camamilla": ["Infusión manzanilla", "Chamomile infusion"],
   "rooibos-alfabrega": ["Infusión rooibos albahaca", "Rooibos and basil infusion"], "te-verd-matxa": ["Té verde matcha", "Matcha green tea"],
-  "te-pu-erh-maduixa-vainilla": ["Té Pu Erh rojo fresa-vainilla", "Red Pu Erh tea, strawberry-vanilla"], "te-negre-xai": ["Té negro xai", "Black tea xai"], "te-matxa-latte": ["Té matcha latte", "Matcha latte"],
+  "te-pu-erh-maduixa-vainilla": ["Té Pu Erh rojo fresa-vainilla", "Red Pu Erh tea, strawberry-vanilla"], "te-negre-xai": ["Té negro chai", "Black chai tea"], "te-matxa-latte": ["Té matcha latte", "Matcha latte"],
   "te-verd-gingebre-llimona": ["Té verde con jengibre y limón", "Green tea with ginger and lemon"], "te-vermell-pu-erh-hibiscus": ["Té rojo Pu Erh hibisco y frutas", "Red Pu Erh tea with hibiscus and fruit"],
   "te-negre-somnis-de-canyella": ["Té negro Somnis de canyella", "Black tea Somnis de canyella"], "te-verd-menta": ["Té verde con menta", "Green tea with mint"],
   "fred-pernil-pais": ["Jamón del país", "Country ham"], "fred-pernil-iberic": ["Jamón ibérico", "Iberian ham"], "fred-formatge-manxec": ["Queso manchego", "Manchego cheese"],

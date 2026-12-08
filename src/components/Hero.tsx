@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import { business } from "@/data/business";
 import { Margarida, TassaFloreix } from "@/components/art/Art";
 import { Frame } from "@/components/Frame";
+import { CountUp } from "@/components/CountUp";
 import { ArrowButton } from "@/components/Buttons";
 import type { Dictionary } from "@/content/ca";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -59,7 +60,7 @@ export function Hero({ t }: { t: Dictionary }) {
             <span className="rating-tag__thread" aria-hidden="true" />
             <span className="rating-tag__card" aria-hidden="true">
               <span className="rating-tag__value num">
-                {value}
+                <CountUp value={business.rating.value} decimal={t.locale === "en" ? "." : ","} start="mount" delay={0.75} duration={1} />
               </span>
               <span className="rating-tag__line">{t.hero.ratingOf}</span>
               <span className="rating-tag__line num">

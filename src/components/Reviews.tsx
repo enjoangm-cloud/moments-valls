@@ -4,6 +4,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { Star } from "lucide-react";
 import BlurText from "@/components/react-bits/BlurText/BlurText";
 import { Frame } from "@/components/Frame";
+import { CountUp } from "@/components/CountUp";
 import { business } from "@/data/business";
 import { reviews } from "@/data/reviews";
 import { useDict } from "@/components/LocaleProvider";
@@ -35,7 +36,7 @@ export function Reviews() {
       <div className="container reviews__grid">
         <div className="reviews__figure">
           <p className="reviews__big num">
-            {business.rating.value.toFixed(1).replace(".", ",")}
+            <CountUp value={business.rating.value} decimal={t.locale === "en" ? "." : ","} start="view" />
           </p>
           <p className="reviews__context">
             <span>{t.reviews.ofFive}</span>

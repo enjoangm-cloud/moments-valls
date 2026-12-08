@@ -33,13 +33,12 @@ export const business = {
 
   /**
    * Horari tal com surt a la fitxa de Google Maps (captura del 8 de desembre de 2026). `weekday` segueix
-   * Date#getDay (0 = diumenge). Dimarts: la captura era del festiu del 8 de desembre, que no és l'horari
-   * habitual, així que queda `null` ("per confirmar") fins que el propietari digui l'horari normal.
-   * Per això l'horari tampoc és a les dades estructurades (JSON-LD): un dia que falta es llegiria com a tancat.
+   * Date#getDay (0 = diumenge). Dimarts: el propietari ha confirmat (8 de desembre de 2026) que és igual que dilluns.
+   * Amb els set dies confirmats, l'horari ja és també a les dades estructurades (JSON-LD).
    */
   hours: [
     { weekday: 1, day: "dilluns", time: { open: "8:30", close: "14:00" } },
-    { weekday: 2, day: "dimarts", time: null },
+    { weekday: 2, day: "dimarts", time: { open: "8:30", close: "14:00" } },
     { weekday: 3, day: "dimecres", time: { open: "8:30", close: "14:30" } },
     { weekday: 4, day: "dijous", time: { open: "8:30", close: "14:30" } },
     { weekday: 5, day: "divendres", time: { open: "8:30", close: "14:30" } },

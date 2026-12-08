@@ -21,13 +21,13 @@ const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === "true";
  * s'arrossega passa de forma contínua d'un lloc a l'altre). La profunditat es fa amb escala, posició i una
  * opacitat moderada: res de desenfocaments. El central és escala 1; els veïns, ~0,6; els següents, ~0,36; la resta, amagats.
  */
-const SCALE = [1, 0.54, 0.34, 0.3, 0.3] as const;
+const SCALE = [1, 0.46, 0.3, 0.3, 0.3] as const;
 const SCALE_NARROW = [1, 0.52, 0.4, 0.3, 0.3] as const;
 const TILT = [0, 4, 8, 11, 14] as const;
 const DROP = [0, 0.015, 0.04, 0.07, 0.1] as const; // baixada, en fracció de la mida S
-const SPREAD_WIDE = [0, 1.06, 1.6, 1.9, 2.2] as const; // separació horitzontal, en fracció de S
+const SPREAD_WIDE = [0, 0.98, 1.56, 1.9, 2.2] as const; // separació horitzontal, en fracció de S
 const SPREAD_NARROW = [0, 0.64, 1.2, 1.5, 1.5] as const;
-const FADE_WIDE = [1, 0.68, 0.32, 0, 0] as const;
+const FADE_WIDE = [1, 0.55, 0.2, 0, 0] as const;
 const FADE_NARROW = [1, 0.72, 0, 0, 0] as const;
 const MOBILE_MAX = 640;
 
@@ -286,11 +286,18 @@ export function Cataleg() {
     const measure = () => {
       const width = el.getBoundingClientRect().width;
       const vh = window.innerHeight;
-      const side = window.innerWidth >= 1024; // escriptori: ram a l'esquerra i fitxa a la dreta
+      const side = window.innerWidth >= 1024; // escriptori: ram centrat gran, fitxa a sota
       const small = width < MOBILE_MAX;
       let s: number;
       let nar = true; // veïns que només assomen (mòbil, tauleta i escriptori amb fitxa lateral)
-      if (side) s = Math.min(width / 1.5, (vh - 300) / 1.15, 620);
+      if (side) {
+        // escriptori: ram centrat i gran; la fitxa (nom, preu, encàrrec) va just a sota i s'ha de veure sencera
+        const top = el.getBoundingClientRect().top - sec.getBoundingClientRect().top;
+        // alçada de la fitxa que ha de quedar a la vista (nom + preu + botó); la descripció i els detalls poden quedar una mica més avall
+        const unit = 148;
+        s = Math.max(Math.min(width * 0.46, (vh - 72 - top - unit - 28) / 1.15, 600), 300);
+        nar = false;
+      }
       else if (small) s = Math.min(width * 0.78, (vh - 430) / 1.12, 480);
       else if (width < 900) s = Math.min(width * 0.74, (vh - 470) / 1.12, 560);
       else {
@@ -495,6 +502,9 @@ export function Cataleg() {
 
         <div className="container cs__layout">
           <div className="cs__viewport" role="group" aria-roledescription="carrusel" aria-label={t.label} tabIndex={0} onKeyDown={onKey}>
+            <div className="cs__bgword" aria-hidden="true">
+              <span key={view.cur}>{catalog[view.cur].name}</span>
+            </div>
             <div
               className="cs__stage"
               ref={stageRef}

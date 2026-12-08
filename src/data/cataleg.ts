@@ -1,13 +1,14 @@
 import cutouts from "./cataleg.manifest.json";
 import floats from "./cataleg-floats.manifest.json";
 import botanica from "./botanica.manifest.json";
+import { priceOf, type ProductPrice } from "./prices";
 
 /**
  * CATÀLEG FLORAL (secció «Catàleg» de la pàgina d'inici).
  *
  * DEMO: els 8 productes són d'EXEMPLE i les imatges són PROVISIONALS: retalls transparents fets amb
  * fotos d'Unsplash (llicència Unsplash, ús comercial permès) que NO són rams de Moments.
- * No hi ha preus ni disponibilitat: no se n'inventa cap (`priceCents: null` = «Consulta el preu i la disponibilitat»).
+ * Els preus són ORIENTATIUS DE DEMOSTRACIÓ i viuen a `src/data/prices.ts` (font única, amb estat none/demo/confirmed). La disponibilitat no es coneix: `availability: null` + `availabilityPending`.
  *
  * Aquest fitxer només descriu CONTINGUT i configuració visual de cada producte (color, elements flotants);
  * el carrusel (`src/components/Cataleg.tsx`) no sap res de rams concrets. Per substituir un producte de mostra
@@ -60,10 +61,16 @@ export interface CatalogProduct {
   /** Només el que es veu o s'ha confirmat. Buit = no es mostra la composició. */
   floralComposition: string[];
   floatingElements: FloatingElement[];
-  /** En cèntims d'euro. null = no confirmat: es mostra «Consulta el preu i la disponibilitat». */
+  /** Preu i estat (none/demo/confirmed) des de `prices.ts`. `priceCents` en cèntims com a `price_cents` de la base de dades. */
+  price: ProductPrice;
   priceCents: number | null;
   /** null = desconegut: no es mostra res. */
   availability: Availability | null;
+  /** true = la disponibilitat encara no s'ha confirmat amb el negoci (el missatge d'encàrrec la demana). */
+  availabilityPending: boolean;
+  /** Article i quantitat per al missatge d'encàrrec («el ram…» / «la planta…»; «un» / «una»). */
+  article: "el" | "la";
+  unit: "un" | "una";
   published: boolean;
   displayOrder: number;
   /** true = producte i imatge d'exemple (no són de Moments). */
@@ -74,6 +81,7 @@ type CutoutKey = keyof typeof cutouts;
 type FloatKey = keyof typeof floats;
 
 const INK = "#203125";
+const NO_PRICE_PLACEHOLDER = priceOf("");
 
 function cutout(key: CutoutKey, alt: string): CutoutImage {
   const m = cutouts[key];
@@ -110,7 +118,7 @@ function fl(
   };
 }
 
-export const catalog: CatalogProduct[] = [
+const rawCatalog: CatalogProduct[] = [
   {
     id: "roses-vermelles",
     slug: "roses-vermelles",
@@ -128,8 +136,12 @@ export const catalog: CatalogProduct[] = [
       fl("roses-vermelles/petal", 27, 10, 0.091, -48, 0.15, { amp: 8, opacity: 0.85, flip: true }),
       fl("roses-vermelles/fulla-b", 36, 40, 0.117, -28, 0.2, { amp: 8, flip: true, mobile: "show" }),
     ],
+    price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
     availability: null,
+    availabilityPending: true,
+    article: "el",
+    unit: "un",
     published: true,
     displayOrder: 1,
     isDemo: true,
@@ -151,8 +163,12 @@ export const catalog: CatalogProduct[] = [
       fl("lliris-blancs/petal", 73, 10, 0.091, -34, 0.15, { amp: 8, opacity: 0.85, flip: true, mobile: "show" }),
       fl("lliris-blancs/petal", 64, 40, 0.078, 60, 0.2, { amp: 8, opacity: 0.8 }),
     ],
+    price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
     availability: null,
+    availabilityPending: true,
+    article: "el",
+    unit: "un",
     published: true,
     displayOrder: 2,
     isDemo: true,
@@ -173,8 +189,12 @@ export const catalog: CatalogProduct[] = [
       fl("tulipes/paper", 70, 42, 0.156, 14, 0.9, { amp: 13, mobile: "show" }),
       fl("tulipes/cap-b", 27, 10, 0.091, -34, 0.15, { amp: 8, opacity: 0.85, flip: true }),
     ],
+    price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
     availability: null,
+    availabilityPending: true,
+    article: "el",
+    unit: "un",
     published: true,
     displayOrder: 3,
     isDemo: true,
@@ -197,8 +217,12 @@ export const catalog: CatalogProduct[] = [
       fl("botanica:camamilla-flor", 64, 40, 0.091, 40, 0.2, { amp: 8, opacity: 0.8, flip: true }),
       fl("flors-de-temporada/lila", 20, 8, 0.091, 18, 0.15, { amp: 8, opacity: 0.8, flip: true }),
     ],
+    price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
     availability: null,
+    availabilityPending: true,
+    article: "el",
+    unit: "un",
     published: true,
     displayOrder: 4,
     isDemo: true,
@@ -220,8 +244,12 @@ export const catalog: CatalogProduct[] = [
       fl("peonies/rosa", 27, 10, 0.117, -20, 0.15, { amp: 8, opacity: 0.85, mobile: "show" }),
       fl("peonies/petal", 36, 40, 0.091, -44, 0.2, { amp: 8, opacity: 0.8, flip: true }),
     ],
+    price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
     availability: null,
+    availabilityPending: true,
+    article: "el",
+    unit: "un",
     published: true,
     displayOrder: 5,
     isDemo: true,
@@ -229,7 +257,7 @@ export const catalog: CatalogProduct[] = [
   {
     id: "detall-floral",
     slug: "detall-floral",
-    name: "Detall floral a mida",
+    name: "Detall floral personalitzat",
     description: "Un ram o un detall pensat per a una persona o una ocasió. Ens expliques què busques i en parlem.",
     category: "detall",
     image: cutout("detall-floral", "Ram de flors rosades i blanques de tija llarga."),
@@ -242,8 +270,12 @@ export const catalog: CatalogProduct[] = [
       fl("detall-floral/petal", 30, 42, 0.13, 22, 0.9, { amp: 13, mobile: "show" }),
       fl("detall-floral/petal", 73, 10, 0.091, -38, 0.15, { amp: 8, opacity: 0.85, flip: true, mobile: "show" }),
     ],
+    price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
     availability: null,
+    availabilityPending: true,
+    article: "el",
+    unit: "un",
     published: true,
     displayOrder: 6,
     isDemo: true,
@@ -251,7 +283,7 @@ export const catalog: CatalogProduct[] = [
   {
     id: "plantes-interior",
     slug: "plantes-interior",
-    name: "Plantes d'interior",
+    name: "Planta d'interior",
     description: "Plantes de fulla verda per portar-te una mica de jardí a casa. Pregunta quines en tenim ara.",
     category: "planta",
     image: cutout("plantes-interior", "Planta de fulla gran en un test blanc."),
@@ -264,8 +296,12 @@ export const catalog: CatalogProduct[] = [
       fl("plantes-interior/fulla-b", 70, 42, 0.143, 16, 0.9, { amp: 13, mobile: "show" }),
       fl("plantes-interior/fulla-c", 27, 10, 0.117, -30, 0.15, { amp: 8, opacity: 0.85, flip: true }),
     ],
+    price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
     availability: null,
+    availabilityPending: true,
+    article: "el",
+    unit: "un",
     published: true,
     displayOrder: 7,
     isDemo: true,
@@ -273,7 +309,7 @@ export const catalog: CatalogProduct[] = [
   {
     id: "orquidies",
     slug: "orquidies",
-    name: "Orquídies",
+    name: "Orquídia",
     description: "Orquídies en test, per tenir flors a casa durant setmanes.",
     category: "planta",
     image: cutout("orquidies", "Orquídia amb flors fúcsia en un test blanc."),
@@ -286,10 +322,24 @@ export const catalog: CatalogProduct[] = [
       fl("orquidies/petal", 30, 42, 0.104, 24, 0.9, { amp: 13, mobile: "show" }),
       fl("orquidies/fulla", 73, 10, 0.117, -20, 0.15, { amp: 8, opacity: 0.85 }),
     ],
+    price: NO_PRICE_PLACEHOLDER,
     priceCents: null,
     availability: null,
+    availabilityPending: true,
+    article: "el",
+    unit: "un",
     published: true,
     displayOrder: 8,
     isDemo: true,
   },
 ];
+
+/** Femení per al missatge d'encàrrec (la resta és «el … un»). */
+const FEMININE = new Set(["plantes-interior", "orquidies"]);
+
+/** Catàleg final: aplica preus (font única `prices.ts`) i gènere gramatical a cada producte. */
+export const catalog: CatalogProduct[] = rawCatalog.map((p) => {
+  const price = priceOf(p.id);
+  const feminine = FEMININE.has(p.id);
+  return { ...p, price, priceCents: price.cents, article: feminine ? "la" : "el", unit: feminine ? "una" : "un" };
+});

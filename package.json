@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types scripts/test-carta-search.ts && node --experimental-strip-types scripts/test-content-source.ts",
+    "test": "node --experimental-strip-types scripts/test-carta-search.ts && node --experimental-strip-types scripts/test-content-source.ts && node --experimental-strip-types scripts/test-prices.ts",
     "images": "python3 scripts/process-images.py",
     "test:db": "bash supabase/tests/run-local.sh"
   },

@@ -11,9 +11,9 @@ import { getDictionary } from "@/content/ca";
  * Opció B (formulari web): NO s'activa a la web pública fins que hi hagi àrea privada, seguretat
  * i recepció d'encàrrecs operatives. La taula `order_requests` ja està preparada (vegeu docs/CATALEG.md).
  */
-export function orderHref(productName: string): { href: string; channel: "whatsapp" | "phone" } {
+export function orderHref(product: { name: string; article: "el" | "la"; unit: "un" | "una" }): { href: string; channel: "whatsapp" | "phone" } {
   if (!business.whatsapp.confirmed) return { href: telHref, channel: "phone" };
-  const text = getDictionary().cataleg.whatsappMessage(productName);
+  const text = getDictionary().cataleg.whatsappMessage(product);
   return { href: `https://wa.me/${business.whatsapp.e164Digits}?text=${encodeURIComponent(text)}`, channel: "whatsapp" };
 }
 

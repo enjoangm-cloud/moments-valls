@@ -6,11 +6,12 @@ import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, 
 import { ArrowLeft, ArrowRight, MoveHorizontal } from "lucide-react";
 import { catalog, type CatalogProduct } from "@/data/cataleg";
 import { orderHref } from "@/lib/orders";
+import { visiblePrice } from "@/lib/prices";
 import { getDictionary } from "@/content/ca";
 
 const N = catalog.length;
 const EASE = [0.23, 1, 0.32, 1] as const;
-const euro = new Intl.NumberFormat("ca-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 2 });
+const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === "true";
 
 /**
  * Geometria de l'arc. Cada taula té un valor per a |offset| = 0, 1, 2, 3, 4 (interpolat entre enters,
@@ -152,9 +153,9 @@ function Letters({ text }: { text: string }) {
 
 function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
   const t = getDictionary().cataleg;
-  const order = orderHref(product.name);
+  const order = orderHref(product);
   const cta = t.order[product.category];
-  const hasPrice = product.priceCents !== null;
+  const price = visiblePrice(product.price, INDEXABLE);
   return (
     <article className="cs__panel" inert={!on} data-on={on} aria-labelledby={`cs-${product.id}`}>
       <h3 id={`cs-${product.id}`} className="visually-hidden">
@@ -170,15 +171,14 @@ function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
         ) : null}
       </div>
       <div className="cs__buy">
-        <p className="cs__price">
-          {hasPrice ? (
-            <>
-              <span className="cs__from">{t.priceFrom}</span> <span className="num">{euro.format(product.priceCents! / 100)}</span>
-            </>
-          ) : (
-            t.noPrice
-          )}
-        </p>
+        {price ? (
+          <p className="cs__price">
+            {price.from ? <span className="cs__from">{t.priceFrom}</span> : null} <span className="num cs__amount">{price.amount}</span>
+            {price.isDemo ? <span className="cs__demo-note">{t.priceDemoNote}</span> : null}
+          </p>
+        ) : (
+          <p className="cs__price cs__price--none">{t.noPrice}</p>
+        )}
         {product.availability ? <p className="cs__avail">{t.availability[product.availability]}</p> : null}
         <a
           className="btn cs__cta"

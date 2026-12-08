@@ -117,15 +117,17 @@ export const ca = {
     compositionDemo: "A la foto de mostra",
     composition: "Composició",
     noPrice: "Consulta el preu i la disponibilitat.",
-    priceFrom: "des de",
+    priceFrom: "Des de",
+    priceDemoNote: "Preu orientatiu de demostració.",
+    availabilityPending: "Disponibilitat per confirmar.",
     availability: { available: "Disponible", limited: "Unitats limitades", "on-request": "Només sota encàrrec" },
     order: { ram: "Encarregar aquest ram", planta: "Encarregar aquesta planta", detall: "Encarregar aquest detall" },
     orderCall: "Truca per encarregar",
     orderAria: (cta: string, name: string) => `${cta}: ${name}. S'obre WhatsApp en una pestanya nova`,
     more: "Més sobre la floristeria",
-    note: "Imatges de mostra: no són rams de Moments. Encarregar no és comprar: no es paga res a la web, la floristeria et confirma preu, disponibilitat i data.",
-    whatsappMessage: (name: string) =>
-      `Hola! Voldria encarregar «${name}», que he vist a la web de Moments.\n\nData en què el necessito:\nPressupost aproximat (opcional):\nQualsevol detall que vulguis afegir:\n\nMe'n podeu confirmar el preu i la disponibilitat? Gràcies!`,
+    note: "Imatges i preus de mostra: no són rams ni tarifes confirmades de Moments. Encarregar no és comprar: no es paga res a la web, la floristeria et confirma preu, disponibilitat i data.",
+    whatsappMessage: (p: { name: string; article: "el" | "la"; unit: "un" | "una" }) =>
+      `Hola! He vist ${p.article} ${p.name.charAt(0).toLowerCase() + p.name.slice(1)} al catàleg de Moments i m'agradaria encarregar-ne ${p.unit}. Em podríeu confirmar el preu i la disponibilitat? Gràcies!`,
   },
   reviews: {
     title: "Què en diu qui hi ha vingut.",

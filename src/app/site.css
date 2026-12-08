@@ -360,8 +360,8 @@ html[data-menu="open"] .mobilebar, body:has(input:focus) .mobilebar { transform:
 .footer { padding-top: var(--space-3xl); overflow: clip; }
 .footer__top { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-lg); }
 .footer__segell { width: 104px; height: 104px; rotate: 6deg; align-self: flex-start; }
-.footer__retol { width: 220px; height: auto; color: var(--c-ink); margin-bottom: -1px; }
-.footer__shelf { color: var(--c-paper); height: var(--shelf); background: var(--c-ink); }
+.footer__retol { width: 220px; height: auto; color: var(--c-lime); margin-bottom: -1px; }
+.footer__shelf { color: var(--c-ink); height: var(--shelf); background: var(--c-lime); }
 .footer__row { display: grid; gap: var(--space-xl); margin-top: var(--space-xl); }
 .footer__tagline { font-weight: 600; }
 .footer__address { margin-top: var(--space-xs); font-style: normal; font-size: var(--t-small); }

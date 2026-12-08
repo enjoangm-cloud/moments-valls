@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/caprasimo/latin-400.css";
-import "@fontsource/caprasimo/latin-ext-400.css";
-import "@fontsource-variable/bricolage-grotesque/standard.css";
+import "@fontsource-variable/bodoni-moda/opsz.css";
+import "@fontsource-variable/bodoni-moda/opsz-italic.css";
+import "@fontsource-variable/instrument-sans/standard.css";
 import "./globals.css";
+import "./type.css";
 import { business } from "@/data/business";
 import { ca } from "@/content/ca";
 

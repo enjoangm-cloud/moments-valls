@@ -7,7 +7,7 @@ import type { Dictionary } from "@/content/ca";
 export function Footer({ t }: { t: Dictionary }) {
   const a = business.address;
   return (
-    <footer className="field field--lime footer">
+    <footer className="field field--bosc footer">
       <div className="container">
         <div className="footer__top">
           <img className="footer__segell" src="/art/segell-tinta.svg" alt="" width={140} height={140} />

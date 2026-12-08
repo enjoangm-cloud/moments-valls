@@ -10,7 +10,7 @@ import type { Dictionary } from "@/content/ca";
 export function Hero({ t }: { t: Dictionary }) {
   const value = business.rating.value.toString().replace(".", ",");
   return (
-    <section id="inici" className="field field--lime hero">
+    <section id="inici" className="field field--paper hero">
       <ScrollParallaxScene items={heroScene} />
       <div className="container hero__grid">
         <div className="hero__text">

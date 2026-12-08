@@ -47,7 +47,7 @@ export function CartaTaste() {
   };
 
   return (
-    <section id="carta" className="field field--lime taste">
+    <section id="carta" className="field field--paper2 taste">
       <div className="container taste__grid">
         <div className="taste__head">
           <h2 className="taste__title">

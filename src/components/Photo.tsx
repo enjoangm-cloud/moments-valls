@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element -- les imatges ja estan optimitzades (WebP, srcset) per scripts/process-images.py */
-import { preload } from "react-dom";
 import { getPhoto, type PhotoSlug } from "@/data/photos";
 
 interface PhotoProps {
@@ -17,7 +16,6 @@ interface PhotoProps {
 /** Imatge responsive amb dimensions intrínseques (sense salts de maquetació) i enquadrament propi. */
 export function Photo({ slug, sizes, priority = false, eager = false, className, alt, position }: PhotoProps) {
   const p = getPhoto(slug);
-  if (priority) preload(p.src, { as: "image", imageSrcSet: p.srcSet, imageSizes: sizes, fetchPriority: "high" });
   return (
     <img
       className={className}

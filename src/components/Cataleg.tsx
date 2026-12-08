@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, MoveHorizontal } from "lucide-react";
 import { catalog, type CatalogProduct } from "@/data/cataleg";
 import { orderHref } from "@/lib/orders";
 import { visiblePrice } from "@/lib/prices";
+import { Photo } from "@/components/Photo";
 import { getDictionary } from "@/content/ca";
 
 const N = catalog.length;
@@ -168,6 +169,12 @@ function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
             <span className="cs__comp-label">{product.isDemo ? t.compositionDemo : t.composition}</span>
             <span>{product.floralComposition.join(" · ")}</span>
           </p>
+        ) : null}
+        {product.referencePhoto ? (
+          <figure className="cs__ref">
+            <Photo slug={product.referencePhoto} sizes="96px" alt="" />
+            <figcaption>{t.referencePhoto}</figcaption>
+          </figure>
         ) : null}
       </div>
       <div className="cs__buy">

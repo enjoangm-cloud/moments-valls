@@ -2,6 +2,7 @@ import cutouts from "./cataleg.manifest.json";
 import floats from "./cataleg-floats.manifest.json";
 import botanica from "./botanica.manifest.json";
 import { priceOf, type ProductPrice } from "./prices";
+import type { PhotoSlug } from "./photos";
 
 /**
  * CATÀLEG FLORAL (secció «Catàleg» de la pàgina d'inici).
@@ -75,6 +76,11 @@ export interface CatalogProduct {
   displayOrder: number;
   /** true = producte i imatge d'exemple (no són de Moments). */
   isDemo: boolean;
+  /**
+   * Foto REAL de la botiga d'un ram de referència semblant (no és el producte exacte ni vol dir que estigui disponible).
+   * Procedència: foto facilitada pel negoci (vegeu `photos.ts`). Els retalls del carrusel continuen sent d'Unsplash.
+   */
+  referencePhoto?: PhotoSlug;
 }
 
 type CutoutKey = keyof typeof cutouts;
@@ -337,9 +343,12 @@ const rawCatalog: CatalogProduct[] = [
 /** Femení per al missatge d'encàrrec (la resta és «el … un»). */
 const FEMININE = new Set(["plantes-interior", "orquidies"]);
 
+/** Fotos reals de la botiga que il·lustren un ram semblant (cap retall: són primers plans, no es toquen). */
+const REFERENCE_PHOTOS: Record<string, PhotoSlug> = { tulipes: "ram-tulipes", "flors-de-temporada": "ram-gerberes-roses" };
+
 /** Catàleg final: aplica preus (font única `prices.ts`) i gènere gramatical a cada producte. */
 export const catalog: CatalogProduct[] = rawCatalog.map((p) => {
   const price = priceOf(p.id);
   const feminine = FEMININE.has(p.id);
-  return { ...p, price, priceCents: price.cents, article: feminine ? "la" : "el", unit: feminine ? "una" : "un" };
+  return { ...p, price, priceCents: price.cents, referencePhoto: REFERENCE_PHOTOS[p.id], article: feminine ? "la" : "el", unit: feminine ? "una" : "un" };
 });

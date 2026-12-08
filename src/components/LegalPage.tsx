@@ -23,7 +23,7 @@ export function LegalPage({ title, lead, children }: { title: string; lead: stri
     <>
       <Nav nav={t.nav} />
       <main id="contingut">
-        <section className="field field--lime legal__head">
+        <section className="field field--paper2 legal__head">
           <div className="container fpage__headgrid">
             <nav className="fpage__crumbs" aria-label="Camí de navegació">
               <ol>

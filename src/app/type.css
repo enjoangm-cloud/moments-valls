@@ -22,3 +22,7 @@ body { line-height: 1.55; }
   :root { --dw: 600; }
   :is(h1, h2, h3, .cs__title, .hero__title) { letter-spacing: 0; }
 }
+
+/* Objectius tàctils: mínim 24 px (WCAG 2.2 AA 2.5.8) en enllaços d'una línia fora de text corregut. */
+.fpage__crumbs a, .legal__crumbs a, .fpage__address a, .carta-brand { display: inline-flex; align-items: center; min-height: 44px; }
+.fpage__crumbs li { display: flex; align-items: center; }

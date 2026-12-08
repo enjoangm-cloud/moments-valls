@@ -118,6 +118,7 @@ export const ca = {
     composition: "Composició",
     noPrice: "Consulta el preu i la disponibilitat.",
     priceFrom: "Des de",
+    referencePhoto: "Foto real de la botiga, d'un ram semblant. No vol dir que estigui disponible.",
     priceDemoNote: "Preu orientatiu de demostració.",
     availabilityPending: "Disponibilitat per confirmar.",
     availability: { available: "Disponible", limited: "Unitats limitades", "on-request": "Només sota encàrrec" },

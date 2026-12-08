@@ -1,18 +1,23 @@
 /* eslint-disable @next/next/no-img-element -- les imatges ja estan optimitzades (WebP, srcset) per scripts/process-images.py */
+import { preload } from "react-dom";
 import { getPhoto, type PhotoSlug } from "@/data/photos";
 
 interface PhotoProps {
   slug: PhotoSlug;
   sizes: string;
+  /** Imatge que defineix la primera pantalla (LCP): càrrega immediata, prioritat alta i preload. */
   priority?: boolean;
+  /** Visible a la primera pantalla però secundària: càrrega immediata sense prioritat alta. */
+  eager?: boolean;
   className?: string;
   alt?: string;
   position?: string;
 }
 
 /** Imatge responsive amb dimensions intrínseques (sense salts de maquetació) i enquadrament propi. */
-export function Photo({ slug, sizes, priority = false, className, alt, position }: PhotoProps) {
+export function Photo({ slug, sizes, priority = false, eager = false, className, alt, position }: PhotoProps) {
   const p = getPhoto(slug);
+  if (priority) preload(p.src, { as: "image", imageSrcSet: p.srcSet, imageSizes: sizes, fetchPriority: "high" });
   return (
     <img
       className={className}
@@ -22,7 +27,7 @@ export function Photo({ slug, sizes, priority = false, className, alt, position 
       width={p.width}
       height={p.height}
       alt={alt ?? p.alt}
-      loading={priority ? "eager" : "lazy"}
+      loading={priority || eager ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       style={{ objectPosition: position ?? p.position }}

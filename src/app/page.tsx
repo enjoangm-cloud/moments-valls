@@ -9,7 +9,7 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { MobileBar } from "@/components/MobileBar";
 import { JsonLd } from "@/components/JsonLd";
-import { localBusinessJsonLd } from "@/lib/seo";
+import { localBusinessJsonLd, websiteJsonLd } from "@/lib/seo";
 import { getDictionary } from "@/content/ca";
 
 export default function Home() {
@@ -29,6 +29,7 @@ export default function Home() {
       <Footer t={t} />
       <MobileBar />
       <JsonLd data={localBusinessJsonLd()} />
+      <JsonLd data={websiteJsonLd()} />
     </>
   );
 }

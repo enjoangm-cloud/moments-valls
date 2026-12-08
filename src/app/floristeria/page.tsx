@@ -9,16 +9,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { business, telHref } from "@/data/business";
 import { getPhoto, floristeriaGallery } from "@/data/photos";
 import { getDictionary } from "@/content/ca";
-import { localBusinessJsonLd, webPageJsonLd } from "@/lib/seo";
+import { localBusinessJsonLd, pageMetadata, webPageJsonLd, websiteJsonLd } from "@/lib/seo";
 
 const t = getDictionary("ca");
 
-export const metadata: Metadata = {
-  title: t.meta.floristeriaTitle,
-  description: t.meta.floristeriaDescription,
-  alternates: { canonical: "/floristeria" },
-  openGraph: { title: t.meta.floristeriaTitle, description: t.meta.floristeriaDescription, url: "/floristeria" },
-};
+export const metadata: Metadata = pageMetadata({ path: "/floristeria", title: t.meta.floristeriaTitle, description: t.meta.floristeriaDescription });
 
 export default function FloristeriaPage() {
   const f = t.floristeria;
@@ -141,6 +136,7 @@ export default function FloristeriaPage() {
       <Footer t={t} />
       <MobileBar />
       <JsonLd data={localBusinessJsonLd()} />
+      <JsonLd data={websiteJsonLd()} />
       <JsonLd
         data={webPageJsonLd({
           path: "/floristeria",

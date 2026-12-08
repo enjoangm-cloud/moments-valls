@@ -8,12 +8,12 @@
 export const ca = {
   locale: "ca",
   meta: {
-    title: "Moments Floristeria Cafeteria a Valls | Flors, plantes i cafè",
+    title: "Moments Floristeria Cafeteria a Valls | Flors i cafè",
     description:
-      "Floristeria i cafeteria a Valls, al carrer Vapor de Maó, 13. Rams de flors, plantes i detalls florals, i un cafè o un vermut al mateix racó. Consulta també la carta digital.",
+      "Floristeria i cafeteria a Valls, al carrer Vapor de Maó, 13. Rams de flors, plantes i detalls florals, i un cafè a la terrassa.",
     floristeriaTitle: "Floristeria a Valls: flors i plantes | Moments",
     floristeriaDescription:
-      "Floristeria a Valls: rams de flors, plantes i detalls florals a Moments, al carrer Vapor de Maó, 13. Truca'ns al 666 69 87 08 i t'ho diem.",
+      "Floristeria a Valls: rams de flors, plantes i detalls florals a Moments, carrer Vapor de Maó, 13. Truca'ns al 666 69 87 08.",
     cartaTitle: "Carta | Moments Floristeria Cafeteria, Valls",
     cartaDescription:
       "La carta de Moments, a Valls: cafès, entrepans, tapes, vermuts, còctels, plats i més. Cerca i navega per categories des del mòbil.",
@@ -168,7 +168,7 @@ export const ca = {
   },
   mobileBar: {
     label: "Accessos ràpids",
-    menu: "Floristeria",
+    menu: "Catàleg",
     call: "Truca",
     directions: "Com arribar-hi",
   },

@@ -10,6 +10,7 @@ interface FrameProps {
   ratio: string;
   className?: string;
   priority?: boolean;
+  eager?: boolean;
   zoom?: boolean;
   alt?: string;
   caption?: string;
@@ -18,8 +19,8 @@ interface FrameProps {
 }
 
 /** Foto amb retall i, opcionalment, màscara de marca. Sempre visible: no hi ha revelats en fer scroll. */
-export function Frame({ slug, sizes, mask, ratio, className = "", priority, zoom, alt, caption, position }: FrameProps) {
-  const photo = <Photo slug={slug} sizes={sizes} priority={priority} alt={alt} position={position} />;
+export function Frame({ slug, sizes, mask, ratio, className = "", priority, eager, zoom, alt, caption, position }: FrameProps) {
+  const photo = <Photo slug={slug} sizes={sizes} priority={priority} eager={eager} alt={alt} position={position} />;
   return (
     <figure className={`frame ${zoom ? "frame--zoom" : ""} ${className}`.trim()}>
       <div className="frame__media">

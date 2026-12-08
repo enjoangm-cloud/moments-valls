@@ -92,3 +92,11 @@ No es modifica res sense autorització del propietari ni abans de tenir accés.
 - [ ] Ressenyes: demanar-ne amb l'enllaç curt de la fitxa, sense incentius ni respostes copiades; contestar-les totes.
 - [ ] Publicacions: una o dues al mes amb novetats de temporada, amb foto real.
 - [ ] Enllaços a Instagram i Facebook coincidents amb els de la web.
+
+## Auditoria tècnica (8 de desembre de 2026)
+Passada amb SEOmator (398 regles) sobre la versió de producció en local, amb `--crawl --cwv --staging`: de 89 a 90/100 (B → A) i de 83 a 71 errors. Què es va arreglar i què queda com a decisió:
+
+- **Fet:** metadades de cada pàgina amb `pageMetadata()` (`src/lib/seo.ts`: canònica, `og:url` igual a la canònica, imatge Open Graph); `WebSite` i `BreadcrumbList` a totes les pàgines; títol i descripcions dins l'amplada de resultat de Google (≈ 920 px, uns 130 caràcters); enllaç «Catàleg» de la barra mòbil vàlid a totes les pàgines; imatges de la primera pantalla amb càrrega immediata i la resta en `lazy`; alts de menys de 125 caràcters; `<caption>` a les taules legals; `lastmod` al sitemap; `Cache-Control` d'un dia (+ revalidació d'una setmana) per a `/img`, `/cataleg`, `/art` i `/botanica`.
+- **No es toca a propòsit (demo):** `noindex`, `robots.txt` que bloqueja tot i bots d'IA bloquejats. Es reverteixen en publicar (`NEXT_PUBLIC_INDEXABLE=true`).
+- **Només passa en local:** HTTP en lloc d'HTTPS, HSTS/SSL, domini del sitemap, enllaços «localhost», canònica https. Repetir l'auditoria sobre el domini real un cop publicat.
+- **Pendent / decisió:** CSP amb `'unsafe-inline'` als scripts (cal renderitzar al servidor per a un nonce; vegeu `docs/SEGURETAT.md`); 420 KiB de JS no usat a la càrrega; cutouts del catàleg més grans del que es mostren (~1 MB); contrast reforçat AAA (7:1) en 13 elements; horari fora de les dades estructurades fins confirmar el dimarts.

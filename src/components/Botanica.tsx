@@ -120,12 +120,12 @@ function Item({
       {still ? (
         <span className="bt__move" style={rest(0.5)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/botanica/${item.name}.webp`} width={meta.w} height={meta.h} alt="" loading="lazy" decoding="async" draggable={false} />
+          <img src={`/botanica/${item.name}.webp`} width={meta.w} height={meta.h} alt="" loading="eager" decoding="async" draggable={false} />
         </span>
       ) : (
         <motion.span className="bt__move" style={{ x, y, rotate, scale, opacity, clipPath: item.reveal ? clipPath : undefined }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/botanica/${item.name}.webp`} width={meta.w} height={meta.h} alt="" loading="lazy" decoding="async" draggable={false} />
+          <img src={`/botanica/${item.name}.webp`} width={meta.w} height={meta.h} alt="" loading="eager" decoding="async" draggable={false} />
         </motion.span>
       )}
     </span>

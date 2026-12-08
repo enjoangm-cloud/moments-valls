@@ -47,11 +47,11 @@ export function Hero({ t }: { t: Dictionary }) {
           <div className="hero__facana">
             <Frame slug="facana" sizes="(min-width: 1024px) 520px, 64vw" ratio="4 / 5" priority alt={undefined} />
             <div className="hero__clavells" aria-hidden="true">
-              <Frame slug="clavells-terrassa" sizes="150px" mask="test" ratio="1 / 1" alt="" />
+              <Frame slug="clavells-terrassa" sizes="150px" mask="test" ratio="1 / 1" alt="" eager />
             </div>
           </div>
           <div className="hero__roses" aria-hidden="true">
-            <Frame slug="roses" sizes="190px" mask="test" ratio="1 / 1" alt="" />
+            <Frame slug="roses" sizes="190px" mask="test" ratio="1 / 1" alt="" eager />
           </div>
           <a className="rating-tag" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer">
             <span className="visually-hidden">{t.hero.ratingLabel(value, business.rating.count)}</span>

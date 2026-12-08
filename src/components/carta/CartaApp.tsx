@@ -395,7 +395,7 @@ export function CartaApp() {
         </main>
       </div>
 
-      <div className="csheet" data-open={sheet} aria-hidden={!sheet} {...(!sheet ? { inert: true } : {})}>
+      <div className="csheet" data-open={sheet} {...(!sheet ? { inert: true } : {})}>
         <button type="button" className="csheet__scrim" tabIndex={-1} aria-label={t.carta.closeSheet} onClick={() => setSheet(false)} />
         <div
           ref={sheetRef}

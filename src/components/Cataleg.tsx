@@ -45,7 +45,6 @@ function Slide({
   size,
   narrow,
   current,
-  priority,
   onPick,
 }: {
   item: CatalogProduct;
@@ -54,7 +53,6 @@ function Slide({
   size: MotionValue<number>;
   narrow: MotionValue<number>;
   current: boolean;
-  priority: boolean;
   onPick: () => void;
 }) {
   const t = getDictionary().cataleg;
@@ -83,8 +81,7 @@ function Slide({
         width={item.image.width}
         height={item.image.height}
         alt={item.image.alt}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
+        loading="lazy"
         decoding="async"
         draggable={false}
       />
@@ -453,7 +450,6 @@ export function Cataleg() {
                 size={size}
                 narrow={narrow}
                 current={i === active}
-                priority={i === 0}
                 onPick={() => pick(i)}
               />
             ))}

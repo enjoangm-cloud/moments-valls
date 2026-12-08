@@ -83,7 +83,7 @@ export function Contact() {
         </div>
 
         <div className="contact__map">
-          <img className="contact__segell" src="/art/segell-tinta.svg" alt="" width={112} height={112} />
+          <img className="contact__segell" src="/art/segell-tinta.svg" alt="" loading="lazy" decoding="async" width={112} height={112} />
           <div className="map" data-loaded={consent && loaded}>
             <div className="map__facade">
               <RetolLinia aria-hidden="true" style={{ "--accent": "var(--c-terra)" } as CSSProperties} />

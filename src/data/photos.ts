@@ -16,7 +16,7 @@ interface PhotoMeta {
 
 export const photoMeta: Record<PhotoSlug, PhotoMeta> = {
   facana: {
-    alt: "Façana de Moments: retolació verd llima amb una planta i una tassa de cafè sobre un prestatge, finestra amb el rètol «Jardineria Floristeria» i una barra de caixes de fusta amb plantes davant la porta.",
+    alt: "Façana de Moments: retolació verd llima, finestra amb el rètol «Jardineria Floristeria» i caixes de fusta amb plantes a la porta.",
     position: "88% 30%",
   },
   "vermut-olives-terrassa": {
@@ -35,7 +35,7 @@ export const photoMeta: Record<PhotoSlug, PhotoMeta> = {
     position: "50% 70%",
   },
   "esmorzar-entrepans": {
-    alt: "Esmorzar a la terrassa: un cafè, un te en got de vidre i dos entrepans de pa cruixent, un d'ells tallat per la meitat amb embotit, sobre una taula de vímet.",
+    alt: "Esmorzar a la terrassa: un cafè, un te en got de vidre i dos entrepans de pa cruixent amb embotit, sobre una taula de vímet.",
     caption: "Esmorzar amb cafè i entrepans",
     position: "50% 50%",
   },
@@ -75,7 +75,7 @@ export const photoMeta: Record<PhotoSlug, PhotoMeta> = {
     position: "50% 42%",
   },
   "ram-gerberes-roses": {
-    alt: "Centre de flors amb gerberes taronges, roses vermelles, strelitzies, lisiantus blancs i un gran llaç fúcsia, sobre un taulell de marbre.",
+    alt: "Centre de flors amb gerberes taronges, roses vermelles, strelitzies i lisiantus blancs, amb un llaç fúcsia, sobre marbre.",
     caption: "Gerberes i roses",
   },
   "ram-roses-lliris": {

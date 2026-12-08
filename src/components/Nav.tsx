@@ -133,7 +133,7 @@ export function Nav({ nav }: { nav: Dictionary["nav"] }) {
           {open ? nav.close : nav.menu}
         </button>
       </div>
-      <div id="menu-mobil" className="sheet" data-open={open} aria-hidden={!open} {...(!open ? { inert: true } : {})} role="dialog" aria-label={nav.menuLabel}>
+      <div id="menu-mobil" className="sheet" data-open={open} {...(!open ? { inert: true } : {})} role="dialog" aria-label={nav.menuLabel}>
         <nav className="sheet__links" aria-label={nav.label}>
           {nav.links.map((l, i) => (
             <a key={l.href} href={l.href} onClick={close} style={{ "--i": i } as React.CSSProperties}>

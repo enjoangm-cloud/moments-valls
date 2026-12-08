@@ -55,6 +55,12 @@ const nextConfig: NextConfig = {
   async headers() {
     const rules = [];
     if (isProd) rules.push({ source: "/:path*", headers: securityHeaders });
+    // Imatges i il·lustracions estàtiques: un dia al navegador i fins a una setmana mentre es revaliden.
+    // (Els noms no porten hash, per això no és "immutable": si canvies una foto, el canvi arriba en un dia.)
+    if (isProd) {
+      const staticCache = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
+      for (const dir of ["img", "cataleg", "art", "botanica"]) rules.push({ source: `/${dir}/:path*`, headers: staticCache });
+    }
     // Fase de demostració: cap cercador ha d'indexar la web fins que el negoci l'autoritzi.
     // Per a la publicació definitiva, posa NEXT_PUBLIC_INDEXABLE=true (vegeu README).
     if (!indexable) rules.push({ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] });

@@ -16,7 +16,7 @@ const es: Record<string, ProductText> = {
   "roses-vermelles": {
     name: "Ramo de rosas rojas",
     description: "Rosas rojas con follaje verde, para una declaración, un aniversario o simplemente porque sí.",
-    alt: "Ramo de rosas rojas de tallo largo con hojas verdes.",
+    alt: "Ramo redondo de rosas rojas con gerberas, bayas y follaje verde, visto desde arriba.",
     composition: ["Rosas rojas", "Follaje verde"],
   },
   "lliris-blancs": {
@@ -67,7 +67,7 @@ const en: Record<string, ProductText> = {
   "roses-vermelles": {
     name: "Red rose bouquet",
     description: "Red roses with green foliage, for a declaration, a birthday or simply because.",
-    alt: "Bouquet of long-stemmed red roses with green leaves.",
+    alt: "Round bouquet of red roses with gerberas, berries and green foliage, seen from above.",
     composition: ["Red roses", "Green foliage"],
   },
   "lliris-blancs": {

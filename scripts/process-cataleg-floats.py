@@ -7,6 +7,7 @@ i src/data/cataleg-floats.manifest.json.
 Formes: "ellipse" (flor/cap), "petal" (gota, per fer un pètal amb la textura real), "comp" (component connex més gran).
 Ús: python3 scripts/process-cataleg-floats.py
 """
+import hashlib
 import json, os
 import numpy as np
 from PIL import Image
@@ -20,9 +21,6 @@ os.makedirs(OUT, exist_ok=True)
 
 # producte: [(nom, forma, (x0,y0,x1,y1) en fracció del retall, mida màxima px, angle opcional)]
 SPEC = {
-    "roses-vermelles": [
-        ("petal", "petal", (0.26, 0.02, 0.46, 0.26), 300, -20),
-    ],
     "lliris-blancs": [
         ("lliri-a", "ellipse", (0.66, 0.08, 1.0, 0.60), 420, 0),
         ("poncella", "comp", (0.04, 0.0, 0.30, 0.20), 360, 0),
@@ -120,7 +118,7 @@ for pid, items in SPEC.items():
             im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
         fn = f"{pid}-{name}.webp"
         im.save(os.path.join(OUT, fn), "WEBP", quality=84, method=6)
-        manifest[f"{pid}/{name}"] = {"src": f"/cataleg/float/{fn}", "width": im.width, "height": im.height}
+        manifest[f"{pid}/{name}"] = {"src": f"/cataleg/float/{fn}?v={hashlib.md5(open(os.path.join(OUT, fn), 'rb').read()).hexdigest()[:8]}", "width": im.width, "height": im.height}
         print(pid, name, im.size)
 
 with open(os.path.join(ROOT, "src", "data", "cataleg-floats.manifest.json"), "w") as f:

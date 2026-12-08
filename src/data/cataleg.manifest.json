@@ -1,18 +1,18 @@
 {
   "roses-vermelles": {
-    "src": "/cataleg/roses-vermelles.webp",
+    "src": "/cataleg/roses-vermelles.webp?v=cf9bba75",
     "width": 1100,
-    "height": 701,
+    "height": 981,
     "source": {
       "site": "Unsplash",
-      "page": "https://unsplash.com/photos/0qdoRy8KwRg",
-      "author": "Tatiana Reusche",
+      "page": "https://images.unsplash.com/photo-1512056495345-913a0c261dc8",
+      "author": "Nick Karvounis",
       "license": "Unsplash License",
       "provisional": true
     }
   },
   "lliris-blancs": {
-    "src": "/cataleg/lliris-blancs.webp",
+    "src": "/cataleg/lliris-blancs.webp?v=e43b76e2",
     "width": 1100,
     "height": 960,
     "source": {
@@ -24,7 +24,7 @@
     }
   },
   "tulipes": {
-    "src": "/cataleg/tulipes.webp",
+    "src": "/cataleg/tulipes.webp?v=bf35e9bb",
     "width": 1086,
     "height": 1100,
     "source": {
@@ -36,7 +36,7 @@
     }
   },
   "flors-de-temporada": {
-    "src": "/cataleg/flors-de-temporada.webp",
+    "src": "/cataleg/flors-de-temporada.webp?v=037e2e70",
     "width": 1100,
     "height": 930,
     "source": {
@@ -48,7 +48,7 @@
     }
   },
   "peonies": {
-    "src": "/cataleg/peonies.webp",
+    "src": "/cataleg/peonies.webp?v=5220087a",
     "width": 794,
     "height": 1100,
     "source": {
@@ -60,7 +60,7 @@
     }
   },
   "detall-floral": {
-    "src": "/cataleg/detall-floral.webp",
+    "src": "/cataleg/detall-floral.webp?v=5c6e9c6e",
     "width": 1100,
     "height": 901,
     "source": {
@@ -72,7 +72,7 @@
     }
   },
   "plantes-interior": {
-    "src": "/cataleg/plantes-interior.webp",
+    "src": "/cataleg/plantes-interior.webp?v=f3040053",
     "width": 1100,
     "height": 1079,
     "source": {
@@ -84,7 +84,7 @@
     }
   },
   "orquidies": {
-    "src": "/cataleg/orquidies.webp",
+    "src": "/cataleg/orquidies.webp?v=1e271908",
     "width": 816,
     "height": 907,
     "source": {

@@ -3,9 +3,10 @@ import { DrawIn } from "@/components/DrawIn";
 import { BrancaOlivera } from "@/components/art/Art";
 import { getPhoto } from "@/data/photos";
 import type { Dictionary } from "@/content/ca";
+import type { Locale } from "@/lib/i18n";
 
 export function Kitchen({ t }: { t: Dictionary }) {
-  const cap = (s: Parameters<typeof getPhoto>[0]) => getPhoto(s).caption;
+  const cap = (s: Parameters<typeof getPhoto>[0]) => getPhoto(s, t.locale as Locale).caption;
   return (
     <section id="cuina" className="field field--ink kitchen">
       <div className="container kitchen__grid">

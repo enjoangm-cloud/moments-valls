@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n";
+import { photoText } from "./photos.i18n";
 import manifest from "./photos.manifest.json";
 
 /**
@@ -150,7 +152,8 @@ export interface PhotoSource {
   sample: boolean;
 }
 
-export function getPhoto(slug: PhotoSlug): PhotoSource {
+export function getPhoto(slug: PhotoSlug, locale: Locale = "ca"): PhotoSource {
+  const tr = locale === "ca" ? undefined : photoText[locale][slug];
   const m = manifest[slug];
   const meta = photoMeta[slug];
   const biggest = m.variants[m.variants.length - 1];
@@ -161,8 +164,8 @@ export function getPhoto(slug: PhotoSlug): PhotoSource {
     height: m.height,
     srcSet: m.variants.map((v) => `${v.src} ${v.w}w`).join(", "),
     src: mid.src,
-    alt: meta.alt,
-    caption: meta.caption,
+    alt: tr?.alt ?? meta.alt,
+    caption: tr?.caption ?? meta.caption,
     position: meta.position ?? "50% 50%",
     sample: meta.sample ?? false,
   };

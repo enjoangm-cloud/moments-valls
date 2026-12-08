@@ -6,16 +6,16 @@ import BlurText from "@/components/react-bits/BlurText/BlurText";
 import { Frame } from "@/components/Frame";
 import { business } from "@/data/business";
 import { reviews } from "@/data/reviews";
-import { getDictionary } from "@/content/ca";
+import { useDict } from "@/components/LocaleProvider";
 
 
 export function Reviews() {
-  const t = getDictionary();
+  const t = useDict();
   // La ressenya de la Laia Buixens és la que es mostra en entrar.
   const [i, setI] = useState(() => Math.max(0, reviews.findIndex((r) => r.author === "Laia Buixens")));
   const [touched, setTouched] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const value = business.rating.value.toString().replace(".", ",");
+  const value = (t.locale === "en" ? business.rating.value.toString() : business.rating.value.toString().replace(".", ","));
 
   const pick = (n: number, focus = false) => {
     setI(n);
@@ -51,13 +51,14 @@ export function Reviews() {
           <h2 className="reviews__title">{t.reviews.title}</h2>
           <div className="quote-stack">
             {reviews.map((r, n) => (
-              <blockquote key={r.author} className="quote" data-on={n === i} id={`quote-${n}`} role="tabpanel" aria-labelledby={`rev-tab-${n}`}>
+              <blockquote key={r.author} lang="ca" className="quote" data-on={n === i} id={`quote-${n}`} role="tabpanel" aria-labelledby={`rev-tab-${n}`}>
                 <p className="quote__text">
                   {n === i && touched ? <BlurText key={`${i}-${touched}`} text={r.text} trigger="load" className="quote__blur" animateBy="words" delay={18} blur={6} distance={6} stepDuration={0.42} /> : r.text}
                 </p>
               </blockquote>
             ))}
           </div>
+          {t.reviews.originalNote ? <p className="reviews__origin">{t.reviews.originalNote}</p> : null}
           <div className="reviews__authors" role="tablist" aria-label={t.reviews.tabsLabel}>
             {reviews.map((r, n) => (
               <button key={r.author} ref={(el) => { tabs.current[n] = el; }} type="button" role="tab" id={`rev-tab-${n}`} aria-selected={n === i} aria-controls={`quote-${n}`} tabIndex={n === i ? 0 : -1} className="reviews__author" onClick={() => pick(n)} onKeyDown={(e) => onKey(e, n)}>

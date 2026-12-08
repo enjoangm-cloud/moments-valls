@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { business, telHref } from "@/data/business";
-import { getDictionary } from "@/content/ca";
+import { useDict, useLocale } from "@/components/LocaleProvider";
+import { localePath } from "@/lib/i18n";
 
 /** Barra inferior només en mòbil: apareix quan el hero ja no és visible. */
 export function MobileBar() {
-  const t = getDictionary();
+  const t = useDict();
+  const locale = useLocale();
   const [show, setShow] = useState(false);
   useEffect(() => {
     const hero = document.getElementById("inici");
@@ -24,7 +26,7 @@ export function MobileBar() {
   }, []);
   return (
     <nav className="mobilebar" data-show={show} aria-label={t.mobileBar.label}>
-      <Link href="/#cataleg" prefetch={false} className="mobilebar__item mobilebar__item--main">
+      <Link href={localePath(locale, "/#cataleg")} prefetch={false} className="mobilebar__item mobilebar__item--main">
         <span>{t.mobileBar.menu}</span>
       </Link>
       <a href={telHref} className="mobilebar__item">

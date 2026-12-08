@@ -3,14 +3,15 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Search } from "lucide-react";
-import { carta } from "@/data/carta";
 import { Frame } from "@/components/Frame";
 import { ArrowButton } from "@/components/Buttons";
 import { Margarida } from "@/components/art/Art";
 import { countItems, flatten, priceText, type FlatItem } from "@/lib/carta-utils";
 import { searchCarta } from "@/lib/carta-search";
 import type { PhotoSlug } from "@/data/photos";
-import { getDictionary } from "@/content/ca";
+import { useDict, useLocale } from "@/components/LocaleProvider";
+import { localePath } from "@/lib/i18n";
+import { getCarta } from "@/data/carta.i18n";
 
 /** Fotos reals que corresponen a un plat que existeix a carta.ts (es comprova per id). */
 const THUMBS: Record<string, PhotoSlug> = { "patates-braves": "patates-braves-aperol", "vermut-classic": "vermut-olives-terrassa" };
@@ -18,7 +19,9 @@ const THUMBS: Record<string, PhotoSlug> = { "patates-braves": "patates-braves-ap
 const MAX = 6;
 
 export function CartaTaste() {
-  const t = getDictionary();
+  const t = useDict();
+  const locale = useLocale();
+  const carta = getCarta(locale);
   const [active, setActive] = useState(carta.categories[0].id);
   const [q, setQ] = useState("");
   const reduce = useReducedMotion();
@@ -28,7 +31,7 @@ export function CartaTaste() {
   const query = q.trim();
   // El mateix cercador que /carta: ignora accents i paraules buides, entén el castellà més comú,
   // corregeix errades i, si no hi ha coincidència exacta, proposa plats semblants.
-  const result = query ? searchCarta(carta.categories, query) : null;
+  const result = query ? searchCarta(carta.categories, query, locale) : null;
   const found: FlatItem[] = result ? result.categories.flatMap(flatten) : [];
   const similar: FlatItem[] = result ? result.similar.flatMap(flatten) : [];
   const listed = found.length ? found : similar;
@@ -124,7 +127,7 @@ export function CartaTaste() {
                           <p className="dish__name">{r.item.name}</p>
                           {query ? <p className="dish__cat">{r.category.name}</p> : r.item.description ? <p className="dish__desc">{r.item.description}</p> : null}
                         </div>
-                        <p className="dish__price num">{priceText(r, t.taste.from)}</p>
+                        <p className="dish__price num">{priceText(r, t.taste.from, locale)}</p>
                       </li>
                     ))}
                   </ul>
@@ -150,16 +153,16 @@ export function CartaTaste() {
               {rows.length ? (
                 query ? (
                   found.length > MAX ? (
-                    <a className="link-tija link-tija--lime" href={`/carta?q=${encodeURIComponent(query)}`}>
+                    <a className="link-tija link-tija--lime" href={`${localePath(locale, "/carta")}?q=${encodeURIComponent(query)}`}>
                       {t.taste.more(total)}
                     </a>
                   ) : (
-                    <a className="link-tija link-tija--lime" href={`/carta?q=${encodeURIComponent(query)}`}>
+                    <a className="link-tija link-tija--lime" href={`${localePath(locale, "/carta")}?q=${encodeURIComponent(query)}`}>
                       {t.taste.cta}
                     </a>
                   )
                 ) : (
-                  <a className="link-tija link-tija--lime" href={`/carta#${category.id}`}>
+                  <a className="link-tija link-tija--lime" href={`${localePath(locale, "/carta")}#${category.id}`}>
                     {t.taste.seeAll(total)}
                   </a>
                 )
@@ -174,7 +177,7 @@ export function CartaTaste() {
         </div>
 
         <div className="taste__cta">
-          <ArrowButton href="/carta">{t.taste.cta}</ArrowButton>
+          <ArrowButton href={localePath(locale, "/carta")}>{t.taste.cta}</ArrowButton>
           <p className="taste__note">{carta.meta.footnote}</p>
         </div>
       </div>

@@ -7,7 +7,8 @@ import { business, telHref } from "@/data/business";
 import { whatsappHref } from "@/lib/orders";
 import { RetolLinia } from "@/components/art/Art";
 import { ArrowButton } from "@/components/Buttons";
-import { getDictionary } from "@/content/ca";
+import { useDict, useLocale } from "@/components/LocaleProvider";
+import { localePath } from "@/lib/i18n";
 import { useMapConsent } from "@/lib/map-consent";
 import type { CSSProperties } from "react";
 
@@ -20,7 +21,8 @@ function madridWeekday(): number {
 const noopSubscribe = () => () => {};
 
 export function Contact() {
-  const t = getDictionary();
+  const t = useDict();
+  const locale = useLocale();
   const a = business.address;
   const { consent, grant } = useMapConsent();
   const [loaded, setLoaded] = useState(false);
@@ -51,7 +53,7 @@ export function Contact() {
                 return (
                   <div key={row.weekday} className="hours__row" data-today={isToday || undefined}>
                     <dt>
-                      {row.day}
+                      {t.contact.weekdays[row.weekday]}
                       {isToday ? <span className="hours__today">{t.contact.hoursToday}</span> : null}
                     </dt>
                     <dd>
@@ -76,7 +78,7 @@ export function Contact() {
                 {t.contact.whatsapp}
               </ArrowButton>
             ) : null}
-            <a className="link-tija" href="/carta">
+            <a className="link-tija" href={localePath(locale, "/carta")}>
               {t.contact.menu}
             </a>
           </div>
@@ -95,13 +97,13 @@ export function Contact() {
                   <button type="button" className="btn map__load" onClick={grant}>
                     {t.contact.mapLoad}
                   </button>
-                  <a className="link-tija" href="/politica-cookies">
+                  <a className="link-tija" href={localePath(locale, "/politica-cookies")}>
                     {t.contact.mapMore}
                   </a>
                 </>
               )}
             </div>
-            {consent ? <iframe className="map__frame" title={t.contact.mapTitle} src={business.maps.embedUrl} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" onLoad={() => setLoaded(true)} /> : null}
+            {consent ? <iframe className="map__frame" title={t.contact.mapTitle} src={business.maps.embedUrl.replace("hl=ca", `hl=${locale}`)} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" onLoad={() => setLoaded(true)} /> : null}
           </div>
           <div className="map__shelf" />
           <a className="link-tija map__open" href={business.maps.placeUrl} target="_blank" rel="noopener noreferrer">

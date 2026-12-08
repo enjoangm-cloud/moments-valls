@@ -4,13 +4,15 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type AnimationPlaybackControls, type MotionValue } from "motion/react";
 import { ArrowLeft, ArrowRight, MoveHorizontal } from "lucide-react";
-import { catalog, type CatalogProduct } from "@/data/cataleg";
+import { getCatalog } from "@/data/cataleg.i18n";
+import type { CatalogProduct } from "@/data/cataleg";
 import { orderHref } from "@/lib/orders";
 import { visiblePrice } from "@/lib/prices";
 import { Photo } from "@/components/Photo";
-import { getDictionary } from "@/content/ca";
+import { useDict, useLocale } from "@/components/LocaleProvider";
+import { localePath } from "@/lib/i18n";
 
-const N = catalog.length;
+const N = getCatalog("ca").length;
 const EASE = [0.23, 1, 0.32, 1] as const;
 const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === "true";
 
@@ -57,7 +59,7 @@ function Slide({
   current: boolean;
   onPick: () => void;
 }) {
-  const t = getDictionary().cataleg;
+  const t = useDict().cataleg;
   const transform = useTransform([pos, size, narrow], ([v, s, nw]: number[]) => {
     const d = wrap(index - v);
     const a = Math.abs(d);
@@ -153,10 +155,11 @@ function Letters({ text }: { text: string }) {
 }
 
 function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
-  const t = getDictionary().cataleg;
-  const order = orderHref(product);
+  const locale = useLocale();
+  const t = useDict().cataleg;
+  const order = orderHref(product, locale);
   const cta = t.order[product.category];
-  const price = visiblePrice(product.price, INDEXABLE);
+  const price = visiblePrice(product.price, INDEXABLE, locale);
   return (
     <article className="cs__panel" inert={!on} data-on={on} aria-labelledby={`cs-${product.id}`}>
       <h3 id={`cs-${product.id}`} className="visually-hidden">
@@ -207,7 +210,9 @@ function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
  * Dades: `src/data/cataleg.ts`. Aquest component no sap res de cap ram concret.
  */
 export function Cataleg() {
-  const t = getDictionary().cataleg;
+  const locale = useLocale();
+  const t = useDict().cataleg;
+  const catalog = getCatalog(locale);
   const reduce = !!useReducedMotion();
 
   const pos = useMotionValue(0);
@@ -281,7 +286,7 @@ export function Cataleg() {
       for (const d of [1, -1]) catalog[mod(active + d)].floatingElements.forEach((f) => Object.assign(new Image(), { src: f.asset.src }));
     }, 500);
     return () => window.clearTimeout(id);
-  }, [active]);
+  }, [active, catalog]);
 
   // Color de fons: revelat circular des del ram central. Cada canvi té la seva capa, de manera que un canvi ràpid
   // no talla el revelat anterior: s'apilen i, en acabar, el color queda fix a la base.
@@ -321,7 +326,7 @@ export function Cataleg() {
       const i = layers.current.indexOf(rev);
       if (i >= 0) layers.current.splice(0, i + 1).forEach((l) => l.remove());
     };
-  }, [active, reduce]);
+  }, [active, reduce, catalog]);
   useEffect(() => {
     const list = layers.current;
     return () => list.splice(0).forEach((l) => l.remove());
@@ -416,9 +421,10 @@ export function Cataleg() {
 
       <div className="cs__inner">
         <header className="container cs__head">
-          <h2 id="cataleg-title" className="cs__tag">
-            {t.tag}
+          <h2 id="cataleg-title" className="cs__heading">
+            {t.title}
           </h2>
+          <p className="cs__tag">{t.tag}</p>
           <p className="cs__hint" data-hidden={touched} aria-hidden="true">
             <MoveHorizontal size={18} strokeWidth={2} aria-hidden="true" />
             {t.hint}
@@ -505,7 +511,7 @@ export function Cataleg() {
                 </li>
               ))}
             </ul>
-            <Link className="cs__more" href="/floristeria">
+            <Link className="cs__more" href={localePath(locale, "/floristeria")}>
               {t.more}
             </Link>
           </div>

@@ -5,17 +5,18 @@ import { Fragment, useCallback, useDeferredValue, useEffect, useMemo, useRef, us
 import { motion, useReducedMotion } from "motion/react";
 import { List, Phone, Search, X } from "lucide-react";
 import { business, telHref } from "@/data/business";
-import { carta, formatPrice, normalize, type CartaCategory, type CartaGroup, type CartaItem, type SizePrice } from "@/data/carta";
-import { getDictionary } from "@/content/ca";
+import { formatPrice, normalize, type CartaCategory, type CartaGroup, type CartaItem, type SizePrice } from "@/data/carta";
+import { getCarta } from "@/data/carta.i18n";
+import { useDict, useLocale } from "@/components/LocaleProvider";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { localePath } from "@/lib/i18n";
 import { Brot, Margarida } from "@/components/art/Art";
 import { countItems } from "@/lib/carta-utils";
 import { searchCarta } from "@/lib/carta-search";
 
-const t = getDictionary("ca");
-
 /* ---------- cerca ---------- */
 
-const SEARCH_RESULT_EMPTY = { categories: carta.categories, similar: [] as CartaCategory[], terms: [] as string[], corrections: [] as { from: string; to: string }[] };
+const emptyResult = (categories: CartaCategory[]) => ({ categories, similar: [] as CartaCategory[], terms: [] as string[], corrections: [] as { from: string; to: string }[] });
 
 /** Ressalta el text coincident (insensible a accents i a «·»), conservant el text original. */
 function mark(text: string, ws: string[]): ReactNode {
@@ -61,11 +62,13 @@ function mark(text: string, ws: string[]): ReactNode {
 /* ---------- presentació ---------- */
 
 function SizesLine({ sizes }: { sizes: SizePrice[] }) {
+  const t = useDict();
+  const locale = useLocale();
   return (
-    <p className="csizes num" aria-label="Preus per mida">
+    <p className="csizes num" aria-label={t.carta.sizesLabel}>
       {sizes.map((s) => (
         <span key={s.label}>
-          <span className="csizes__label">{s.label}</span> <strong>{formatPrice(s.amount)}</strong>
+          <span className="csizes__label">{s.label}</span> <strong>{formatPrice(s.amount, locale)}</strong>
         </span>
       ))}
     </p>
@@ -73,7 +76,8 @@ function SizesLine({ sizes }: { sizes: SizePrice[] }) {
 }
 
 function Dish({ item, ws }: { item: CartaItem; ws: string[] }) {
-  const price = item.price !== undefined ? formatPrice(item.price) : item.sizes ? "" : (item.priceNote ?? "");
+  const locale = useLocale();
+  const price = item.price !== undefined ? formatPrice(item.price, locale) : item.sizes ? "" : (item.priceNote ?? "");
   return (
     <li className="cdish">
       <div className="cdish__main">
@@ -150,6 +154,9 @@ const subscribe = (cb: () => void) => {
 const urlQuery = () => new URLSearchParams(window.location.search).get("q") ?? "";
 
 export function CartaApp() {
+  const locale = useLocale();
+  const t = useDict();
+  const carta = useMemo(() => getCarta(locale), [locale]);
   const reduce = useReducedMotion();
   const fromUrl = useSyncExternalStore(subscribe, urlQuery, () => "");
   const [typed, setTyped] = useState<string | null>(null);
@@ -164,7 +171,7 @@ export function CartaApp() {
   const catBtn = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
 
-  const found = useMemo(() => (deferred.trim() ? searchCarta(carta.categories, deferred) : SEARCH_RESULT_EMPTY), [deferred]);
+  const found = useMemo(() => (deferred.trim() ? searchCarta(carta.categories, deferred, locale) : emptyResult(carta.categories)), [deferred, carta, locale]);
   const ws = found.terms;
   const visible = found.categories;
   const similar = found.similar;
@@ -298,9 +305,10 @@ export function CartaApp() {
         <div className="carta-side">
           <header className="carta-head">
             <div className="carta-head__row">
-              <Link href="/" prefetch={false} className="carta-brand">
+              <Link href={localePath(locale, "/")} prefetch={false} className="carta-brand">
                 {business.shortName}
               </Link>
+              <LanguageSwitcher className="carta-lang" />
               <a href={telHref} className="carta-call" aria-label={t.carta.callLabel}>
                 <Phone size={20} strokeWidth={2.25} aria-hidden="true" />
               </a>

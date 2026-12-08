@@ -437,8 +437,13 @@ export const carta: Carta = {
 
 /* ---------- utilitats (no cal tocar-les en canviar la carta) ---------- */
 
-const eur = new Intl.NumberFormat("ca-ES", { style: "currency", currency: "EUR", minimumFractionDigits: 2 });
-export const formatPrice = (n: number) => eur.format(n).replace(/\s/g, " ");
+const eur = {
+  ca: new Intl.NumberFormat("ca-ES", { style: "currency", currency: "EUR", minimumFractionDigits: 2 }),
+  es: new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", minimumFractionDigits: 2 }),
+  en: new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR", minimumFractionDigits: 2 }),
+};
+/** Preu amb el format de l'idioma: «29,90 €» en català i castellà, «€29.90» en anglès. */
+export const formatPrice = (n: number, locale: "ca" | "es" | "en" = "ca") => eur[locale].format(n).replace(/\s/g, " ");
 
 export function findItem(id: string): { item: CartaItem; category: CartaCategory } | undefined {
   for (const category of carta.categories) {

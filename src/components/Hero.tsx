@@ -6,9 +6,10 @@ import { Margarida, TassaFloreix } from "@/components/art/Art";
 import { Frame } from "@/components/Frame";
 import { ArrowButton } from "@/components/Buttons";
 import type { Dictionary } from "@/content/ca";
+import { localePath, type Locale } from "@/lib/i18n";
 
 export function Hero({ t }: { t: Dictionary }) {
-  const value = business.rating.value.toString().replace(".", ",");
+  const value = (t.locale === "en" ? business.rating.value.toString() : business.rating.value.toString().replace(".", ","));
   return (
     <section id="inici" className="field field--paper hero">
       <ScrollParallaxScene items={heroScene} />
@@ -29,7 +30,7 @@ export function Hero({ t }: { t: Dictionary }) {
           <p className="hero__lead">{t.hero.lead}</p>
           <div className="hero__actions">
             <ArrowButton href="#cataleg">{t.hero.primary}</ArrowButton>
-            <a className="link-tija" href="/carta">
+            <a className="link-tija" href={localePath(t.locale as Locale, "/carta")}>
               {t.hero.secondary}
             </a>
           </div>

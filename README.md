@@ -20,11 +20,12 @@ npm run typecheck
 ## Estructura
 
 ```
-src/app/            layout, pàgines (/ i /carta), robots, sitemap, icones, imatge Open Graph
+src/app/[lang]/     layout i pàgines per idioma; robots, sitemap, icones, imatge Open Graph
+src/proxy.ts        el català va sense prefix (/) i es reescriu internament a /ca
 src/app/tokens.css  colors, tipografia, espais, ritmes (tot el disseny parteix d'aquí)
 src/app/site.css    estils de components, amb tokens
 src/components/     seccions de la home i components de /carta
-src/content/ca.ts   tots els textos de la interfície en català
+src/content/        ca.ts (font), es.ts, en.ts: textos de la interfície; legal/: pàgines legals en 3 idiomes
 src/data/           business.ts (dades del negoci), carta.ts, cataleg.ts, reviews.ts, photos.ts
 public/img/         fotografies optimitzades (WebP, diverses mides)
 public/improva/     fotos de MOSTRA provisionals del catàleg (Unsplash): s'esborren quan hi hagi les reals
@@ -69,11 +70,12 @@ validar pel negoci (vegeu més avall).
 - Les dades estructurades (JSON-LD) només usen informació verificada; **no** inclouen valoració agregada.
 - No hi ha cap clau, token ni secret al repositori. `.env.example` només documenta les variables.
 
-## Castellà (preparat, no fet)
+## Idiomes (català, castellà i anglès)
 
-Tots els textos són a `src/content/ca.ts` amb el tipus `Dictionary`. Per afegir castellà: crea
-`src/content/es.ts` amb el mateix tipus, afegeix-lo a `getDictionary`, i mou les rutes a `app/[lang]/...`
-(`/ca`, `/es`) amb `generateStaticParams`. Afegeix `alternates.languages` a les metadades.
+La web és en tres idiomes: català a l'arrel (`/`), castellà a `/es` i anglès a `/en`. Tot és a `docs/IDIOMES.md`
+(com funciona, on es canvia cada text i què falta revisar). Resum: els textos són a `src/content/{ca,es,en}.ts`
+(el català és la font i defineix el tipus), el catàleg, la carta i les fotos tenen la seva traducció a
+`src/data/{cataleg,carta,photos}.i18n.ts`, i les pàgines legals a `src/content/legal/`.
 
 ## Fotografies i drets
 

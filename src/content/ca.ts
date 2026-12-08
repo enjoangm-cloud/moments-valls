@@ -1,9 +1,8 @@
 /**
  * Textos de la interfície en català (idioma principal).
  *
- * Preparat per al castellà: per afegir `es.ts` copia aquest fitxer, tradueix els valors i
- * exporta'l amb el mateix tipus (`Dictionary`). Els components reben el diccionari per props
- * o via `getDictionary(locale)` quan s'activin les rutes `/es/...` (vegeu README).
+ * Castellà i anglès: `es.ts` i `en.ts` tenen exactament la mateixa forma (`Dictionary`).
+ * Els components reben el diccionari per props (servidor) o via `useDict()` (client); `getDictionary(locale)` és a `./index.ts`.
  */
 export const ca = {
   locale: "ca",
@@ -32,6 +31,7 @@ export const ca = {
     close: "Tanca",
     menuLabel: "Menú de navegació",
     skip: "Salta al contingut",
+    langLabel: "Idioma",
   },
   hero: {
     title: ["Hi ha moments", "que", "floreixen."],
@@ -65,6 +65,7 @@ export const ca = {
     from: "des de",
   },
   floristeria: {
+    crumbsLabel: "Camí de navegació",
     crumbHome: "Inici",
     crumbHere: "Floristeria",
     title: "Floristeria a Valls",
@@ -106,6 +107,7 @@ export const ca = {
     stackLabel: "Fotografies de la floristeria",
   },
   cataleg: {
+    title: "Catàleg",
     tag: "Rams, plantes i detalls que parlen per tu.",
     label: "Catàleg de la floristeria",
     hint: "Arrossega per descobrir els rams",
@@ -131,6 +133,7 @@ export const ca = {
       `Hola! He vist ${p.article} ${p.name.charAt(0).toLowerCase() + p.name.slice(1)} al catàleg de Moments i m'agradaria encarregar-ne ${p.unit}. Em podríeu confirmar el preu i la disponibilitat? Gràcies!`,
   },
   reviews: {
+    originalNote: "",
     title: "Què en diu qui hi ha vingut.",
     ofFive: "de 5 a Google, amb 281 ressenyes.",
     provided: "Dada facilitada, desembre de 2026.",
@@ -139,6 +142,7 @@ export const ca = {
     tabsLabel: "Tria una ressenya",
   },
   contact: {
+    weekdays: ["diumenge", "dilluns", "dimarts", "dimecres", "dijous", "divendres", "dissabte"],
     hoursTitle: "Horari",
     hoursClosed: "Tancat",
     hoursUnknown: "Truca'ns",
@@ -169,6 +173,20 @@ export const ca = {
       { href: "/politica-cookies", label: "Cookies" },
     ],
   },
+  legalPage: {
+    home: "Inici",
+    pending: "pendent",
+    updated: (d: string) => `Darrera actualització: ${d}. Text base preparat per al projecte i pendent de revisió pel titular (o el seu assessor) abans de publicar la web de manera definitiva.`,
+    updatedOn: "8 de desembre de 2026",
+    consentOn: "Ara mateix has permès carregar el mapa de Google.",
+    consentOff: "Ara mateix el mapa de Google no es carrega.",
+    consentRevoke: "Retira el consentiment del mapa",
+  },
+  notFound: {
+    title: "Aquesta pàgina no existeix",
+    text: "Potser l'enllaç està trencat o la pàgina s'ha mogut. Torna a l'inici o mira la carta.",
+    home: "Torna a l'inici",
+  },
   mobileBar: {
     label: "Accessos ràpids",
     menu: "Catàleg",
@@ -177,6 +195,7 @@ export const ca = {
   },
   carta: {
     title: "Carta",
+    sizesLabel: "Preus per mida",
     back: "Torna a la web de Moments",
     callLabel: "Truca a Moments",
     searchLabel: "Cerca a la carta",
@@ -198,12 +217,6 @@ export const ca = {
     count: (n: number) => `${n} productes`,
     suggestions: ["Vermut", "Patates", "Cafè", "Pota de pop"],
   },
-} as const;
+};
 
 export type Dictionary = typeof ca;
-
-export function getDictionary(locale: "ca" = "ca"): Dictionary {
-  // Quan s'afegeixi el castellà: return locale === "es" ? es : ca;
-  void locale;
-  return ca;
-}

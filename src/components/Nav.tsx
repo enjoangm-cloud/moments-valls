@@ -7,18 +7,24 @@ import { Phone } from "lucide-react";
 import { RetolLinia } from "@/components/art/Art";
 import { business, telHref } from "@/data/business";
 import type { Dictionary } from "@/content/ca";
+import { useDict, useLocale } from "@/components/LocaleProvider";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { localePath } from "@/lib/i18n";
 
 /** Marca l'enllaç de la pàgina actual o, a la home, la secció visible. */
 function linkCurrent(href: string, pathname: string, active: string): "page" | "location" | undefined {
   const [path, hash] = href.split("#");
   if (!hash) return pathname === path ? "page" : undefined;
-  return pathname === "/" && active === hash ? "location" : undefined;
+  return pathname === path && active === hash ? "location" : undefined;
 }
 
 const SECTIONS = ["floristeria", "qui-som", "carta", "ressenyes", "contacte"];
 
 export function Nav({ nav }: { nav: Dictionary["nav"] }) {
   const pathname = usePathname();
+  const locale = useLocale();
+  const directions = useDict().contact.directions;
+  const home = localePath(locale, "/");
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const [active, setActive] = useState("");
@@ -91,12 +97,12 @@ export function Nav({ nav }: { nav: Dictionary["nav"] }) {
   const close = () => setOpen(false);
 
   return (
-    <header className="nav" data-solid={solid || open || pathname !== "/"} ref={wrap}>
+    <header className="nav" data-solid={solid || open || pathname !== home} ref={wrap}>
       <a className="skip-link" href="#contingut">
         {nav.skip}
       </a>
       <div className="container nav__bar">
-        <Link className="nav__brand" href="/" prefetch={false} onClick={close}>
+        <Link className="nav__brand" href={home} prefetch={false} onClick={close}>
           <span className="visually-hidden">{business.shortName}</span>
           <span className="nav__word" aria-hidden="true">
             {[...business.shortName].map((ch, n) => (
@@ -107,13 +113,17 @@ export function Nav({ nav }: { nav: Dictionary["nav"] }) {
           </span>
         </Link>
         <nav className="nav__links" aria-label={nav.label}>
-          {nav.links.map((l) => (
-            <a key={l.href} href={l.href} className="nav__link" aria-current={linkCurrent(l.href, pathname, active)}>
-              {l.label}
-            </a>
-          ))}
+          {nav.links.map((l) => {
+            const href = localePath(locale, l.href);
+            return (
+              <a key={l.href} href={href} className="nav__link" aria-current={linkCurrent(href, pathname, active)}>
+                {l.label}
+              </a>
+            );
+          })}
         </nav>
         <div className="nav__right">
+          <LanguageSwitcher className="nav__lang" />
           <a className="nav__phone" href={telHref}>
             <Phone size={16} strokeWidth={2.25} aria-hidden="true" />
             {business.phone.display}
@@ -136,7 +146,7 @@ export function Nav({ nav }: { nav: Dictionary["nav"] }) {
       <div id="menu-mobil" className="sheet" data-open={open} {...(!open ? { inert: true } : {})} role="dialog" aria-label={nav.menuLabel}>
         <nav className="sheet__links" aria-label={nav.label}>
           {nav.links.map((l, i) => (
-            <a key={l.href} href={l.href} onClick={close} style={{ "--i": i } as React.CSSProperties}>
+            <a key={l.href} href={localePath(locale, l.href)} onClick={close} style={{ "--i": i } as React.CSSProperties}>
               {l.label}
             </a>
           ))}
@@ -149,8 +159,10 @@ export function Nav({ nav }: { nav: Dictionary["nav"] }) {
           <a className="sheet__phone" href={telHref}>
             {business.phone.display}
           </a>
-          <a className="link-tija" href={business.maps.directionsUrl} target="_blank" rel="noopener noreferrer"> Com arribar-hi
+          <a className="link-tija" href={business.maps.directionsUrl} target="_blank" rel="noopener noreferrer">
+            {directions}
           </a>
+          <LanguageSwitcher className="sheet__lang" />
         </div>
       </div>
     </header>

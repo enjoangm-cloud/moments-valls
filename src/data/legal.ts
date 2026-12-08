@@ -14,8 +14,6 @@ export const legal = {
   email: null as string | null,
   /** Dades del Registre Mercantil, només si el titular és una societat inscrita. */
   commercialRegistry: null as string | null,
-  /** Data de la darrera revisió dels textos. */
-  updatedOn: "8 de desembre de 2026",
 } as const;
 
 export const MAP_CONSENT_KEY = "moments-map-consent";

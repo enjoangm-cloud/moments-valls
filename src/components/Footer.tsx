@@ -3,9 +3,12 @@ import { business, telHref } from "@/data/business";
 import { RetolLinia } from "@/components/art/Art";
 import { FooterWordmark } from "@/components/FooterWordmark";
 import type { Dictionary } from "@/content/ca";
+import { localePath, type Locale } from "@/lib/i18n";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export function Footer({ t }: { t: Dictionary }) {
   const a = business.address;
+  const loc = t.locale as Locale;
   return (
     <footer className="field field--bosc footer">
       <div className="container">
@@ -25,7 +28,7 @@ export function Footer({ t }: { t: Dictionary }) {
           </div>
           <nav className="footer__nav" aria-label={t.footer.navTitle}>
             {t.nav.links.map((l) => (
-              <a key={l.href} href={l.href}>
+              <a key={l.href} href={localePath(loc, l.href)}>
                 {l.label}
               </a>
             ))}
@@ -42,10 +45,11 @@ export function Footer({ t }: { t: Dictionary }) {
         </div>
         <nav className="footer__legal" aria-label={t.footer.legalTitle}>
           {t.footer.legal.map((l) => (
-            <a key={l.href} href={l.href}>
+            <a key={l.href} href={localePath(loc, l.href)}>
               {l.label}
             </a>
           ))}
+          <LanguageSwitcher className="footer__lang" />
         </nav>
       </div>
       <FooterWordmark text={business.shortName} />

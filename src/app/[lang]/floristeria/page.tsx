@@ -8,14 +8,22 @@ import { ArrowButton } from "@/components/Buttons";
 import { JsonLd } from "@/components/JsonLd";
 import { business, telHref } from "@/data/business";
 import { getPhoto, floristeriaGallery } from "@/data/photos";
-import { getDictionary } from "@/content/ca";
+import { notFound } from "next/navigation";
+import { getDictionary } from "@/content";
+import { isLocale, localePath } from "@/lib/i18n";
 import { localBusinessJsonLd, pageMetadata, webPageJsonLd, websiteJsonLd } from "@/lib/seo";
 
-const t = getDictionary("ca");
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  const t = getDictionary(lang);
+  return pageMetadata({ locale: lang, path: "/floristeria", title: t.meta.floristeriaTitle, description: t.meta.floristeriaDescription });
+}
 
-export const metadata: Metadata = pageMetadata({ path: "/floristeria", title: t.meta.floristeriaTitle, description: t.meta.floristeriaDescription });
-
-export default function FloristeriaPage() {
+export default async function FloristeriaPage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const t = getDictionary(lang);
   const f = t.floristeria;
   const a = business.address;
   return (
@@ -25,10 +33,10 @@ export default function FloristeriaPage() {
         <section className="field field--lime fpage__head">
           <Photo slug="gerberes-fons" alt="" priority sizes="100vw" className="fpage__bg" />
           <div className="container fpage__headgrid">
-            <nav className="fpage__crumbs" aria-label="Camí de navegació">
+            <nav className="fpage__crumbs" aria-label={f.crumbsLabel}>
               <ol>
                 <li>
-                  <Link href="/">{f.crumbHome}</Link>
+                  <Link href={localePath(lang, "/")}>{f.crumbHome}</Link>
                 </li>
                 <li aria-current="page">{f.crumbHere}</li>
               </ol>
@@ -69,7 +77,7 @@ export default function FloristeriaPage() {
             </h2>
             <div className="fpage__wall">
               {floristeriaGallery.map((slug) => {
-                const p = getPhoto(slug);
+                const p = getPhoto(slug, lang);
                 return (
                   <figure key={slug}>
                     <div className="photo">
@@ -85,7 +93,7 @@ export default function FloristeriaPage() {
                 );
               })}
             </div>
-            {floristeriaGallery.some((slug) => getPhoto(slug).sample) ? <p className="fpage__photonote">{f.photosNote}</p> : null}
+            {floristeriaGallery.some((slug) => getPhoto(slug, lang).sample) ? <p className="fpage__photonote">{f.photosNote}</p> : null}
           </div>
         </section>
 
@@ -120,10 +128,10 @@ export default function FloristeriaPage() {
               <a href={telHref}>{business.phone.display}</a>
             </address>
             <div className="fpage__links">
-              <ArrowButton href="/carta" variant="retol-inv">
+              <ArrowButton href={localePath(lang, "/carta")} variant="retol-inv">
                 {f.cartaLink}
               </ArrowButton>
-              <Link className="link-tija" href="/">
+              <Link className="link-tija" href={localePath(lang, "/")}>
                 {f.homeLink}
               </Link>
               <a className="link-tija" href={business.social.instagram.url} target="_blank" rel="noopener noreferrer">
@@ -135,10 +143,11 @@ export default function FloristeriaPage() {
       </main>
       <Footer t={t} />
       <MobileBar />
-      <JsonLd data={localBusinessJsonLd()} />
-      <JsonLd data={websiteJsonLd()} />
+      <JsonLd data={localBusinessJsonLd(lang)} />
+      <JsonLd data={websiteJsonLd(lang)} />
       <JsonLd
         data={webPageJsonLd({
+          locale: lang,
           path: "/floristeria",
           name: t.meta.floristeriaTitle,
           description: t.meta.floristeriaDescription,

@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { Terrace } from "@/components/Terrace";
@@ -10,10 +11,13 @@ import { Footer } from "@/components/Footer";
 import { MobileBar } from "@/components/MobileBar";
 import { JsonLd } from "@/components/JsonLd";
 import { localBusinessJsonLd, websiteJsonLd } from "@/lib/seo";
-import { getDictionary } from "@/content/ca";
+import { getDictionary } from "@/content";
+import { isLocale } from "@/lib/i18n";
 
-export default function Home() {
-  const t = getDictionary("ca");
+export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const t = getDictionary(lang);
   return (
     <>
       <Nav nav={t.nav} />
@@ -28,8 +32,8 @@ export default function Home() {
       </main>
       <Footer t={t} />
       <MobileBar />
-      <JsonLd data={localBusinessJsonLd()} />
-      <JsonLd data={websiteJsonLd()} />
+      <JsonLd data={localBusinessJsonLd(lang)} />
+      <JsonLd data={websiteJsonLd(lang)} />
     </>
   );
 }

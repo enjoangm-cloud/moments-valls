@@ -31,6 +31,7 @@ export interface SearchResult {
 const STOP = new Set([
   "de", "del", "d", "el", "la", "l", "les", "els", "lo", "los", "las", "un", "una", "uns", "unes",
   "amb", "i", "y", "a", "al", "als", "per", "en", "con", "para", "que", "hi", "ha", "vull", "vols",
+  "of", "the", "with", "and", "in", "on", "for", "to",
 ]);
 
 /** Paraules castellanes (o variants) → paraula de la carta. Només es toca la paraula de la cerca. */
@@ -42,7 +43,10 @@ const SYNONYMS: Record<string, string> = {
   pollo: "pollastre", cerdo: "porc", chocolate: "xocolata", calientes: "calents", caliente: "calents", frios: "freds", frio: "freds",
   dulce: "dolc", sangria: "sangria", gintonic: "gin",
 };
-const canon = (w: string) => SYNONYMS[w] ?? w;
+/** Sinònims per a la carta en castellà i anglès: els que s'hi diuen d'una altra manera. */
+const SYNONYMS_ES: Record<string, string> = { bocata: "bocadillo", bocatas: "bocadillo", bocadillos: "bocadillo", sandwich: "bocadillo", sandwiches: "bocadillo" };
+const SYNONYMS_EN: Record<string, string> = { bocadillo: "sandwich", bocadillos: "sandwich", bocata: "sandwich", sandwiches: "sandwich", jamon: "ham", queso: "cheese", cerveza: "beer", cervesa: "beer", pernil: "ham", formatge: "cheese", entrepa: "sandwich", entrepans: "sandwich" };
+const SYNONYM_TABLE: Record<"ca" | "es" | "en", Record<string, string>> = { ca: SYNONYMS, es: SYNONYMS_ES, en: SYNONYMS_EN };
 
 export const SIMILAR_MAX = 6;
 
@@ -158,7 +162,9 @@ function regroup(hits: Hit[], categories: CartaCategory[]): CartaCategory[] {
     .filter((c) => c.groups.length);
 }
 
-export function searchCarta(categories: CartaCategory[], query: string): SearchResult {
+export function searchCarta(categories: CartaCategory[], query: string, locale: "ca" | "es" | "en" = "ca"): SearchResult {
+  const table = SYNONYM_TABLE[locale];
+  const canon = (w: string) => table[w] ?? w;
   const all = tokens(query);
   const qs = all.filter((t) => !STOP.has(t)).map(canon);
   const words = qs.length ? qs : all;

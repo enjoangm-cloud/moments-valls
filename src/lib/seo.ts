@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { business } from "@/data/business";
+import { htmlLang, languageAlternates, localePath, ogLocale, type Locale } from "@/lib/i18n";
 
 /** Identificador estable del negoci: totes les pàgines hi apunten, així Google ho entén com una sola entitat. */
 export const businessId = `${business.siteUrl}/#negoci`;
@@ -8,7 +9,7 @@ export const businessId = `${business.siteUrl}/#negoci`;
  * Dades estructurades del negoci, només amb informació verificada: nom, adreça, telèfon, enllaços i carta.
  * Deliberadament NO hi ha horari, coordenades, valoració ni preus: no els tenim confirmats (vegeu docs/SEO.md).
  */
-export function localBusinessJsonLd() {
+export function localBusinessJsonLd(locale: Locale = "ca") {
   return {
     "@context": "https://schema.org",
     "@type": ["Florist", "CafeOrCoffeeShop"],
@@ -25,22 +26,22 @@ export function localBusinessJsonLd() {
       addressRegion: business.address.region,
       addressCountry: business.address.country,
     },
-    hasMenu: `${business.siteUrl}/carta`,
+    hasMenu: `${business.siteUrl}${localePath(locale, "/carta")}`,
     sameAs: [business.social.instagram.url, business.social.facebook.url],
   };
 }
 
 /** Identificador del web (WebSite): les pàgines hi pertanyen via isPartOf. */
-export const websiteId = `${business.siteUrl}/#web`;
+export const websiteIdFor = (locale: Locale) => `${business.siteUrl}${localePath(locale, "/")}#web`;
 
-export function websiteJsonLd() {
+export function websiteJsonLd(locale: Locale = "ca") {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": websiteId,
-    url: business.siteUrl,
+    "@id": websiteIdFor(locale),
+    url: `${business.siteUrl}${localePath(locale, "/")}`,
     name: business.name,
-    inLanguage: "ca",
+    inLanguage: htmlLang[locale],
     publisher: { "@id": businessId },
   };
 }
@@ -49,27 +50,28 @@ export function websiteJsonLd() {
  * Metadades d'una pàgina interior: canònica, Open Graph i Twitter amb la mateixa URL i la imatge compartida.
  * (Sense això, openGraph de la pàgina substitueix el del layout i es perd la imatge i la URL correcta.)
  */
-export function pageMetadata(opts: { path: string; title: string; description: string }): Metadata {
+export function pageMetadata(opts: { locale: Locale; path: string; title: string; description: string }): Metadata {
+  const url = localePath(opts.locale, opts.path);
   const image = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: business.name };
   return {
     title: opts.title,
     description: opts.description,
-    alternates: { canonical: opts.path },
+    alternates: { canonical: url, languages: languageAlternates(opts.path) },
     openGraph: {
       type: "website",
-      locale: "ca_ES",
+      locale: ogLocale[opts.locale],
       siteName: business.name,
       title: opts.title,
       description: opts.description,
-      url: opts.path,
+      url,
       images: [image],
     },
     twitter: { card: "summary_large_image", title: opts.title, description: opts.description, images: [image.url] },
   };
 }
 
-export function webPageJsonLd(opts: { path: string; name: string; description: string; crumbs: { name: string; path: string }[] }) {
-  const url = `${business.siteUrl}${opts.path}`;
+export function webPageJsonLd(opts: { locale: Locale; path: string; name: string; description: string; crumbs: { name: string; path: string }[] }) {
+  const url = `${business.siteUrl}${localePath(opts.locale, opts.path)}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -79,9 +81,9 @@ export function webPageJsonLd(opts: { path: string; name: string; description: s
         url,
         name: opts.name,
         description: opts.description,
-        inLanguage: "ca",
+        inLanguage: htmlLang[opts.locale],
         about: { "@id": businessId },
-        isPartOf: { "@id": websiteId },
+        isPartOf: { "@id": websiteIdFor(opts.locale) },
         breadcrumb: { "@id": `${url}#molletes` },
       },
       {
@@ -91,7 +93,7 @@ export function webPageJsonLd(opts: { path: string; name: string; description: s
           "@type": "ListItem",
           position: i + 1,
           name: c.name,
-          item: `${business.siteUrl}${c.path}`,
+          item: `${business.siteUrl}${localePath(opts.locale, c.path)}`,
         })),
       },
     ],

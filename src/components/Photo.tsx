@@ -1,5 +1,8 @@
+"use client";
+
 /* eslint-disable @next/next/no-img-element -- les imatges ja estan optimitzades (WebP, srcset) per scripts/process-images.py */
 import { getPhoto, type PhotoSlug } from "@/data/photos";
+import { useLocale } from "@/components/LocaleProvider";
 
 interface PhotoProps {
   slug: PhotoSlug;
@@ -15,7 +18,7 @@ interface PhotoProps {
 
 /** Imatge responsive amb dimensions intrínseques (sense salts de maquetació) i enquadrament propi. */
 export function Photo({ slug, sizes, priority = false, eager = false, className, alt, position }: PhotoProps) {
-  const p = getPhoto(slug);
+  const p = getPhoto(slug, useLocale());
   return (
     <img
       className={className}
@@ -39,7 +42,8 @@ interface FigureProps extends PhotoProps {
 }
 
 export function PhotoFigure({ caption, figureClassName, ...photo }: FigureProps) {
-  const text = caption ?? getPhoto(photo.slug).caption;
+  const locale = useLocale();
+  const text = caption ?? getPhoto(photo.slug, locale).caption;
   return (
     <figure className={figureClassName}>
       <div className="photo">

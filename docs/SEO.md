@@ -100,3 +100,10 @@ Passada amb SEOmator (398 regles) sobre la versió de producció en local, amb `
 - **No es toca a propòsit (demo):** `noindex`, `robots.txt` que bloqueja tot i bots d'IA bloquejats. Es reverteixen en publicar (`NEXT_PUBLIC_INDEXABLE=true`).
 - **Només passa en local:** HTTP en lloc d'HTTPS, HSTS/SSL, domini del sitemap, enllaços «localhost», canònica https. Repetir l'auditoria sobre el domini real un cop publicat.
 - **Pendent / decisió:** CSP amb `'unsafe-inline'` als scripts (cal renderitzar al servidor per a un nonce; vegeu `docs/SEGURETAT.md`); 420 KiB de JS no usat a la càrrega; cutouts del catàleg més grans del que es mostren (~1 MB); contrast reforçat AAA (7:1) en 13 elements; horari fora de les dades estructurades fins confirmar el dimarts.
+
+
+## Multiidioma (8 de desembre de 2026)
+
+La web té versió en català (`/`), castellà (`/es`) i anglès (`/en`). Cada pàgina té canònica pròpia, `hreflang`
+creuat (ca, es, en, x-default → català) i entrades pròpies al sitemap amb les alternatives. Vegeu `docs/IDIOMES.md`.
+Per a Google, l'idioma principal continua sent el català (`x-default`).

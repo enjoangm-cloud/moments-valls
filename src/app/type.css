@@ -1,7 +1,7 @@
 /* Sistema tipogràfic (Moments): Bodoni Moda (títols, contrast alt, to de botiga amb gust) + Instrument Sans (text i interfície).
    Autoallotjades via fontsource (WOFF2, subconjunts latin/latin-ext per unicode-range: cobreix à è é í ò ó ú ç ï ü l·l).
    Llicències: Bodoni Moda i Instrument Sans, SIL OFL 1.1 (ús comercial lliure). */
-:is(h1, h2, h3, h4, .nav__brand, .carta-brand, .cs__title, .cs__count, .reviews__big, .rating-tag__value, .contact__phone, .footer__wordmark, .sheet__links a, .mobilebar__item, .empty__title, .hours__title, .chigh__title, .cempty__title, .csimilar__title, .ctab) {
+:is(h1, h2, h3, h4, .nav__brand, .carta-brand, .cs__title, .cs__heading, .cs__count, .reviews__big, .rating-tag__value, .contact__phone, .footer__wordmark, .sheet__links a, .mobilebar__item, .empty__title, .hours__title, .chigh__title, .cempty__title, .csimilar__title, .ctab) {
   font-weight: var(--dw);
   font-optical-sizing: none;
   font-variation-settings: "opsz" var(--dopsz);
@@ -13,6 +13,7 @@
 /* Accent cursiu: només l'última paraula del titular (la que floreix). */
 .hero__title .mask-line[data-line="2"] { font-style: italic; padding-right: 0.14em; }
 .cs__title { font-size: calc(clamp(2rem, 1rem + 4.2vw, 4.75rem) * var(--ds)); line-height: 1.04; }
+.cs__heading { font-size: var(--t-h2); line-height: 1; }
 .nav__brand, .carta-brand { font-weight: 600; letter-spacing: 0.005em; }
 .rating-tag__value, .reviews__big, .footer__wordmark { font-weight: 600; }
 
@@ -20,7 +21,7 @@ body { line-height: 1.55; }
 /* Mòbil: traços fins de Bodoni reforçats (opsz baix i pes més alt) perquè no desapareguin. */
 @media (max-width: 40rem) {
   :root { --dw: 600; }
-  :is(h1, h2, h3, .cs__title, .hero__title) { letter-spacing: 0; }
+  :is(h1, h2, h3, .cs__title, .cs__heading, .hero__title) { letter-spacing: 0; }
 }
 
 /* Objectius tàctils: mínim 24 px (WCAG 2.2 AA 2.5.8) en enllaços d'una línia fora de text corregut. */

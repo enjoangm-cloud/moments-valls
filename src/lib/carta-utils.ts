@@ -14,10 +14,10 @@ export const allItems = (): FlatItem[] => carta.categories.flatMap(flatten);
 export const countItems = (category: CartaCategory) => flatten(category).length;
 
 /** Preu en text: import únic, "des de X" si té mides, o la nota de preu. Cap guió si no n'hi ha. */
-export function priceText({ item, group }: Pick<FlatItem, "item" | "group">, from = "des de"): string {
-  if (item.price != null) return formatPrice(item.price);
+export function priceText({ item, group }: Pick<FlatItem, "item" | "group">, from = "des de", locale: "ca" | "es" | "en" = "ca"): string {
+  if (item.price != null) return formatPrice(item.price, locale);
   const sizes = item.sizes ?? group.sizes;
-  if (sizes?.length) return `${from} ${formatPrice(Math.min(...sizes.map((s) => s.amount)))}`;
+  if (sizes?.length) return `${from} ${formatPrice(Math.min(...sizes.map((s) => s.amount)), locale)}`;
   return item.priceNote ?? "";
 }
 

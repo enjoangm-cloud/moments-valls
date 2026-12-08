@@ -1,5 +1,6 @@
 import { business, telHref } from "@/data/business";
-import { getDictionary } from "@/content/ca";
+import { getDictionary } from "@/content";
+import type { Locale } from "@/lib/i18n";
 
 /**
  * Enllaç per encarregar un producte del catàleg.
@@ -11,9 +12,9 @@ import { getDictionary } from "@/content/ca";
  * Opció B (formulari web): NO s'activa a la web pública fins que hi hagi àrea privada, seguretat
  * i recepció d'encàrrecs operatives. La taula `order_requests` ja està preparada (vegeu docs/CATALEG.md).
  */
-export function orderHref(product: { name: string; article: "el" | "la"; unit: "un" | "una" }): { href: string; channel: "whatsapp" | "phone" } {
+export function orderHref(product: { name: string; article: "el" | "la"; unit: "un" | "una" }, locale: Locale = "ca"): { href: string; channel: "whatsapp" | "phone" } {
   if (!business.whatsapp.confirmed) return { href: telHref, channel: "phone" };
-  const text = getDictionary().cataleg.whatsappMessage(product);
+  const text = getDictionary(locale).cataleg.whatsappMessage(product);
   return { href: `https://wa.me/${business.whatsapp.e164Digits}?text=${encodeURIComponent(text)}`, channel: "whatsapp" };
 }
 

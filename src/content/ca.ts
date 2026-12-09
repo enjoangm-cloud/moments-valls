@@ -127,8 +127,8 @@ export const ca = {
     order: { ram: "Encarregar aquest ram", planta: "Encarregar aquesta planta", detall: "Encarregar aquest detall" },
     orderCall: "Truca per encarregar",
     orderAria: (cta: string, name: string) => `${cta}: ${name}. S'obre WhatsApp en una pestanya nova`,
-    note: "Imatges i preus de mostra, pendents de confirmar per Moments. Encarregar no és comprar.",
-    noteConditions: "Imatge i preu de mostra: no són un ram ni una tarifa confirmats de Moments. Encarregar no és comprar: no es paga res a la web, la floristeria et confirma preu, disponibilitat i data.",
+    note: "Imatges i preus de mostra, pendents de confirmar per Moments.",
+    noteConditions: "Imatge i preu de mostra: no són un ram ni una tarifa confirmats de Moments. La floristeria et confirma preu, disponibilitat i data.",
     whatsappMessage: (p: { name: string; article: "el" | "la"; unit: "un" | "una" }) =>
       `Hola! He vist ${p.article} ${p.name.charAt(0).toLowerCase() + p.name.slice(1)} al catàleg de Moments i m'agradaria encarregar-ne ${p.unit}. Em podríeu confirmar el preu i la disponibilitat? Gràcies!`,
   },

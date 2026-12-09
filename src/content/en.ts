@@ -122,8 +122,8 @@ export const en: Dictionary = {
     order: { ram: "Order this bouquet", planta: "Order this plant", detall: "Order this gift" },
     orderCall: "Call to order",
     orderAria: (cta: string, name: string) => `${cta}: ${name}. Opens WhatsApp in a new tab`,
-    note: "Sample images and prices, still to be confirmed by Moments. Ordering is not buying.",
-    noteConditions: "Sample image and price: not a confirmed Moments bouquet or price. Ordering is not buying: nothing is paid on the website, the florist confirms price, availability and date.",
+    note: "Sample images and prices, still to be confirmed by Moments.",
+    noteConditions: "Sample image and price: not a confirmed Moments bouquet or price. The florist confirms price, availability and date.",
     whatsappMessage: (p: { name: string; article: "el" | "la"; unit: "un" | "una" }) =>
       `Hello! I saw the “${p.name}” in the Moments catalogue and I would like to order one. Could you confirm the price and availability? Thank you!`,
   },

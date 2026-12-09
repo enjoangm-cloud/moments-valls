@@ -122,8 +122,8 @@ export const es: Dictionary = {
     order: { ram: "Encargar este ramo", planta: "Encargar esta planta", detall: "Encargar este detalle" },
     orderCall: "Llama para encargar",
     orderAria: (cta: string, name: string) => `${cta}: ${name}. Se abre WhatsApp en una pestaña nueva`,
-    note: "Imágenes y precios de muestra, pendientes de confirmar por Moments. Encargar no es comprar.",
-    noteConditions: "Imagen y precio de muestra: no son un ramo ni una tarifa confirmados de Moments. Encargar no es comprar: no se paga nada en la web, la floristería te confirma precio, disponibilidad y fecha.",
+    note: "Imágenes y precios de muestra, pendientes de confirmar por Moments.",
+    noteConditions: "Imagen y precio de muestra: no son un ramo ni una tarifa confirmados de Moments. La floristería te confirma precio, disponibilidad y fecha.",
     whatsappMessage: (p: { name: string; article: "el" | "la"; unit: "un" | "una" }) =>
       `¡Hola! He visto ${p.article} ${p.name.charAt(0).toLowerCase() + p.name.slice(1)} en el catálogo de Moments y me gustaría encargar ${p.unit === "un" ? "uno" : "una"}. ¿Me podríais confirmar el precio y la disponibilidad? ¡Gracias!`,
   },

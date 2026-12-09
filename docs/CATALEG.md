@@ -37,10 +37,7 @@ Substitueix la secció «Flors per regalar, plantes per tenir a casa», que s'ha
   imatge, amb límit d'amplada i d'alçada). Un ram ample queda més baix que un d'alt, però mai minúscul.
 - **Base:** només una ombra de contacte molt suau sota el ram (`.cs__obj::after`, darrere de la imatge); cap disc, marc ni degradat sobre el producte.
   Les mostres d'Unsplash tenen un tall pla a la part baixa; amb fotos reals desapareix.
-- **Elements flotants** (3 per ram en escriptori, 2-3 en mòbil): la posició és **relativa a la mida del ram** (`position.x` = desplaçament
-  horitzontal del centre en fraccions de `S`, `position.y` = alçada del centre sobre la base, `scale` = amplada en fraccions de `S`), de manera que
-  la composició és la mateixa a tot arreu. Es bloquegen dins de l'escenari (`clamp`) i es col·loquen als costats i a sobre, no sobre la silueta.
-  Només es fan servir peces ben retallades (retalls reals o `public/botanica/`); res de fragments amb la vora esvaïda.
+- **Elements flotants:** retirats de la vista a petició del client (res de flors, fulles ni pètals al voltant del ram). Les dades `floatingElements` de `cataleg.ts` i els fitxers de `public/cataleg/float/` es conserven per si es volen recuperar; ara no es mostren.
 - Interacció: arrossegar (ratolí i tàctil, el moviment vertical de la pàgina no es bloqueja: `touch-action: pan-y`), fletxes que
   s'enganxen al ram actiu (segueixen la seva amplada), clic en un ram del costat, fletxes de teclat, Inici/Fi, miniatures grans amb
   indicador actiu (anell + escala) i comptador `01 / 08`. La indicació «Arrossega per descobrir els rams» és una càpsula discreta que

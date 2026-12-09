@@ -1,5 +1,3 @@
-import { ScrollParallaxScene } from "@/components/Botanica";
-import { heroScene } from "@/components/botanica-config";
 import { Fragment } from "react";
 import { business } from "@/data/business";
 import { Photo } from "@/components/Photo";
@@ -9,34 +7,31 @@ import type { Dictionary } from "@/content/ca";
 import { localePath, type Locale } from "@/lib/i18n";
 
 /**
- * Hero: la terrassa de Moments (foto real) a sang, i el titular dins d'un rètol llima —com el de la façana—
- * que travessa la vora de la foto. Les peces botàniques (talls fotogràfics) entren pels marges, a diferents profunditats.
- * Sense animacions es veu igual: tot el contingut és a l'HTML i les peces tenen la posició de repòs.
+ * Hero cinematogràfic: la terrassa de Moments (foto real) a pantalla completa i el titular a sobre, en gran.
+ * Sense animacions es veu igual: tot el contingut és a l'HTML.
  */
 export function Hero({ t }: { t: Dictionary }) {
   const value = t.locale === "en" ? business.rating.value.toString() : business.rating.value.toString().replace(".", ",");
   return (
     <section id="inici" className="field field--paper hero">
-      <ScrollParallaxScene items={heroScene} />
       <div className="hero__stage">
         <div className="hero__photo">
-          <Photo slug="vermut-olives-terrassa" sizes="(min-width: 1024px) 56vw, 100vw" priority position="50% 30%" />
+          <Photo slug="clavells-terrassa" sizes="100vw" priority alt="" position="50% 38%" />
         </div>
+        <div className="hero__scrim" aria-hidden="true" />
         <div className="container hero__inner">
-          <div className="hero__plate field--lime" data-locale={t.locale}>
-            <h1 className="hero__title">
-              {t.hero.title.map((line, i) => (
-                <Fragment key={line}>
-                  <span className="mask-line" data-line={i}>
-                    <span className="mask-line__in" style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
-                      {line}
-                    </span>
+          <h1 className="hero__title" data-locale={t.locale}>
+            {t.hero.title.map((line, i) => (
+              <Fragment key={line}>
+                <span className="mask-line" data-line={i}>
+                  <span className="mask-line__in" style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
+                    {line}
                   </span>
-                  {i < t.hero.title.length - 1 ? " " : null}
-                </Fragment>
-              ))}
-            </h1>
-          </div>
+                </span>
+                {i < t.hero.title.length - 1 ? " " : null}
+              </Fragment>
+            ))}
+          </h1>
           <p className="hero__lead">{t.hero.lead}</p>
           <div className="hero__actions">
             <ArrowButton href={localePath(t.locale as Locale, "/floristeria")}>{t.hero.primary}</ArrowButton>

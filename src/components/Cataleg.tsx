@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type AnimationPlaybackControls, type MotionValue } from "motion/react";
+import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type AnimationPlaybackControls, type MotionValue } from "motion/react";
 import { ArrowLeft, ArrowRight, ChevronDown, MessageCircle, MoveHorizontal, Phone } from "lucide-react";
 import { getCatalog } from "@/data/cataleg.i18n";
 import type { CatalogProduct } from "@/data/cataleg";
@@ -103,41 +103,6 @@ function Slide({
         />
       </span>
     </motion.button>
-  );
-}
-
-function FloatItem({ el, index, reduce }: { el: CatalogProduct["floatingElements"][number]; index: number; reduce: boolean }) {
-  const style = {
-    "--fx": el.position.x,
-    "--fy": el.position.y,
-    "--fs": el.scale,
-    "--amp": `${el.motionAmplitude}px`,
-    "--dur": `${7 + ((index * 1.7) % 5)}s`,
-    "--delay": `${-index * 1.3}s`,
-  } as CSSProperties;
-  return (
-    <motion.span
-      className="cs__float"
-      style={style}
-      initial={reduce ? false : { opacity: 0, scale: 0.85, y: 18 }}
-      animate={{ opacity: el.opacity, scale: 1, y: 0 }}
-      exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.92, y: -12, transition: { duration: 0.26, ease: EASE } }}
-      transition={reduce ? { duration: 0 } : { duration: 0.55, delay: 0.16 + index * 0.06, ease: EASE }}
-    >
-      <span className="cs__drift">
-        {/* eslint-disable-next-line @next/next/no-img-element -- element decoratiu, WebP transparent */}
-        <img
-          src={el.asset.src}
-          width={el.asset.width}
-          height={el.asset.height}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          style={{ transform: `rotate(${el.rotation}deg) scaleX(${el.flip ? -1 : 1})` }}
-        />
-      </span>
-    </motion.span>
   );
 }
 
@@ -273,7 +238,6 @@ export function Cataleg() {
   const size = useMotionValue(430);
   const narrow = useMotionValue(0);
   const [active, setActive] = useState(0);
-  const [mobile, setMobile] = useState(false);
   const [inView, setInView] = useState(true);
   const [touched, setTouched] = useState(false);
   const [grabbing, setGrabbing] = useState(false);
@@ -339,7 +303,6 @@ export function Cataleg() {
       narrow.set(nar ? 1 : 0);
       sec.style.setProperty("--S", `${s.toFixed(1)}px`);
       el.dataset.ready = "true";
-      setMobile(small);
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -359,14 +322,6 @@ export function Cataleg() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-
-  // Precarrega els elements flotants dels veïns.
-  useEffect(() => {
-    const id = window.setTimeout(() => {
-      for (const d of [1, -1]) catalog[mod(active + d)].floatingElements.forEach((f) => Object.assign(new Image(), { src: f.asset.src }));
-    }, 500);
-    return () => window.clearTimeout(id);
-  }, [active, catalog]);
 
   // Color de fons: revelat circular des del ram central. Cada canvi té la seva capa, de manera que un canvi ràpid
   // no talla el revelat anterior: s'apilen i, en acabar, el color queda fix a la base.
@@ -508,7 +463,6 @@ export function Cataleg() {
     }
   };
 
-  const floats = product.floatingElements.filter((f) => !mobile || f.mobileVisibility === "show");
   const num = (i: number) => String(i).padStart(2, "0");
 
   return (
@@ -548,13 +502,6 @@ export function Cataleg() {
               }}
             >
               <div className="cs__halo" aria-hidden="true" />
-              <div className="cs__floats" aria-hidden="true">
-                <AnimatePresence initial={false}>
-                  {floats.map((f, i) => (
-                    <FloatItem key={`${product.id}:${i}`} el={f} index={i} reduce={reduce} />
-                  ))}
-                </AnimatePresence>
-              </div>
               {catalog.map((item, i) => (
                 <Slide
                   key={item.id}

@@ -29,7 +29,7 @@ Substitueix la secció «Flors per regalar, plantes per tenir a casa», que s'ha
   La mida `S` del ram es calcula a `measure()` perquè la fitxa (nom + preu + botó) quedi a la vista en 1366×768 i 1440×900.
 - **Detalls del ram** (`Panel` a `Cataleg.tsx`, classes `.cs__dtrigger` / `.cs__dbody`): botó amb `aria-expanded` i `aria-controls` que desplega una regió
   (`role="region"`) amb la descripció, la composició («A la foto de mostra» mentre sigui una mostra), la disponibilitat si es coneix, la foto
-  de referència real si n'hi ha i les condicions (imatge i preu de mostra; encarregar no és comprar). Comença tancat; es tanca en canviar de ram i amb Escape (des de qualsevol element de la fitxa, tornant el focus al botó).
+  de referència real si n'hi ha i les condicions (imatge i preu de mostra, pendents de confirmar). Comença tancat; es tanca en canviar de ram i amb Escape (des de qualsevol element de la fitxa, tornant el focus al botó).
   Es plega amb una graella (`grid-template-rows` 0fr → 1fr, 280 ms) i res per sobre del botó es mou. El contingut és sempre a l'HTML (tancat: `inert` +
   `visibility: hidden`), de manera que els cercadors el llegeixen. No hi ha cap personalització ni servei afegit que el propietari no hagi confirmat: quan en
   confirmi, s'afegeix al camp corresponent de `cataleg.ts` i es mostra aquí. L'etiqueta del botó depèn de la categoria (`detailsLabel`).

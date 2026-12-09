@@ -24,3 +24,5 @@ Regenerar: `python3 scripts/process-botanicals.py`. Si hi ha fotos pròpies de M
 ## Retocs posteriors
 - `scripts/soften-botanical-edges.py` (s'executa després de `process-botanicals.py`): rampa d'alfa a la vora tallada de l'eucaliptus i del ram de tulipes perquè no es vegi cap tall dur.
 - Revisió d'art independent (captures a 390/430/768/1440/1920): reposicionats els grans de cafè (cuina), la margarida i els grans de la costura a tauleta (`hideTablet`), la pila contacte→peu, i eliminat l'eucaliptus fosc sobre verd fosc.
+
+> **Nota:** el component `Botanica` (parallax) s'ha retirat de la web a petició del client. Els assets i el manifest es conserven només per si es vol recuperar; ara no es renderitzen.

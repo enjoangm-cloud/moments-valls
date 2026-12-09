@@ -628,25 +628,6 @@ html:has(.carta-page) { scroll-padding-top: 0; }
   .fpage__wall figure { margin-bottom: var(--space-lg); }
 }
 
-/* ============ elements botànics amb parallax (Botanica.tsx) ============ */
-.bscene { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
-.bseam { position: relative; height: 0; isolation: isolate; pointer-events: none; }
-.bseam--front { z-index: 3; }
-.bseam__box { position: absolute; left: 0; right: 0; top: -640px; height: 1280px; overflow: clip; }
-.bt { position: absolute; display: block; left: var(--l); right: var(--r); top: var(--t); bottom: var(--b); width: var(--w); pointer-events: none; user-select: none; }
-.bscene .bt--back { z-index: -1; }
-.bscene .bt--front { z-index: 2; }
-.bt__move { display: block; transform-origin: 50% 65%; backface-visibility: hidden; }
-.bt img { width: 100%; height: auto; }
-.bt--flip img { transform: scaleX(-1); }
-@media (max-width: 47.99rem) {
-  .bt { left: var(--ml, var(--l)); right: var(--mr, var(--r)); top: var(--mt, var(--t)); bottom: var(--mb, var(--b)); width: var(--mw, var(--w)); }
-  .bt--nom { display: none; }
-}
-@media (min-width: 48rem) and (max-width: 63.99rem) { .bt--notab { display: none; } }
-.sfloat { display: block; }
-.sfloat > span { display: block; }
-
 /* ============ mapa amb consentiment ============ */
 .map__consent { max-width: 34ch; font-weight: 600; line-height: 1.35; }
 .map__load { cursor: pointer; }

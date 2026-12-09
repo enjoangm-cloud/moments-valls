@@ -124,13 +124,11 @@ html[data-menu="open"] .mobilebar, body:has(input:focus) .mobilebar { transform:
 
 /* ============ 3 · la cuina ============ */
 .kitchen { padding-block: var(--space-4xl) var(--space-3xl); }
-.kitchen__title, .kitchen__lead, .kitchen__a, .kitchen__b, .kitchen__shelf, .kitchen__branch { grid-column: 1 / -1; }
+.kitchen__title, .kitchen__lead, .kitchen__a, .kitchen__b, .kitchen__shelf { grid-column: 1 / -1; }
 .kitchen__title { font-size: var(--t-h2); line-height: 0.98; letter-spacing: var(--tracking-display); color: var(--c-lime); }
 .kitchen__lead { margin-top: var(--space-md); max-width: 32ch; font-size: var(--t-lead); line-height: 1.5; color: var(--c-muted-on-ink); }
 .kitchen__a { margin-top: var(--space-xl); }
 .kitchen__b { grid-row: 4; width: 58%; margin-top: var(--space-lg); }
-.kitchen__branch { grid-row: 5; width: 140px; align-self: center; margin-top: var(--space-xl); color: var(--c-lime); opacity: 0.7; pointer-events: none; --fruit: var(--c-lime); }
-.kitchen__branch svg { width: 100%; height: auto; }
 .kitchen__shelf { margin-top: var(--space-xl); padding-top: var(--space-sm); border-top: 1.5px solid var(--c-lime); }
 @media (min-width: 64rem) {
   .kitchen { padding-block: var(--space-5xl) var(--space-4xl); }
@@ -138,7 +136,6 @@ html[data-menu="open"] .mobilebar, body:has(input:focus) .mobilebar { transform:
   .kitchen__lead { grid-column: 8 / 12; grid-row: 1; align-self: end; margin-top: 0; }
   .kitchen__a { grid-column: 1 / 8; grid-row: 2; margin-top: var(--space-2xl); }
   .kitchen__b { grid-column: 9 / 13; grid-row: 2; width: auto; max-width: 380px; margin-top: calc(var(--space-2xl) + 120px); }
-  .kitchen__branch { grid-column: 7 / 10; grid-row: 2; align-self: end; justify-self: center; width: 280px; margin: 0 0 var(--space-3xl); z-index: 2; }
   .kitchen__shelf { grid-row: 3; display: flex; justify-content: flex-end; margin-top: var(--space-xl); }
 }
 
@@ -486,7 +483,7 @@ html:has(.carta-page) { scroll-padding-top: 0; }
 .cs__hint[data-hidden="true"] { opacity: 0; transform: translateY(6px); }
 
 /* fitxa comercial: nom -> preu -> descripció -> encàrrec, com una sola unitat */
-.cs__unit { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: var(--space-2xs); }
+.cs__unit { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: var(--space-xs); }
 .cs__title { position: relative; display: grid; justify-items: center; min-height: 1.1em; font-family: var(--font-display); font-size: calc(clamp(2.125rem, 1.2rem + 3vw, 3.75rem) * var(--ds, 1)); line-height: 1.04; letter-spacing: var(--tracking-display, -0.01em); text-align: center; text-wrap: balance; }
 .cs__title-in, .cs__title-out { grid-area: 1 / 1; display: block; }
 .cs__w { display: inline-block; white-space: nowrap; overflow: clip; padding-block: 0.08em 0.16em; margin-block: -0.08em -0.16em; vertical-align: top; }
@@ -500,20 +497,7 @@ html:has(.carta-page) { scroll-padding-top: 0; }
 .cs__panel:not([data-on="true"]) { visibility: hidden; }
 .cs__panel[data-on="true"] { animation: cs-in 380ms var(--ease-out-soft) 120ms both; }
 @keyframes cs-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.cs__buy { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-xs); }
-.cs__price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: var(--space-xs); font-size: var(--t-ui); font-weight: 600; }
-.cs__price--none { font-weight: 500; }
-.cs__from { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; font-weight: 500; color: var(--cs-muted); }
-.cs__amount { font-family: var(--font-display); font-size: clamp(2.25rem, 1.7rem + 1.4vw, 3rem); line-height: 1; font-weight: 600; font-variation-settings: "opsz" 11; letter-spacing: 0; }
-.cs__demo-note { flex-basis: 100%; margin-top: var(--space-3xs); font-size: var(--t-small); font-weight: 500; color: var(--cs-muted); }
 .cs__desc { margin: 0; font-size: var(--t-body); line-height: 1.45; text-wrap: pretty; }
-.cs__cta { width: 100%; min-height: 60px; padding-inline: var(--space-md); gap: 0.7rem; font-size: 1.0625rem; white-space: nowrap; }
-.cs__cta-arrow { transition: transform 220ms var(--ease-out-soft); }
-@media (hover: hover) and (pointer: fine) { .cs__cta:hover .cs__cta-arrow { transform: translateX(4px); } }
-.cs__dtrigger { display: inline-flex; align-items: center; gap: var(--space-3xs); min-height: 44px; padding: 0 var(--space-xs); border: 0; background: none; color: inherit; font: inherit; font-size: var(--t-small); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; -webkit-tap-highlight-color: transparent; }
-.cs__dtrigger:focus-visible { outline: 3px solid var(--cs-fg); outline-offset: 2px; border-radius: 4px; }
-.cs__dchev { transition: transform 240ms var(--ease-out-soft); }
-.cs__dtrigger[aria-expanded="true"] .cs__dchev { transform: rotate(180deg); }
 /* Detalls: sempre a l'HTML; es plega amb una graella (0fr -> 1fr) perquè res per sobre es mogui */
 .cs__dbody { display: grid; grid-template-rows: 0fr; width: 100%; opacity: 0; visibility: hidden; transition: grid-template-rows 280ms var(--ease-out-soft), opacity 200ms ease-out, visibility 0s linear 280ms; }
 .cs__dbody[data-open="true"] { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s; }
@@ -537,22 +521,35 @@ html:has(.carta-page) { scroll-padding-top: 0; }
 .cs__thumbs { display: flex; align-items: center; gap: 4px; margin: 0; padding: 6px 4px; list-style: none; max-width: 100%; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .cs__thumbs::-webkit-scrollbar { display: none; }
 .cs__thumb { flex: none; display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.cs__thumb img { display: block; width: 44px; height: 44px; padding: 5px; box-sizing: border-box; object-fit: contain; border-radius: 50%; box-shadow: 0 0 0 1px var(--cs-rule); opacity: 0.82; transition: transform 220ms var(--ease-out-soft), box-shadow 220ms ease, opacity 220ms ease; }
-.cs__thumb[aria-current="true"] img { transform: scale(1.18); box-shadow: 0 0 0 2.5px var(--cs-fg); opacity: 1; }
-@media (hover: hover) and (pointer: fine) { .cs__thumb:hover img { transform: scale(1.1); opacity: 1; } .cs__thumb[aria-current="true"]:hover img { transform: scale(1.18); } }
+.cs__thumb img { display: block; width: 40px; height: 40px; padding: 5px; box-sizing: border-box; object-fit: contain; border-radius: 50%; background: rgb(255 255 255 / 0.42); box-shadow: 0 0 0 1px var(--cs-rule); opacity: 0.8; transition: box-shadow 220ms ease, opacity 220ms ease; }
+.cs__thumb[aria-current="true"] img { box-shadow: 0 0 0 2px var(--cs-fg); opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .cs__thumb:hover img { opacity: 1; } }
 .cs__thumb:focus-visible { outline: 3px solid var(--cs-fg); outline-offset: -3px; border-radius: 12px; }
 .cs__note { margin: 0 auto; max-width: 62ch; text-align: center; font-size: var(--t-small); line-height: 1.5; color: var(--cs-muted); }
 .cs__note a { color: inherit; text-underline-offset: 3px; }
 .cs__note a:focus-visible { outline: 3px solid var(--cs-fg); outline-offset: 3px; border-radius: 4px; }
 
-@media (max-width: 23.99rem) { .cs__cta { white-space: normal; text-align: center; line-height: 1.2; gap: 0.5rem; padding-inline: var(--space-sm); font-size: 1rem; } .cs__cta-arrow { display: none; } }
-@media (min-width: 40rem) { .cs__cta { width: auto; padding-inline: var(--space-xl); } .cs__thumb { width: 60px; height: 60px; } .cs__thumb img { width: 52px; height: 52px; padding: 6px; } .cs__thumbs { gap: 6px; } }
-/* Fitxa: preu, encàrrec i accés als detalls en una fila (escriptori i tauleta); a mòbil s'apilen */
-.cs__buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2xs) var(--space-xl); text-align: center; }
-.cs__price { order: 1; justify-content: center; }
-.cs__cta { order: 2; }
-.cs__dtrigger { order: 3; }
-.cs__dbody { order: 4; }
+@media (min-width: 40rem) { .cs__thumb { width: 60px; height: 60px; } .cs__thumb img { width: 44px; height: 44px; padding: 6px; } .cs__thumbs { gap: 6px; } }
+/* Fitxa del ram: nom, preu discret, una sola acció d'encàrrec i accés als detalls (composició editorial centrada) */
+.cs__buy { display: grid; justify-items: center; gap: var(--space-xs); width: 100%; text-align: center; }
+.cs__price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: 0.4em; font-size: var(--t-ui); }
+.cs__price--none { font-weight: 500; }
+.cs__from { font-family: var(--font-display); font-style: italic; font-size: 1.1875rem; font-weight: 500; color: var(--cs-muted); }
+.cs__amount { font-family: var(--font-display); font-size: clamp(1.625rem, 1.4rem + 0.7vw, 2rem); line-height: 1; font-weight: 500; letter-spacing: 0; }
+.cs__demo-note { margin-left: 0.7em; padding-left: 0.9em; border-left: 1px solid var(--cs-rule); font-size: var(--t-small); font-weight: 500; color: var(--cs-muted); }
+.cs__cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem; width: 100%; max-width: 24rem; min-height: 52px; padding: 0 var(--space-lg); border: 1.5px solid var(--cs-fg); border-radius: 2px; background: transparent; color: var(--cs-fg); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0.005em; text-decoration: none; white-space: nowrap; transition: background-color 200ms ease, color 200ms ease; -webkit-tap-highlight-color: transparent; }
+.cs__cta:focus-visible { outline: 3px solid var(--cs-fg); outline-offset: 3px; }
+.cs__cta-arrow { transition: transform 220ms var(--ease-out-soft); }
+@media (hover: hover) and (pointer: fine) { .cs__cta:hover { background: var(--cs-fg); color: var(--cs-bg); } .cs__cta:hover .cs__cta-arrow { transform: translateX(4px); } }
+.cs__cta:active { transform: scale(0.985); }
+@media (max-width: 23.99rem) { .cs__cta { white-space: normal; line-height: 1.2; padding-inline: var(--space-sm); font-size: 1rem; } .cs__cta-arrow { display: none; } }
+@media (max-width: 29.99rem) { .cs__demo-note { flex-basis: 100%; margin: var(--space-3xs) 0 0; padding: 0; border: 0; } }
+.cs__dtrigger { display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 44px; padding: 0 var(--space-xs); border: 0; background: none; color: var(--cs-fg); font: inherit; font-size: var(--t-small); font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cs__dtrigger > span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.cs__dtrigger:focus-visible { outline: 3px solid var(--cs-fg); outline-offset: 2px; border-radius: 4px; }
+.cs__dchev { transition: transform 240ms var(--ease-out-soft); }
+.cs__dtrigger[aria-expanded="true"] .cs__dchev { transform: rotate(45deg); }
+
 /* Escriptori: ram centrat i gran, fitxa comercial just a sota (tot visible en una pantalla de 1366x768 o 1440x900) */
 @media (min-width: 64rem) {
   .cs .cs__inner { padding-top: 1.5rem; padding-bottom: calc(var(--space-2xl) + var(--space-xl)); }
@@ -614,6 +611,9 @@ html:has(.carta-page) { scroll-padding-top: 0; }
 .fpage__wall img { display: block; width: 100%; height: auto; }
 .fpage__wall figcaption { margin-top: var(--space-xs); font-size: var(--t-small); line-height: 1.3; }
 .fpage__sample { margin-left: var(--space-xs); padding: 1px 8px; border-radius: 99px; background: var(--c-ink); color: var(--c-paper); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+.fpage__order { margin-top: var(--space-3xl); padding-top: var(--space-xl); border-top: 1px solid var(--c-rule); display: grid; gap: var(--space-xs); justify-items: start; }
+.fpage__orderh { margin: 0; font-family: var(--font-display); font-weight: var(--dw, 560); font-size: var(--t-h3); line-height: 1.1; }
+.fpage__orderp { margin: 0; max-width: 48ch; color: var(--c-muted); }
 .fpage__photonote { margin: var(--space-sm) 0 0; max-width: 60ch; font-size: var(--t-small); color: var(--c-muted); }
 .fpage__faq { margin: 0; display: grid; gap: var(--space-xl); max-width: 62ch; }
 .fpage__faq dt { font-size: var(--t-h3); line-height: 1.15; margin: 0 0 var(--space-xs); }

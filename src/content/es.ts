@@ -77,6 +77,9 @@ export const es: Dictionary = {
     photosTitle: "Mira lo que hay en la tienda",
     sampleTag: "muestra",
     photosNote: "Las imágenes con la etiqueta «muestra» son de ejemplo y no son ramos de Moments: se cambiarán por fotos reales de la floristería.",
+    orderTitle: "¿Quieres un ramo como estos?",
+    orderLead: "Mira el catálogo y elige uno, o escríbenos y te decimos qué hay hoy en la tienda.",
+    orderCatalog: "Ver el catálogo",
     faqTitle: "Preguntas frecuentes",
     faq: [
       { q: "¿Dónde está la floristería de Moments?", a: "En la calle Vapor de Maó, 13, 43800 Valls (Tarragona). Floristería y cafetería comparten espacio." },
@@ -119,7 +122,7 @@ export const es: Dictionary = {
     referencePhoto: "Foto real de la tienda, de un ramo parecido. No significa que esté disponible.",
     availabilityPending: "Disponibilidad por confirmar.",
     availability: { available: "Disponible", limited: "Unidades limitadas", "on-request": "Solo bajo encargo" },
-    order: { ram: "Encargar este ramo", planta: "Encargar esta planta", detall: "Encargar este detalle" },
+    order: { ram: "Encargar el ramo", planta: "Encargar la planta", detall: "Encargar el detalle" },
     orderCall: "Llama para encargar",
     orderAria: (cta: string, name: string) => `${cta}: ${name}. Se abre WhatsApp en una pestaña nueva`,
     note: "Imágenes y precios de muestra, pendientes de confirmar por Moments.",

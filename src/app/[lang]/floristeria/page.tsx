@@ -7,6 +7,7 @@ import { Photo } from "@/components/Photo";
 import { ArrowButton } from "@/components/Buttons";
 import { JsonLd } from "@/components/JsonLd";
 import { business, telHref } from "@/data/business";
+import { whatsappHref } from "@/lib/orders";
 import { getPhoto, floristeriaGallery } from "@/data/photos";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/content";
@@ -26,6 +27,7 @@ export default async function FloristeriaPage({ params }: { params: Promise<{ la
   const t = getDictionary(lang);
   const f = t.floristeria;
   const a = business.address;
+  const waLink = whatsappHref(t.contact.whatsappMessage);
   return (
     <>
       <Nav nav={t.nav} />
@@ -94,6 +96,24 @@ export default async function FloristeriaPage({ params }: { params: Promise<{ la
               })}
             </div>
             {floristeriaGallery.some((slug) => getPhoto(slug, lang).sample) ? <p className="fpage__photonote">{f.photosNote}</p> : null}
+            <div className="fpage__order">
+              <h3 className="fpage__orderh">{f.orderTitle}</h3>
+              <p className="fpage__orderp">{f.orderLead}</p>
+              <div className="fpage__actions">
+                <ArrowButton href={`${localePath(lang, "/")}#cataleg`} variant="clavell">
+                  {f.orderCatalog}
+                </ArrowButton>
+                {waLink ? (
+                  <a className="link-tija" href={waLink} target="_blank" rel="noopener noreferrer">
+                    {t.contact.whatsapp}
+                  </a>
+                ) : (
+                  <a className="link-tija" href={telHref}>
+                    {f.call} {business.phone.display}
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
         </section>
 

@@ -77,6 +77,9 @@ export const en: Dictionary = {
     photosTitle: "Take a look inside the shop",
     sampleTag: "sample",
     photosNote: "Images tagged «sample» are examples and are not Moments bouquets: they will be replaced by real photos from the florist.",
+    orderTitle: "Fancy a bouquet like these?",
+    orderLead: "Browse the catalogue and pick one, or message us and we will tell you what is in the shop today.",
+    orderCatalog: "See the catalogue",
     faqTitle: "Frequently asked questions",
     faq: [
       { q: "Where is the Moments florist?", a: "At Carrer Vapor de Maó 13, 43800 Valls (Tarragona). The florist and the café share the same space." },
@@ -119,7 +122,7 @@ export const en: Dictionary = {
     referencePhoto: "Real photo from the shop, of a similar bouquet. It does not mean it is available.",
     availabilityPending: "Availability to be confirmed.",
     availability: { available: "Available", limited: "Limited stock", "on-request": "Made to order only" },
-    order: { ram: "Order this bouquet", planta: "Order this plant", detall: "Order this gift" },
+    order: { ram: "Order the bouquet", planta: "Order the plant", detall: "Order the gift" },
     orderCall: "Call to order",
     orderAria: (cta: string, name: string) => `${cta}: ${name}. Opens WhatsApp in a new tab`,
     note: "Sample images and prices, still to be confirmed by Moments.",

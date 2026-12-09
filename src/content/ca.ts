@@ -81,6 +81,9 @@ export const ca = {
     photosTitle: "Mira què hi ha a la botiga",
     sampleTag: "mostra",
     photosNote: "Les imatges amb l'etiqueta «mostra» són d'exemple i no són rams de Moments: es canviaran per fotos reals de la floristeria.",
+    orderTitle: "Vols un ram com aquests?",
+    orderLead: "Mira el catàleg i tria'n un, o escriu-nos i et diem què hi ha avui a la botiga.",
+    orderCatalog: "Veure el catàleg",
     faqTitle: "Preguntes freqüents",
     faq: [
       { q: "On és la floristeria de Moments?", a: "Al carrer Vapor de Maó, 13, 43800 Valls (Tarragona). Floristeria i cafeteria comparteixen espai." },
@@ -124,13 +127,13 @@ export const ca = {
     priceDemoNote: "Preu orientatiu",
     availabilityPending: "Disponibilitat per confirmar.",
     availability: { available: "Disponible", limited: "Unitats limitades", "on-request": "Només sota encàrrec" },
-    order: { ram: "Encarregar aquest ram", planta: "Encarregar aquesta planta", detall: "Encarregar aquest detall" },
+    order: { ram: "Encarregar el ram", planta: "Encarregar la planta", detall: "Encarregar el detall" },
     orderCall: "Truca per encarregar",
     orderAria: (cta: string, name: string) => `${cta}: ${name}. S'obre WhatsApp en una pestanya nova`,
     note: "Imatges i preus de mostra, pendents de confirmar per Moments.",
     noteConditions: "Imatge i preu de mostra: no són un ram ni una tarifa confirmats de Moments. La floristeria et confirma preu, disponibilitat i data.",
     whatsappMessage: (p: { name: string; article: "el" | "la"; unit: "un" | "una" }) =>
-      `Hola! He vist ${p.article} ${p.name.charAt(0).toLowerCase() + p.name.slice(1)} al catàleg de Moments i m'agradaria encarregar-ne ${p.unit}. Em podríeu confirmar el preu i la disponibilitat? Gràcies!`,
+      `Hola! He vist ${/^[aeiouàèéíòóúh]/i.test(p.name) ? "l'" : `${p.article} `}${p.name.charAt(0).toLowerCase() + p.name.slice(1)} al catàleg de Moments i m'agradaria encarregar-ne ${p.unit}. Em podríeu confirmar el preu i la disponibilitat? Gràcies!`,
   },
   reviews: {
     originalNote: "",

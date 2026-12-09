@@ -138,3 +138,14 @@ missatge (opcional). Sense registre, sense pagaments. Ha de dir clarament que é
 - La web segueix `noindex` durant la demo.
 - Teclat: fletxes dreta/esquerra al carrusel, botons Anterior/Següent, llista de productes per accedir-hi directament. Amb
   `prefers-reduced-motion` no hi ha animació.
+
+
+## Fitxa del ram (composició final, desembre 2026)
+
+Jerarquia: ram → nom → preu → encàrrec → detalls opcionals → navegació.
+
+- **Nom** en tipografia editorial; **preu** discret just a sota («Des de 29,90 €» amb «Des de» en cursiva i la nota «Preu orientatiu» separada per un fil fi). Els imports són de demostració i no van a les dades estructurades.
+- **Una sola acció:** «Encarregar el ram» (planta: «Encarregar la planta»; detall: «Encarregar el detall»), botó de contorn fi (1,5 px, cantonada gairebé recta) que s'omple en passar-hi per sobre; WhatsApp amb el missatge del producte actiu.
+- **Detalls:** enllaç subordinat amb «+» (es gira a «×» en obrir-lo); tancat per defecte i es tanca en canviar de ram.
+- **Navegació:** comptador i miniatures uniformes (mateixa mida i fons, anell només a la seleccionada). A escriptori només es veuen els dos rams veïns, més recognoscibles; els següents s'amaguen.
+- Es van comparar dues variants (A: columna centrada; B: preu i encàrrec en una filera entre fils). Va guanyar A: respira millor i funciona igual a mòbil.

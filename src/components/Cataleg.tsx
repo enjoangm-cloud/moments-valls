@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type AnimationPlaybackControls, type MotionValue } from "motion/react";
-import { ArrowLeft, ArrowRight, ChevronDown, MessageCircle, MoveHorizontal, Phone } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageCircle, MoveHorizontal, Phone, Plus } from "lucide-react";
 import { getCatalog } from "@/data/cataleg.i18n";
 import type { CatalogProduct } from "@/data/cataleg";
 import { orderHref } from "@/lib/orders";
@@ -19,13 +19,13 @@ const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === "true";
  * s'arrossega passa de forma contínua d'un lloc a l'altre). La profunditat es fa amb escala, posició i una
  * opacitat moderada: res de desenfocaments. El central és escala 1; els veïns, ~0,6; els següents, ~0,36; la resta, amagats.
  */
-const SCALE = [1, 0.46, 0.3, 0.3, 0.3] as const;
+const SCALE = [1, 0.52, 0.3, 0.3, 0.3] as const;
 const SCALE_NARROW = [1, 0.52, 0.4, 0.3, 0.3] as const;
 const TILT = [0, 4, 8, 11, 14] as const;
 const DROP = [0, 0.015, 0.04, 0.07, 0.1] as const; // baixada, en fracció de la mida S
-const SPREAD_WIDE = [0, 0.98, 1.56, 1.9, 2.2] as const; // separació horitzontal, en fracció de S
+const SPREAD_WIDE = [0, 1.0, 1.56, 1.9, 2.2] as const; // separació horitzontal, en fracció de S
 const SPREAD_NARROW = [0, 0.64, 1.2, 1.5, 1.5] as const;
-const FADE_WIDE = [1, 0.55, 0.2, 0, 0] as const;
+const FADE_WIDE = [1, 0.7, 0, 0, 0] as const;
 const FADE_NARROW = [1, 0.72, 0, 0, 0] as const;
 const MOBILE_MAX = 640;
 
@@ -176,7 +176,7 @@ function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
           <p className="cs__price cs__price--none">{t.noPrice}</p>
         )}
         <a
-          className="btn cs__cta"
+          className="cs__cta"
           href={order.href}
           {...(order.channel === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer", "aria-label": t.orderAria(cta, product.name) } : {})}
         >
@@ -193,7 +193,7 @@ function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
           onClick={() => setOpen((o) => !o)}
         >
           <span>{t.detailsLabel[product.category]}</span>
-          <ChevronDown className="cs__dchev" size={18} strokeWidth={2} aria-hidden="true" />
+          <Plus className="cs__dchev" size={16} strokeWidth={2} aria-hidden="true" />
         </button>
         <div id={bodyId} role="region" aria-labelledby={triggerId} className="cs__dbody" data-open={open} inert={!open}>
           <div className="cs__dbody-in">
@@ -558,7 +558,7 @@ export function Cataleg() {
                 <li key={p.id}>
                   <button type="button" className="cs__thumb" aria-label={p.name} aria-current={i === active ? "true" : undefined} onClick={() => pick(i)}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- miniatura decorativa */}
-                    <img src={p.image.src} alt="" width={56} height={56} loading="lazy" decoding="async" draggable={false} style={{ background: p.themeColor }} />
+                    <img src={p.image.src} alt="" width={56} height={56} loading="lazy" decoding="async" draggable={false} />
                   </button>
                 </li>
               ))}

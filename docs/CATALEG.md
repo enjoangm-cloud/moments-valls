@@ -22,9 +22,17 @@ Substitueix la secció «Flors per regalar, plantes per tenir a casa», que s'ha
 - Geometria de l'arc: el ram central és escala 1; els veïns, ~0,46 (escriptori) o ~0,52 (mòbil, tauleta i escriptori amb fitxa
   lateral, on només «assomen»); la resta, amagats (taules `SCALE`, `TILT`, `DROP`, `SPREAD_*`, `FADE_*` a `Cataleg.tsx`). La profunditat és
   només escala, posició i una opacitat moderada: cap desenfocament. S'interpolen, de manera que un ram arrossegat passa de manera contínua.
-- **Composició** (tots els amples): el ram actiu és el protagonista, **centrat i gran**; a sota, el nom, el preu amb el botó «Encarregar aquest ram»
-  en línia, i la descripció subordinada; al final, miniatures i comptador. En escriptori (≥ 1024 px) hi ha un veí a cada costat, més petits (~0,46) i semitransparents, i un tercer, més allunyat, només si hi cap. En tauleta i mòbil els veïns només assomen. La mida `S` del ram es calcula a `measure()` perquè la
-  fitxa (nom + preu + botó) quedi a la vista en 1366×768 i 1440×900; no hi ha cap alçada fixa.
+- **Composició** (tots els amples): el ram actiu és el protagonista, **centrat i gran**; a sota, només el nom, el preu («Des de …», amb la marca
+  «Preu orientatiu»), el botó «Encarregar aquest ram» i un accés discret «Detalls del ram»; al final, comptador i miniatures i una nota breu
+  («Imatges i preus de mostra, pendents de confirmar per Moments»). Res més a la vista per defecte (**divulgació progressiva**).
+  En escriptori (≥ 1024 px) hi ha un veí a cada costat, més petits (~0,46) i semitransparents, i un tercer només si hi cap. En tauleta i mòbil els veïns només assomen.
+  La mida `S` del ram es calcula a `measure()` perquè la fitxa (nom + preu + botó) quedi a la vista en 1366×768 i 1440×900.
+- **Detalls del ram** (`Panel` a `Cataleg.tsx`, classes `.cs__dtrigger` / `.cs__dbody`): botó amb `aria-expanded` i `aria-controls` que desplega una regió
+  (`role="region"`) amb la descripció, la composició («A la foto de mostra» mentre sigui una mostra), la disponibilitat si es coneix, la foto
+  de referència real si n'hi ha i les condicions (imatge i preu de mostra; encarregar no és comprar). Comença tancat; es tanca en canviar de ram i amb Escape (des de qualsevol element de la fitxa, tornant el focus al botó).
+  Es plega amb una graella (`grid-template-rows` 0fr → 1fr, 280 ms) i res per sobre del botó es mou. El contingut és sempre a l'HTML (tancat: `inert` +
+  `visibility: hidden`), de manera que els cercadors el llegeixen. No hi ha cap personalització ni servei afegit que el propietari no hagi confirmat: quan en
+  confirmi, s'afegeix al camp corresponent de `cataleg.ts` i es mostra aquí. L'etiqueta del botó depèn de la categoria (`detailsLabel`).
 - **Enquadrament normalitzat:** cada retall ocupa una àrea visual comparable (`frame()` a `Cataleg.tsx`: àrea constant sense estirar la
   imatge, amb límit d'amplada i d'alçada). Un ram ample queda més baix que un d'alt, però mai minúscul.
 - **Base:** només una ombra de contacte molt suau sota el ram (`.cs__obj::after`, darrere de la imatge); cap disc, marc ni degradat sobre el producte.

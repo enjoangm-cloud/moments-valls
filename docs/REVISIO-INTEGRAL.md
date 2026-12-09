@@ -39,7 +39,7 @@ Es manté la identitat (crema `#F6F3E9`, verd botànic `#203125`, groc Moments `
 - Noms alineats amb la llista: Planta d'interior, Orquídia, Detall floral personalitzat.
 
 ## 5. Fotos reals
-- Les 5 fotos reals de rams (`ram-*`) i les 5 de «mostra» (`mostra-*`, noms d'imatge generada: possiblement retocades) són a `src/data/photos.ts`; les de mostra porten `sample: true` i l'etiqueta «mostra» + nota global. No s'ha pogut comparar amb els originals (no disponibles): **pendent**.
+- (Actualitzat 9-12-2026: el propietari confirma que totes són fotos reals de Moments i s’ha tret l’etiqueta «mostra».) Les 5 fotos reals de rams (`ram-*`) i les 5 de «mostra» (`mostra-*`, noms d'imatge generada: possiblement retocades) són a `src/data/photos.ts`; les de mostra porten `sample: true` i l'etiqueta «mostra» + nota global. No s'ha pogut comparar amb els originals (no disponibles): **pendent**.
 - Prova de retall de la foto real de tulipes: no és viable (primer pla sense subjecte aïllat; el model només en treu un borró). No es retalla ni s'altera cap foto real.
 - Al catàleg, els productes que tenen un ram de referència real (tulipes, flors de temporada) mostren la foto real amb la llegenda «Foto real de la botiga, d'un ram semblant. No vol dir que estigui disponible.» Distinció: foto real / producte de referència / disponibilitat no confirmada / preu de demostració.
 - Els retalls del carrusel continuen sent d'Unsplash (llicència Unsplash, ús comercial) i provisionals.

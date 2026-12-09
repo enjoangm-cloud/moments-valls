@@ -94,27 +94,22 @@ export const photoMeta: Record<PhotoSlug, PhotoMeta> = {
   "mostra-roses-eucaliptus": {
     alt: "Ram de tres roses vermelles amb eucaliptus, estàtice blanc i verd, embolicat amb paper de kraft i rafia.",
     caption: "Tres roses",
-    sample: true,
   },
   "mostra-roses-lliris-gerro": {
     alt: "Gran centre de roses vermelles i lliris rosats amb gypsophila i un llaç rosa, en un gerro verd llima.",
     caption: "Roses i lliris en gerro",
-    sample: true,
   },
   "mostra-lliris-blancs": {
     alt: "Ram amb lliris blancs, tres roses vermelles i crisantems rosa dins una xarxa de fibra, en una pot negre.",
     caption: "Lliris blancs i roses",
-    sample: true,
   },
   "mostra-ram-llarg": {
     alt: "Ram llarg amb fulla de monstera, falguera, roses, crisantems de colors i lliris, embolicat amb paper de punta blanc.",
     caption: "Ram llarg de colors",
-    sample: true,
   },
   "mostra-roses-rosa": {
     alt: "Ram de roses rosa i un lliri blanc, amb gypsophila i eucaliptus, dins un paper rosa calat.",
     caption: "Roses rosa",
-    sample: true,
   },
 };
 

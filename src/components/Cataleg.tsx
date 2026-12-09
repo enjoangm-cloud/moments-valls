@@ -1,16 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type AnimationPlaybackControls, type MotionValue } from "motion/react";
-import { ArrowLeft, ArrowRight, MessageCircle, MoveHorizontal, Phone } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, MessageCircle, MoveHorizontal, Phone } from "lucide-react";
 import { getCatalog } from "@/data/cataleg.i18n";
 import type { CatalogProduct } from "@/data/cataleg";
 import { orderHref } from "@/lib/orders";
 import { visiblePrice } from "@/lib/prices";
 import { Photo } from "@/components/Photo";
 import { useDict, useLocale } from "@/components/LocaleProvider";
-import { localePath } from "@/lib/i18n";
 
 const N = getCatalog("ca").length;
 const EASE = [0.23, 1, 0.32, 1] as const;
@@ -167,16 +165,39 @@ function Letters({ text }: { text: string }) {
   );
 }
 
-/** Fitxa comercial del ram actiu: descripció, preu i encàrrec formen una sola unitat (el nom és a sobre, animat). */
+/**
+ * Fitxa comercial del ram actiu. Per defecte només hi ha el preu, l'encàrrec i l'accés discret als detalls
+ * (divulgació progressiva): la descripció, la composició i la disponibilitat són a l'HTML però només es veuen en obrir-los.
+ */
 function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
   const locale = useLocale();
   const t = useDict().cataleg;
   const order = orderHref(product, locale);
   const cta = t.order[product.category];
   const price = visiblePrice(product.price, INDEXABLE, locale);
-  const hasDetails = product.floralComposition.length > 0 || product.referencePhoto || product.availability;
+  const [open, setOpen] = useState(false);
+  const [wasOn, setWasOn] = useState(on);
+  // En canviar de ram els detalls es tanquen (derivat durant el render, sense efectes).
+  if (wasOn !== on) {
+    setWasOn(on);
+    if (!on) setOpen(false);
+  }
+  const bodyId = `cs-det-${product.id}`;
+  const triggerId = `cs-detb-${product.id}`;
   return (
-    <article className="cs__panel" inert={!on} data-on={on} aria-labelledby={`cs-${product.id}`}>
+    <article
+      className="cs__panel"
+      inert={!on}
+      data-on={on}
+      aria-labelledby={`cs-${product.id}`}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          e.stopPropagation();
+          setOpen(false);
+          document.getElementById(triggerId)?.focus();
+        }
+      }}
+    >
       <h3 id={`cs-${product.id}`} className="visually-hidden">
         {product.name}
       </h3>
@@ -189,29 +210,6 @@ function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
         ) : (
           <p className="cs__price cs__price--none">{t.noPrice}</p>
         )}
-        <div className="cs__copy">
-          <p className="cs__desc">{product.description}</p>
-          {hasDetails ? (
-            <details className="cs__details">
-              <summary>{t.detailsLabel}</summary>
-              <div className="cs__details-body">
-                {product.floralComposition.length > 0 ? (
-                  <p className="cs__comp">
-                    <span className="cs__comp-label">{product.isDemo ? t.compositionDemo : t.composition}</span>
-                    <span>{product.floralComposition.join(" · ")}</span>
-                  </p>
-                ) : null}
-                {product.availability ? <p className="cs__avail">{t.availability[product.availability]}</p> : null}
-                {product.referencePhoto ? (
-                  <figure className="cs__ref">
-                    <Photo slug={product.referencePhoto} sizes="96px" alt="" />
-                    <figcaption>{t.referencePhoto}</figcaption>
-                  </figure>
-                ) : null}
-              </div>
-            </details>
-          ) : null}
-        </div>
         <a
           className="btn cs__cta"
           href={order.href}
@@ -221,6 +219,38 @@ function Panel({ product, on }: { product: CatalogProduct; on: boolean }) {
           <span>{order.channel === "whatsapp" ? cta : t.orderCall}</span>
           <ArrowRight className="cs__cta-arrow" size={20} strokeWidth={2} aria-hidden="true" />
         </a>
+        <button
+          type="button"
+          id={triggerId}
+          className="cs__dtrigger"
+          aria-expanded={open}
+          aria-controls={bodyId}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span>{t.detailsLabel[product.category]}</span>
+          <ChevronDown className="cs__dchev" size={18} strokeWidth={2} aria-hidden="true" />
+        </button>
+        <div id={bodyId} role="region" aria-labelledby={triggerId} className="cs__dbody" data-open={open} inert={!open}>
+          <div className="cs__dbody-in">
+            <div className="cs__dbody-pad">
+              <p className="cs__desc">{product.description}</p>
+              {product.floralComposition.length > 0 ? (
+                <p className="cs__comp">
+                  <span className="cs__comp-label">{product.isDemo ? t.compositionDemo : t.composition}</span>
+                  <span>{product.floralComposition.join(" · ")}</span>
+                </p>
+              ) : null}
+              {product.availability ? <p className="cs__avail">{t.availability[product.availability]}</p> : null}
+              {product.referencePhoto ? (
+                <figure className="cs__ref">
+                  <Photo slug={product.referencePhoto} sizes="96px" alt="" />
+                  <figcaption>{t.referencePhoto}</figcaption>
+                </figure>
+              ) : null}
+              {product.isDemo ? <p className="cs__terms">{t.noteConditions}</p> : null}
+            </div>
+          </div>
+        </div>
       </div>
     </article>
   );
@@ -586,9 +616,6 @@ export function Cataleg() {
                 </li>
               ))}
             </ul>
-            <Link className="cs__more" href={localePath(locale, "/floristeria")}>
-              {t.more}
-            </Link>
           </div>
           <p className="visually-hidden" role="status" aria-live="polite">
             {t.pick(product.name, active + 1, N)}

@@ -1,7 +1,7 @@
 /* Sistema tipogràfic (Moments): Bodoni Moda (títols, contrast alt, to de botiga amb gust) + Instrument Sans (text i interfície).
    Autoallotjades via fontsource (WOFF2, subconjunts latin/latin-ext per unicode-range: cobreix à è é í ò ó ú ç ï ü l·l).
    Llicències: Bodoni Moda i Instrument Sans, SIL OFL 1.1 (ús comercial lliure). */
-:is(h1, h2, h3, h4, .nav__brand, .carta-brand, .cs__title, .cs__heading, .cs__count, .reviews__big, .rating-tag__value, .contact__phone, .footer__wordmark, .sheet__links a, .mobilebar__item, .empty__title, .hours__title, .chigh__title, .cempty__title, .csimilar__title, .ctab) {
+:is(h1, h2, h3, h4, .nav__brand, .carta-brand, .cs__title, .cs__heading, .cs__count, .reviews__big, .hero-rating__value, .contact__phone, .footer__wordmark, .sheet__links a, .mobilebar__item, .empty__title, .hours__title, .chigh__title, .cempty__title, .csimilar__title, .ctab) {
   font-weight: var(--dw);
   font-optical-sizing: none;
   font-variation-settings: "opsz" var(--dopsz);
@@ -15,7 +15,7 @@
 .cs__title { line-height: 1.04; }
 .cs__heading { font-size: var(--t-h2); line-height: 1; }
 .nav__brand, .carta-brand { font-weight: 600; letter-spacing: 0.005em; }
-.rating-tag__value, .reviews__big, .footer__wordmark { font-weight: 600; }
+.hero-rating__value, .reviews__big, .footer__wordmark { font-weight: 600; }
 
 body { line-height: 1.55; }
 /* Mòbil: traços fins de Bodoni reforçats (opsz baix i pes més alt) perquè no desapareguin. */
@@ -33,7 +33,6 @@ body { line-height: 1.55; }
 /* Bodoni només a partir de ~24 px: en etiquetes i interfície petita fa servir el text sans (traços fins no aguanten). */
 .mobilebar__item, .hours__title, .ctab, .cs__from, .cs__count { font-family: var(--font-body); font-style: normal; font-weight: 600; font-optical-sizing: auto; font-variation-settings: normal; }
 .cs__from { font-size: var(--t-small); font-weight: 600; }
-.rating-tag__value { font-size: 1.875rem; line-height: 1; }
 /* Botó principal únic: tinta (el ram de /floristeria deixa el fúcsia). */
 .fpage__head .btn { background: var(--c-ink); color: var(--c-lime); box-shadow: 0 4px 0 0 var(--c-ink-ledge); }
 /* El mapa en repòs no és una taca groga gran. */
